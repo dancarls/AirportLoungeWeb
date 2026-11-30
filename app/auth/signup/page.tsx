@@ -1,51 +1,43 @@
 'use client'
 
-export const dynamic = 'force-dynamic'
-
 import { useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
-import { Plane, CheckCircle } from 'lucide-react'
+import { signIn } from 'next-auth/react'
+import { Plane } from 'lucide-react'
 
 export default function SignupPage() {
   const router = useRouter()
-  const supabase = createClient()
-
-  const [name, setName]         = useState('')
-  const [email, setEmail]       = useState('')
+  const [name, setName] = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading]   = useState(false)
-  const [done, setDone]         = useState(false)
-  const [error, setError]       = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (password.length < 8) { setError('Password must be at least 8 characters.'); return }
     setLoading(true)
     setError(null)
-    const { error: err } = await supabase.auth.signUp({
-      email, password,
-      options: {
-        data: { name },
-        emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL}/auth/callback`,
-      },
+    const res = await fetch('/api/auth/signup', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, password }),
     })
+    if (!res.ok) {
+      const data = await res.json().catch(() => null) as { error?: string } | null
+      setError(data?.error ?? 'Could not create that account.')
+      setLoading(false)
+      return
+    }
+    const signedIn = await signIn('credentials', { email, password, redirect: false })
     setLoading(false)
-    if (err) { setError(err.message); return }
-    setDone(true)
-  }
-
-  if (done) {
-    return (
-      <div className="min-h-screen flex items-center justify-center px-4">
-        <div className="text-center max-w-sm">
-          <CheckCircle className="w-12 h-12 text-green-500 mx-auto mb-4" />
-          <h2 className="text-xl font-bold text-gray-900 mb-2">Check your email</h2>
-          <p className="text-gray-500 text-sm">We sent a confirmation link to <strong>{email}</strong>. Click it to activate your account.</p>
-        </div>
-      </div>
-    )
+    if (!signedIn || signedIn.error) {
+      router.push('/auth/login')
+      return
+    }
+    router.push('/account')
+    router.refresh()
   }
 
   return (

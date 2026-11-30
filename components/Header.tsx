@@ -2,9 +2,8 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect } from 'react'
-import { createClient } from '@/lib/supabase/client'
-import type { User } from '@supabase/supabase-js'
+import { useState } from 'react'
+import { signOut, useSession } from 'next-auth/react'
 
 const NAV = [
   { href: '/lounges',      label: 'Lounges' },
@@ -17,14 +16,8 @@ export default function Header() {
   const pathname = usePathname()
   const [dark, setDark]   = useState(false)
   const [open, setOpen]   = useState(false)
-  const [user, setUser]   = useState<User | null>(null)
-
-  useEffect(() => {
-    const supabase = createClient()
-    supabase.auth.getUser().then(({ data }) => setUser(data.user))
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_, s) => setUser(s?.user ?? null))
-    return () => subscription.unsubscribe()
-  }, [])
+  const { data } = useSession()
+  const user = data?.user
 
   const toggleDark = () => {
     const html = document.documentElement
@@ -32,9 +25,8 @@ export default function Header() {
     setDark(html.classList.contains('dark'))
   }
 
-  const signOut = async () => {
-    await createClient().auth.signOut()
-    setUser(null)
+  const signOutUser = async () => {
+    await signOut({ redirect: false })
   }
 
   return (
@@ -89,7 +81,7 @@ export default function Header() {
               <Link href="/account" className="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors">
                 My Account
               </Link>
-              <button onClick={signOut} className="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors">
+              <button onClick={signOutUser} className="font-label-caps text-label-caps text-secondary hover:text-primary transition-colors">
                 Sign out
               </button>
             </div>
@@ -134,7 +126,7 @@ export default function Header() {
           {user ? (
             <>
               <Link href="/account" className="block text-sm text-secondary py-1">My Account</Link>
-              <button onClick={signOut} className="block text-sm text-secondary py-1">Sign out</button>
+              <button onClick={signOutUser} className="block text-sm text-secondary py-1">Sign out</button>
             </>
           ) : (
             <Link href="/auth/login" className="block text-sm text-secondary py-1">Sign in</Link>

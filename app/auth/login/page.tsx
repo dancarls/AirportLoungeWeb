@@ -1,37 +1,44 @@
 'use client'
 
-export const dynamic = 'force-dynamic'
-
 import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
+import { signIn } from 'next-auth/react'
 import { Plane } from 'lucide-react'
+
+function safeRedirect(value: string | null): string {
+  if (!value || !value.startsWith('/') || value.startsWith('//')) return '/'
+  return value
+}
 
 function LoginForm() {
   const router = useRouter()
   const searchParams = useSearchParams()
-  const redirectTo = searchParams.get('redirectTo') ?? '/'
-  const supabase = createClient()
+  const redirectTo = safeRedirect(searchParams.get('redirectTo'))
+  const notice = searchParams.get('notice')
 
-  const [email, setEmail]       = useState('')
+  const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [loading, setLoading]   = useState(false)
-  const [error, setError]       = useState<string | null>(null)
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState<string | null>(null)
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     setLoading(true)
     setError(null)
-    const { error: err } = await supabase.auth.signInWithPassword({ email, password })
+    const result = await signIn('credentials', { email, password, redirect: false })
     setLoading(false)
-    if (err) { setError(err.message); return }
+    if (!result || result.error) {
+      setError('Invalid email or password.')
+      return
+    }
     router.push(redirectTo)
     router.refresh()
   }
 
   return (
     <form onSubmit={submit} className="space-y-4">
+      {notice && <p className="text-sm text-gray-600">{notice}</p>}
       <div>
         <label className="block text-sm font-medium text-gray-700 mb-1">Email</label>
         <input type="email" className="input" required value={email}
@@ -47,7 +54,7 @@ function LoginForm() {
         {loading ? 'Signing in…' : 'Sign in'}
       </button>
       <p className="text-sm text-center text-gray-500">
-        Don't have an account?{' '}
+        Don&apos;t have an account?{' '}
         <Link href="/auth/signup" className="text-brand-600 hover:underline font-medium">Join free</Link>
       </p>
     </form>

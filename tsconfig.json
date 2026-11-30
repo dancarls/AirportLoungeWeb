@@ -37,6 +37,7 @@
   "exclude": [
     "node_modules",
     "**/*.test.ts",
-    "scripts/copy-reviews-from-supabase.ts"
+    "scripts/copy-reviews-from-supabase.ts",
+    "scripts/migrate-auth-users-from-supabase.ts"
   ]
 }

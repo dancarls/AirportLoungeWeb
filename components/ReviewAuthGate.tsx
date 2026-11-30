@@ -1,8 +1,7 @@
 'use client'
 
-import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { createClient } from '@/lib/supabase/client'
+import { useSession } from 'next-auth/react'
 import ReviewForm from '@/components/ReviewForm'
 
 /**
@@ -23,22 +22,8 @@ export default function ReviewAuthGate({
   loungeName?: string
   variant: 'v1' | 'v2'
 }) {
-  const [signedIn, setSignedIn] = useState(false)
-
-  useEffect(() => {
-    let cancelled = false
-    const supabase = createClient()
-    supabase.auth.getUser()
-      .then(({ data }) => {
-        if (!cancelled) setSignedIn(!!data.user)
-      })
-      .catch(() => {
-        if (!cancelled) setSignedIn(false)
-      })
-    return () => {
-      cancelled = true
-    }
-  }, [])
+  const { status } = useSession()
+  const signedIn = status === 'authenticated'
 
   const loginHref = `/auth/login?redirectTo=/airports/${code}/lounges/${slug}`
 

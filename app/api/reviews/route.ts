@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { revalidatePath } from 'next/cache'
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
 import { displayNameForUser, parseReviewInput } from '@/lib/review-input'
 import { findLoungeForReview, saveReview } from '@/lib/reviews'
 
@@ -26,9 +26,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: 'Invalid request.' }, { status: 403 })
   }
 
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
-  if (!user || !USER_ID_RE.test(user.id)) {
+  const session = await auth()
+  const user = session?.user
+  if (!user?.id || !USER_ID_RE.test(user.id)) {
     return NextResponse.json({ error: 'Sign in to review.' }, { status: 401 })
   }
 
@@ -53,7 +53,7 @@ export async function POST(req: NextRequest) {
     await saveReview({
       id: user.id,
       email: user.email ?? null,
-      displayName: displayNameForUser(user),
+      displayName: user.name ?? displayNameForUser({ email: user.email ?? null }),
     }, parsed.value)
   } catch (err) {
     const pgErr = err as PgError
