@@ -6,13 +6,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       {
         protocol: 'https',
-        hostname: '*.supabase.co',
-        pathname: '/storage/v1/object/public/**',
-      },
-      {
-        // MinIO CDN for airportlounges-images bucket — same object keys as
-        // Supabase, served via Caddy at cdn.airportlounges.ca.
-        protocol: 'https',
         hostname: 'cdn.airportlounges.ca',
       },
       {

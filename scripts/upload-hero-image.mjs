@@ -7,7 +7,7 @@
  * and automatically patches HERO_IMAGE in app/airports/[iata]/page.tsx.
  */
 
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from './vps-db.mjs';
 import { readFileSync, writeFileSync } from 'fs';
 import { extname, join, dirname } from 'path';
 import { fileURLToPath } from 'url';

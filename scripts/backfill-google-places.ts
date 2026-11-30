@@ -52,7 +52,7 @@ for (const filename of envFiles) {
 }
 
 // Now safe to import modules that read env vars at load time.
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import { searchPlaces, getPlaceDetails, kmBetween, type GooglePlace } from '../lib/google-places'
 
 const FORCE = process.argv.includes('--force')

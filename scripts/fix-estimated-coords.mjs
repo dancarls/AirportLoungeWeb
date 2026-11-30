@@ -1,6 +1,6 @@
 // Replace the 6 estimated coords with user-verified coords.
 // These supersede the 'estimate' entries from update-airport-coords.mjs.
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   'https://ixgbdmrembkrpbkjhtfi.supabase.co',

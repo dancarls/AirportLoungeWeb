@@ -48,7 +48,7 @@ for (const filename of envFiles) {
   }
 }
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import { getPlaceDetails } from '../lib/google-places'
 
 async function main() {

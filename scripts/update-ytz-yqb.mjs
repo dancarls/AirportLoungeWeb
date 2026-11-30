@@ -3,7 +3,7 @@
  * Run: node --env-file=.env.local scripts/update-ytz-yqb.mjs
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   'https://ixgbdmrembkrpbkjhtfi.supabase.co',
