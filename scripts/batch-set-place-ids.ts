@@ -23,7 +23,7 @@ for (const filename of envFiles) {
   }
 }
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import { getPlaceDetails } from '../lib/google-places'
 
 // YVR shared-Place-ID cleanup batch (verified via batch-text-search 2026-09-15).

@@ -1,7 +1,7 @@
 // Reference what a filled-in closure record looks like — the Ottawa MLL
 // closure (from commit e14ee9c) is our template. Also dump the full
 // current record for YVR MLL Domestic to see every column it has.
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,

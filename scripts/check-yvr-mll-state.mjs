@@ -2,7 +2,7 @@
 // pending content-refresh reminders mentioning YVR. Reads the Supabase
 // service key from the environment — never embed it inline. Run with:
 //   node --env-file=.env.local scripts/check-yvr-mll-state.mjs
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,

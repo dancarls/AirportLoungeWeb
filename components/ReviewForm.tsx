@@ -69,7 +69,6 @@ export default function ReviewForm({ loungeId, onSuccess }: Props) {
 
     const payload = {
       lounge_id: loungeId,
-      user_id: user.id,
       title: form.title,
       body: form.body,
       overall_rating: form.overall_rating,
@@ -85,10 +84,31 @@ export default function ReviewForm({ loungeId, onSuccess }: Props) {
       would_return: form.would_return,
     }
 
-    const { error: err } = await supabase.from('reviews').upsert(payload, { onConflict: 'lounge_id,user_id' })
+    let message = 'Could not save that review. Please try again.'
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      })
+      if (res.status === 401) {
+        setSubmitting(false)
+        router.push('/auth/login')
+        return
+      }
+      if (!res.ok) {
+        const data = await res.json().catch(() => null) as { error?: string } | null
+        if (data?.error) message = data.error
+        setError(message)
+        setSubmitting(false)
+        return
+      }
+    } catch {
+      setError(message)
+      setSubmitting(false)
+      return
+    }
     setSubmitting(false)
-
-    if (err) { setError(err.message); return }
     onSuccess?.()
     router.refresh()
   }

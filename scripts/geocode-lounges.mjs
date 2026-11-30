@@ -1,6 +1,6 @@
 // For each active lounge at the given airport, query Mapbox Search Box API to find its precise coordinate.
 // Usage: node geocode-lounges.mjs YYZ
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import fs from 'fs'
 
 const envPath = 'C:\\Users\\danca\\airport-lounges-web\\.env.local'

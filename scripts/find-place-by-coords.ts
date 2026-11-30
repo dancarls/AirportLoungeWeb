@@ -49,7 +49,7 @@ for (const filename of envFiles) {
   }
 }
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import { getPlaceDetails, kmBetween, type GooglePlace } from '../lib/google-places'
 
 const PLACES_API_BASE = 'https://places.googleapis.com/v1'

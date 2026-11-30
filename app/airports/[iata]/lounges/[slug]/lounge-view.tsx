@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation'
-import { createClient as createSupabaseClient } from '@supabase/supabase-js'
 import { db } from '@/lib/db'
+import { listLoungeReviews } from '@/lib/reviews'
 import { compareAlternatives } from '@/lib/lounge-sort'
 import ReviewAuthGate from '@/components/ReviewAuthGate'
 import Link from 'next/link'
@@ -296,32 +296,6 @@ function accessIcon(type: string): string {
 
 const DAY_ORDER = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'] as const
 
-async function loadPublicReviews(loungeId: string): Promise<Review[]> {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-  const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-  if (!url || !key) return []
-  try {
-    const supabase = createSupabaseClient(url, key, {
-      auth: { persistSession: false, autoRefreshToken: false },
-    })
-    const { data, error } = await supabase
-      .from('reviews')
-      .select('*, profile:profiles(display_name, avatar_url)')
-      .eq('lounge_id', loungeId)
-      .order('created_at', { ascending: false })
-      .order('id', { ascending: true })
-      .limit(20)
-    if (error) {
-      console.error('lounge reviews fetch failed', error)
-      return []
-    }
-    return (data ?? []) as Review[]
-  } catch (err) {
-    console.error('lounge reviews fetch failed', err)
-    return []
-  }
-}
-
 export default function LoungeDetailPage({ params }: Props) {
   return renderLoungeDetail(params)
 }
@@ -418,7 +392,7 @@ export async function renderLoungeDetail(
     .map(row => ({ slug: row.slug, name: row.name, terminal: row.terminal }))
 
   const [reviews, weather] = await Promise.all([
-    loadPublicReviews(lounge.id),
+    listLoungeReviews(lounge.id),
     lounge.airport?.latitude && lounge.airport?.longitude
       ? getWeather(lounge.airport.latitude, lounge.airport.longitude)
       : Promise.resolve(null),

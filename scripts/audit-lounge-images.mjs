@@ -11,7 +11,7 @@
  * Run: node --env-file=.env.local scripts/audit-lounge-images.mjs
  */
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
 const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY
@@ -66,8 +66,8 @@ async function main() {
     if (l.images && l.images.length > 0) {
       const primary = l.images.find(i => i.is_primary)
         ?? [...l.images].sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99))[0]
-      source = 'supabase'
-      url = `${SUPABASE_URL}/storage/v1/object/public/lounge-images/${primary.storage_path}`
+      source = 'cdn'
+      url = `https://cdn.airportlounges.ca/${primary.storage_path}`
     } else if (l.google_place_data?.photos?.[0]?.name) {
       source = 'google'
       url = photoUrl(l.google_place_data.photos[0].name, 800)

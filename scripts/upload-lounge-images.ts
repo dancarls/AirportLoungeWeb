@@ -38,7 +38,7 @@ for (const filename of envFiles) {
   }
 }
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 interface Upload {
   /** Local absolute path on disk */
