@@ -115,21 +115,37 @@ function callClient(name: 'json' | 'unsafe' | 'array') {
  * This is a real function (not a Proxy) so bundler transforms preserve the
  * callable semantics. `json` / `unsafe` / `array` are forwarded to the client.
  */
+function isConnectTimeout(err: unknown): boolean {
+  return typeof err === 'object' && err !== null && (err as { code?: string }).code === 'CONNECT_TIMEOUT'
+}
+
 const dbCall = (...args: unknown[]) => {
-  const client = sql()
-  const release = queries.begin()
-  try {
-    // The query promise is what holds the client. Releasing in finally covers
-    // both a normal request and a background revalidation where `after()` is
-    // not available. The closer will not end the socket while `queries.size`
-    // is still above zero.
-    // @ts-expect-error — postgres client is callable as a tagged template
-    const query = client(...args) as Promise<unknown>
-    return query.finally(() => release())
-  } catch (err) {
-    release()
-    throw err
+  const run = () => {
+    const client = sql()
+    const release = queries.begin()
+    try {
+      // The query promise is what holds the client. Releasing in finally covers
+      // both a normal request and a background revalidation where `after()` is
+      // not available. The closer will not end the socket while `queries.size`
+      // is still above zero.
+      // @ts-expect-error — postgres client is callable as a tagged template
+      const query = client(...args) as Promise<unknown>
+      return query.finally(() => release())
+    } catch (err) {
+      release()
+      throw err
+    }
   }
+
+  return run().catch(err => {
+    // The handshake never finished, so the statement did not run. Drop the
+    // client and try once more. A second failure propagates.
+    if (!isConnectTimeout(err)) throw err
+    const failed = _sql
+    _sql = null
+    if (failed) void failed.end({ timeout: 1 }).then(() => undefined, () => undefined)
+    return run()
+  })
 }
 
 export const db = Object.assign(dbCall, {

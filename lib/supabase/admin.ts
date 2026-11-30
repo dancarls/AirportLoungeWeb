@@ -19,8 +19,9 @@ import { createClient } from '@supabase/supabase-js'
  *   - Any 'use client' React component (compile-time blocked by server-only)
  *   - middleware.ts
  *   - Any NEXT_PUBLIC_ env var
- *   - OpenGraph image routes, llms.txt, sitemap, ReviewForm — these stay
- *     on NEXT_PUBLIC_SUPABASE_ANON_KEY via lib/supabase/{client,server}.ts
+ *   - OpenGraph image routes, llms.txt, sitemap
+ *   - Review writes go to production Postgres through /api/reviews. The
+ *     signed-in check still uses the Supabase session.
  *
  * The admin client intentionally disables session persistence and auto-
  * refresh — route handlers are stateless and shouldn't carry cookies.

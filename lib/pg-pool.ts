@@ -12,5 +12,7 @@ export const PG_POOL = {
   max: 1,
   idleTimeoutSeconds: 5,
   maxLifetimeSeconds: 60 * 5,
-  connectTimeoutSeconds: 10,
+  // Background cache refresh opens a new TLS socket to the VPS. A 10s budget
+  // was logging CONNECT_TIMEOUT on slow handshakes (61 times in 7 days).
+  connectTimeoutSeconds: 20,
 } as const
