@@ -8,6 +8,7 @@ test('pool stays inside the 30-connection app role under a 20-way burst', () => 
   assert.ok(PG_POOL.idleTimeoutSeconds > 0)
   assert.ok(PG_POOL.idleTimeoutSeconds <= 5)
   assert.ok(20 * PG_POOL.max < 30)
+  assert.equal(PG_POOL.connectTimeoutSeconds, 20)
   assert.equal('idleCloseDelayMs' in PG_POOL, false)
 })
 
