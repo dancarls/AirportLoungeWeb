@@ -1,29 +1,8 @@
-import { createServerClient } from '@supabase/ssr'
-import { cookies } from 'next/headers'
-import { NextRequest, NextResponse } from 'next/server'
+import { NextResponse } from 'next/server'
 
-export async function GET(request: NextRequest) {
-  const { searchParams, origin } = new URL(request.url)
-  const code = searchParams.get('code')
-  const next = searchParams.get('next') ?? '/'
-
-  if (code) {
-    const cookieStore = await cookies()
-    const supabase = createServerClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
-      {
-        cookies: {
-          getAll() { return cookieStore.getAll() },
-          setAll(cs: { name: string; value: string; options?: Parameters<typeof cookieStore.set>[2] }[]) {
-            cs.forEach(({ name, value, options }) => cookieStore.set(name, value, options))
-          },
-        },
-      }
-    )
-    const { error } = await supabase.auth.exchangeCodeForSession(code)
-    if (!error) return NextResponse.redirect(`${origin}${next}`)
-  }
-
-  return NextResponse.redirect(`${origin}/auth/login?error=Could not authenticate`)
+/** Old Supabase confirmation links land here. Sign-in no longer uses them. */
+export function GET(req: Request) {
+  const url = new URL('/auth/login', req.url)
+  url.searchParams.set('notice', 'Sign in with your password. Email confirmation links are no longer used.')
+  return NextResponse.redirect(url)
 }

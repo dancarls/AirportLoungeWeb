@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { createClient } from '@/lib/supabase/client'
+import { useSession } from 'next-auth/react'
 import { Star } from 'lucide-react'
 
 const VISIT_TYPES = [
@@ -42,6 +42,7 @@ interface Props { loungeId: string; onSuccess?: () => void }
 
 export default function ReviewForm({ loungeId, onSuccess }: Props) {
   const router = useRouter()
+  const { status } = useSession()
 
   const [form, setForm] = useState({
     title: '', body: '', overall_rating: 0, food_rating: 0,
@@ -63,9 +64,11 @@ export default function ReviewForm({ loungeId, onSuccess }: Props) {
     setSubmitting(true)
     setError(null)
 
-    const supabase = createClient()
-    const { data: { user } } = await supabase.auth.getUser()
-    if (!user) { router.push('/auth/login'); return }
+    if (status !== 'authenticated') {
+      setSubmitting(false)
+      router.push('/auth/login')
+      return
+    }
 
     const payload = {
       lounge_id: loungeId,

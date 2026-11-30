@@ -1,34 +1,29 @@
-import { createClient } from '@/lib/supabase/server'
+import { auth } from '@/lib/auth'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
 import LoungeCard from '@/components/LoungeCard'
 import ReviewCard from '@/components/ReviewCard'
 import { Heart, Star } from 'lucide-react'
-import type { Lounge } from '@/lib/types'
 import type { Metadata } from 'next'
 import { getReviewProfile, listUserReviews } from '@/lib/reviews'
+import { listSavedLounges } from '@/lib/saved-lounges'
 
 export const metadata: Metadata = { title: 'My Account' }
 
 export default async function AccountPage() {
-  const supabase = await createClient()
-  const { data: { user } } = await supabase.auth.getUser()
+  const session = await auth()
+  const user = session?.user
+  if (!user?.id) redirect('/auth/login?redirectTo=/account')
 
-  if (!user) redirect('/auth/login?redirectTo=/account')
-
-  const [{ data: profile }, { data: savedLounges }, myReviews, localProfile] = await Promise.all([
-    supabase.from('profiles').select('*').eq('id', user.id).single(),
-    supabase.from('saved_lounges').select(`
-      lounge:lounges(*, airport:airports(name, iata_code, city), amenities(*), images:lounge_images(*))
-    `).eq('user_id', user.id).order('created_at', { ascending: false }),
+  const [savedLounges, myReviews, profile] = await Promise.all([
+    listSavedLounges(user.id),
     listUserReviews(user.id),
     getReviewProfile(user.id),
   ])
-  const displayName = profile?.display_name ?? localProfile?.display_name ?? null
+  const displayName = profile?.display_name ?? user.name ?? null
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      {/* Profile header */}
       <div className="card p-6 mb-8 flex items-center gap-5">
         <div className="w-14 h-14 rounded-full bg-brand-100 text-brand-700 flex items-center justify-center font-bold text-xl">
           {displayName?.[0]?.toUpperCase() ?? user.email?.[0]?.toUpperCase() ?? 'U'}
@@ -44,18 +39,15 @@ export default async function AccountPage() {
         </div>
       </div>
 
-      {/* Saved lounges */}
       <section className="mb-10">
         <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <Heart className="w-5 h-5 text-red-400" /> Saved Lounges ({savedLounges?.length ?? 0})
+          <Heart className="w-5 h-5 text-red-400" /> Saved Lounges ({savedLounges.length})
         </h2>
-        {savedLounges && savedLounges.length > 0 ? (
+        {savedLounges.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-            {savedLounges.map(({ lounge }) => {
-              if (!lounge) return null
-              const l = lounge as unknown as Lounge
-              return <LoungeCard key={l.id} lounge={l} airportIata={l.airport?.iata_code} />
-            })}
+            {savedLounges.map(lounge => (
+              <LoungeCard key={lounge.id} lounge={lounge} airportIata={lounge.airport?.iata_code} />
+            ))}
           </div>
         ) : (
           <div className="card p-8 text-center text-gray-400">
@@ -65,10 +57,9 @@ export default async function AccountPage() {
         )}
       </section>
 
-      {/* My reviews */}
       <section>
         <h2 className="text-xl font-bold text-gray-900 mb-4 flex items-center gap-2">
-          <Star className="w-5 h-5 text-gold-500" /> My Reviews ({myReviews?.length ?? 0})
+          <Star className="w-5 h-5 text-gold-500" /> My Reviews ({myReviews.length})
         </h2>
         {myReviews.length > 0 ? (
           <div className="space-y-4">
