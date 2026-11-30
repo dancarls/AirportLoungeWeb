@@ -2,7 +2,7 @@
 // Mapbox Search Box API (category=lounge + per-row name searches as fallback).
 // Outputs JSON of { dbId, dbName, terminal, candidates: [...] } for manual review.
 // Usage: node scripts/find-lounge-coords.mjs YYZ
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 import fs from 'fs'
 
 const envText = fs.readFileSync('.env.local', 'utf8')

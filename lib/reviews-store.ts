@@ -3,13 +3,8 @@ import type { Profile, Review } from './types'
 import type { ReviewInput } from './review-input'
 
 /**
- * Reviews live in the production Postgres database.
- *
- * `reviews.user_id` and `profiles.id` reference `auth.users`. Those tables
- * are empty on the VPS until `scripts/copy-reviews-from-supabase.ts` is run
- * by hand. This module does not insert historical rows and does not drop
- * foreign keys. A new review upserts the signed-in Supabase user id first so
- * the foreign key still holds. Auth itself stays on Supabase.
+ * Reviews and profiles live on the VPS and are empty. New reviews are
+ * written here. Nothing is copied from Supabase.
  */
 
 interface ReviewRow {

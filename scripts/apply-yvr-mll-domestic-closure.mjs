@@ -12,7 +12,7 @@
 // Run with:
 //   node --env-file=.env.local scripts/apply-yvr-mll-domestic-closure.mjs
 
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,

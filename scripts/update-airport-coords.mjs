@@ -1,7 +1,7 @@
 // Update lounge GPS coordinates for YYZ, YUL, YEG, YOW, YWG.
 // Each entry is tagged: 'mapbox' = directly from Mapbox Search Box,
 // 'estimate' = derived from documented gate/terminal location.
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   'https://ixgbdmrembkrpbkjhtfi.supabase.co',

@@ -10,7 +10,7 @@
 //                            49.194945015452795, -123.18105896041571
 //   Air Canada Petit Café  — Gate C46,      Level 3 Departures, Main Terminal
 //                            49.19549412667038, -123.18426343192351
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   'https://ixgbdmrembkrpbkjhtfi.supabase.co',

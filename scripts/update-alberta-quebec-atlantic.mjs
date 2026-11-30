@@ -1,4 +1,4 @@
-import { createClient } from '@supabase/supabase-js';
+import { createClient } from './vps-db.mjs';
 import { readFileSync } from 'fs';
 
 const sb = createClient(
@@ -68,7 +68,7 @@ try {
   if (uploadErr) {
     console.error('  Upload error:', uploadErr.message);
   } else {
-    yyc_hero_url = `https://ixgbdmrembkrpbkjhtfi.supabase.co/storage/v1/object/public/lounge-images/${storagePath}`;
+    yyc_hero_url = `https://cdn.airportlounges.ca/${storagePath}`;
     console.log('  YYC hero uploaded:', yyc_hero_url);
   }
 } catch (e) {

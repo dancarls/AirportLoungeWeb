@@ -1,7 +1,7 @@
 // Mark the Oct 5 2026 NBC YUL renovation reminder as checked after
 // verifying against Milesopedia + updating site content with the corrected
 // Oct 4 close / Oct 5 temp-open dates (previous content said Jul 31 / Aug 1).
-import { createClient } from '@supabase/supabase-js'
+import { createClient } from './vps-db.mjs'
 
 const sb = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
