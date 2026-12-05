@@ -3597,10 +3597,10 @@ const yvrCreditCardContent = `
   </thead>
   <tbody>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67-D68)</td><td>Amex Platinum direct; walk-in ~$110 CAD; $30 CAD upgrade from Plaza Premium International</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-24h-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum, Priority Pass, DragonPass, walk-in day pass</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-pier-b-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as International (shower surcharge $25 CAD)</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-pier-c-yvr">Plaza Premium Pier C</a></strong></td><td>Domestic (Pier C)</td><td>Same as International</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-pier-e-yvr">Plaza Premium Pier E (Transborder)</a></strong></td><td>Transborder (post U.S. preclearance)</td><td>Same as International</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum, Priority Pass, DragonPass, walk-in day pass</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as International (shower surcharge $25 CAD)</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-pier-c-yvr">Plaza Premium Pier C</a></strong></td><td>Domestic (Pier C)</td><td>Same as International</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-us-yvr">Plaza Premium Pier E (Transborder)</a></strong></td><td>Transborder (post U.S. preclearance)</td><td>Same as International</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/cathay-pacific-lounge-yvr">Cathay Pacific Lounge</a></strong></td><td>International (Gate D70)</td><td>Cathay / oneworld Business+; oneworld Emerald/Sapphire</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/skyteam-lounge-yvr">SkyTeam Lounge</a></strong></td><td>International</td><td>SkyTeam Elite Plus; SkyTeam Business/First; Priority Pass; DragonPass</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/ac-maple-leaf-lounge-domestic-yvr">Maple Leaf Lounge Domestic</a></strong></td><td>Domestic</td><td><em>Closed Oct 14, 2026 – early 2028</em></td></tr>
@@ -3821,7 +3821,7 @@ const yyzShowerContent = `
     <tr><td><strong><a href="/airports/YYZ/lounges/ac-maple-leaf-lounge-international-yyz">Maple Leaf Lounge International</a></strong></td><td>T1 international pier</td><td>Same as Domestic MLL</td><td>Largest shower complex in the MLL system</td></tr>
     <tr><td><strong><a href="/airports/YYZ/lounges/ac-maple-leaf-lounge-transborder-yyz">Maple Leaf Lounge Transborder</a></strong></td><td>T1 after U.S. preclearance</td><td>Same as Domestic MLL</td><td>Showers refurbished 2024</td></tr>
     <tr><td><strong><a href="/airports/YYZ/lounges/plaza-premium-domestic-t1-yyz">Plaza Premium T1 Domestic</a></strong></td><td>T1 domestic area</td><td>Amex Platinum (direct), Priority Pass, DragonPass, or walk-in day pass</td><td>Shower on first-come basis; towels included</td></tr>
-    <tr><td><strong><a href="/airports/YYZ/lounges/plaza-premium-landmark-yyz">Plaza Premium Landmark T3</a></strong></td><td>T3 international</td><td>Same as T1 Domestic Plaza Premium</td><td>Premium shower suites — best Plaza Premium shower at YYZ</td></tr>
+    <tr><td><strong><a href="/airports/YYZ/lounges/plaza-premium-international-t3-yyz">Plaza Premium Landmark T3</a></strong></td><td>T3 international</td><td>Same as T1 Domestic Plaza Premium</td><td>Premium shower suites — best Plaza Premium shower at YYZ</td></tr>
     <tr><td><strong><a href="/airports/YYZ/lounges/plaza-premium-transborder-t3-yyz">Plaza Premium T3 Transborder</a></strong></td><td>T3 after U.S. preclearance</td><td>Same access</td><td>Compact shower stalls</td></tr>
   </tbody>
 </table>
@@ -3829,7 +3829,7 @@ const yyzShowerContent = `
 <p><em>Not on this list:</em> Plaza Premium T1 International (<strong>permanently closed December 27, 2025</strong>), Air France-KLM Crown Lounge T3 (business class only), Aspire T3 (no on-site shower).</p>
 
 <h2>Best shower at YYZ — editorial pick</h2>
-<p>The <a href="/airports/YYZ/lounges/plaza-premium-landmark-yyz">Plaza Premium Landmark Lounge at T3</a> has the most consistently well-reviewed shower experience at Pearson. Private suites with a sink, toilet and walk-in shower, full-size bath products stocked (not single-use sachets), and clean, matched linens.</p>
+<p>The <a href="/airports/YYZ/lounges/plaza-premium-international-t3-yyz">Plaza Premium Landmark Lounge at T3</a> has the most consistently well-reviewed shower experience at Pearson. Private suites with a sink, toilet and walk-in shower, full-size bath products stocked (not single-use sachets), and clean, matched linens.</p>
 <p>The <a href="/airports/YYZ/lounges/ac-maple-leaf-lounge-international-yyz">Maple Leaf Lounge International</a> runs a close second — more stalls (lower wait risk) and the premium product line Air Canada rolled out in 2024. But it requires MLL eligibility (no walk-in).</p>
 <p>If you only have Priority Pass, head to Plaza Premium Landmark T3 if you're on an international or transborder flight, or Plaza Premium T1 Domestic if you're on a domestic leg.</p>
 
@@ -3893,8 +3893,8 @@ const yvrShowerContent = `
   <tbody>
     <tr><td><strong><a href="/airports/YVR/lounges/cathay-pacific-lounge-yvr">Cathay Pacific Lounge</a></strong></td><td>International (Gate D70)</td><td>Cathay Business / First ticket or oneworld Business+</td><td>Best shower in Canada — limestone suites, Aesop products</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67–D68)</td><td>Amex Platinum (direct), day pass (~$110 CAD), or $30 upgrade from Plaza Premium International</td><td>Spa-grade private suites, included with entry</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-24h-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum (direct), Priority Pass, DragonPass, or walk-in day pass</td><td>24 hours a day — only one in Canada</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-pier-b-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as Plaza Premium International (though a $25 CAD shower surcharge applies here)</td><td>Shower surcharge — the only Plaza Premium that charges extra</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum (direct), Priority Pass, DragonPass, or walk-in day pass</td><td>24 hours a day — only one in Canada</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as Plaza Premium International (though a $25 CAD shower surcharge applies here)</td><td>Shower surcharge — the only Plaza Premium that charges extra</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/skyteam-lounge-yvr">SkyTeam Lounge</a></strong></td><td>International</td><td>SkyTeam Elite Plus, Priority Pass, DragonPass, or SkyTeam Business/First</td><td>Two oversized shower suites, no surcharge for PP</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/ac-maple-leaf-lounge-international-yvr">Maple Leaf Lounge International</a></strong></td><td>International (Gate D52)</td><td>Aeroplan premium card / status / AC Business</td><td>Stall count reduced during 2026 renovation at Domestic MLL</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/ac-maple-leaf-lounge-transborder-yvr">Maple Leaf Lounge Transborder</a></strong></td><td>Transborder (post U.S. preclearance)</td><td>Same as MLL International</td><td>Smaller shower facility</td></tr>

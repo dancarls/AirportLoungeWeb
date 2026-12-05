@@ -1,4 +1,5 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
+import { loungePageRedirect } from '@/lib/lounge-airport'
 import { db } from '@/lib/db'
 import { listLoungeReviews } from '@/lib/reviews'
 import { compareAlternatives } from '@/lib/lounge-sort'
@@ -182,12 +183,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   interface MetaRow {
     name: string
     description: string | null
-    airport: { name: string; city: string } | null
+    airport: { name: string; city: string; iata_code: string } | null
     images: Array<{ storage_path: string; is_primary: boolean }>
   }
   const rows = await db<MetaRow[]>`
     SELECT l.name, l.description,
-      json_build_object('name', a.name, 'city', a.city) AS airport,
+      json_build_object('name', a.name, 'city', a.city, 'iata_code', a.iata_code) AS airport,
       COALESCE(
         (SELECT json_agg(json_build_object('storage_path', i.storage_path, 'is_primary', i.is_primary)
                          ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
@@ -202,6 +203,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   `
   const data = rows[0]
   if (!data) return { title: 'Lounge Not Found' }
+
+  // Wrong airport in the path must not emit a self-canonical. Slugs that
+  // end in an IATA code are 301'd in next.config. This covers the rest.
+  const mismatch = loungePageRedirect(code, data.airport?.iata_code, slug)
+  if (mismatch) permanentRedirect(mismatch)
 
   const airport = data.airport
   const imgs = data.images ?? []
@@ -330,6 +336,9 @@ export async function renderLoungeDetail(
   `
   const lounge = loungeRows[0]
   if (!lounge) notFound()
+
+  const mismatch = loungePageRedirect(code, lounge.airport?.iata_code, slug)
+  if (mismatch) permanentRedirect(mismatch)
 
   const googlePlace = (lounge.google_place_data as GooglePlace | null) ?? null
 
