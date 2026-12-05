@@ -4,6 +4,7 @@ import Link from 'next/link'
 export const metadata: Metadata = {
   title: 'Terms of Service',
   description: 'Terms of service for AirportLounges.ca — your rights and responsibilities when using our platform.',
+  alternates: { canonical: 'https://www.airportlounges.ca/terms' },
 }
 
 export default function TermsPage() {

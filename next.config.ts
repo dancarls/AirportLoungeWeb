@@ -1,6 +1,17 @@
 import type { NextConfig } from 'next'
 import { withSentryConfig } from '@sentry/nextjs'
 
+// Airports that appear as a lounge-slug suffix. Kept in sync with the
+// directory, plus YHZ which already has a short URL below.
+const LOUNGE_IATAS = [
+  'YEG', 'YHZ', 'YOW', 'YQB', 'YQR', 'YTZ', 'YUL', 'YVR', 'YWG', 'YXE', 'YYC', 'YYT', 'YYZ',
+] as const
+
+function iataOtherThan(code: string): string {
+  const letters = code.split('').map((letter) => `[${letter}${letter.toLowerCase()}]`).join('')
+  return `(?!${letters})[^/]+`
+}
+
 const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
@@ -64,6 +75,24 @@ const nextConfig: NextConfig = {
       { source: '/blog/canadian-lounges-showers',             destination: '/blog/canadian-airport-lounges-shower-access',  permanent: true },
       { source: '/blog/remote-work-lounges',                  destination: '/blog/best-airport-lounges-remote-work-canada', permanent: true },
       { source: '/blog/best-lounges-remote-work',             destination: '/blog/best-airport-lounges-remote-work-canada', permanent: true },
+      // Leftover printable duplicate of the Priority Pass blog post. It was
+      // indexable and self-canonical, and it is not in the sitemap.
+      { source: '/guides/priority-pass-canada-2026', destination: '/blog/priority-pass-lounges-canada', statusCode: 301 },
+      // /contact has never had a page. About is the contact surface.
+      { source: '/contact', destination: '/about', statusCode: 301 },
+      // Lounge slugs that end in an airport code are that airport's page.
+      // A different IATA in the path used to 200 and self-canonical
+      // (the French YUL hub linked all 13 YVR lounges this way). statusCode
+      // 301 is explicit — `permanent: true` on this Next version is 308.
+      // The negative lookahead leaves the correct airport, including
+      // lowercase, on the page. Slugs that do not end in the code
+      // (yyc-quiet-space, aspire-lounge-yyc-international) are handled in
+      // the lounge page lookup.
+      ...LOUNGE_IATAS.map((code) => ({
+        source: `/airports/:iata(${iataOtherThan(code)})/lounges/:slug(.+-${code.toLowerCase()})`,
+        destination: `/airports/${code}/lounges/:slug`,
+        statusCode: 301 as const,
+      })),
     ]
   },
 }

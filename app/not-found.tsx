@@ -4,6 +4,8 @@ import type { Metadata } from 'next'
 export const metadata: Metadata = {
   title: 'Page Not Found',
   description: 'This page could not be found. Browse all Canadian airport lounges at AirportLounges.ca.',
+  // Root layout canonical is the homepage. A 404 must not inherit it.
+  alternates: { canonical: null },
 }
 
 export default function NotFound() {

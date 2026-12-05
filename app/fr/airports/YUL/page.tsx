@@ -109,7 +109,9 @@ const faqSchema = {
 export const dynamic = 'force-dynamic'
 
 export default async function YulAirportHubFr() {
-  const yulId = '3f2645da-2c60-4e3e-ad78-3bd268bee576'
+  // YUL. The previous value was YVR's id, so this hub linked every YVR lounge
+  // under /airports/YUL/lounges/… (13 self-canonical duplicates).
+  const yulId = 'ccd3abf2-f1c1-41a7-8fc4-eb0a22e7b50c'
 
   const lounges = await cachedRead('fr-yul-lounges', 3600, () => db<Array<{
     id: string
