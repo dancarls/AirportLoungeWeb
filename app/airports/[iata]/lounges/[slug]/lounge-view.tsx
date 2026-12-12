@@ -1,5 +1,5 @@
 import { notFound, permanentRedirect } from 'next/navigation'
-import { loungePageRedirect } from '@/lib/lounge-airport'
+import { loungePageRedirect, unknownLoungeAirportPath } from '@/lib/lounge-airport'
 import { db } from '@/lib/db'
 import { listLoungeReviews } from '@/lib/reviews'
 import { compareAlternatives } from '@/lib/lounge-sort'
@@ -202,7 +202,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     LIMIT 1
   `
   const data = rows[0]
-  if (!data) return { title: 'Lounge Not Found' }
+  if (!data) return redirectMissingLounge(code)
 
   // Wrong airport in the path must not emit a self-canonical. Slugs that
   // end in an IATA code are 301'd in next.config. This covers the rest.
@@ -238,6 +238,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       ...(ogImg && { images: [{ url: ogImg, width: 1200, height: 630, alt: data.name }] }),
     },
   }
+}
+
+// A slug that is not in the directory should not 404 when the airport is
+// real. Next's permanentRedirect is 308 on this version (a 301 digest is
+// not treated as a redirect). Known retired slugs are 301s in next.config.
+async function redirectMissingLounge(code: string): Promise<never> {
+  const destination = unknownLoungeAirportPath(code)
+  if (!destination) notFound()
+  const rows = await db<{ iata_code: string }[]>`
+    SELECT iata_code FROM airports WHERE iata_code = ${code}
+    ORDER BY iata_code ASC
+    LIMIT 1
+  `
+  if (!rows[0]) notFound()
+  permanentRedirect(destination)
 }
 
 function getImageUrl(path: string) {
@@ -335,7 +350,7 @@ export async function renderLoungeDetail(
     LIMIT 1
   `
   const lounge = loungeRows[0]
-  if (!lounge) notFound()
+  if (!lounge) return redirectMissingLounge(code)
 
   const mismatch = loungePageRedirect(code, lounge.airport?.iata_code, slug)
   if (mismatch) permanentRedirect(mismatch)
