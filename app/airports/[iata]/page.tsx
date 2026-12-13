@@ -3,7 +3,7 @@ import { db } from '@/lib/db'
 import { getWeather } from '@/lib/weather'
 import { getAirportAirQuality } from '@/lib/air-quality'
 import { getAirportDepartures } from '@/lib/flights'
-import { photoUrl as googlePhotoUrl, type GooglePlace } from '@/lib/google-places'
+import { loungePhotos } from '@/lib/hosted-photos'
 import Link from 'next/link'
 import type { Metadata } from 'next'
 import AirportLoungeGridFiltered, { type LoungeSummary } from '@/components/AirportLoungeGridFiltered'
@@ -101,32 +101,24 @@ const ACCESS_GUIDE: Record<string, string> = {
 
 
 /**
- * Resolve the best image for a lounge card. Prefers a locally-uploaded
- * primary image; falls back to the first Google Places photo when no local
- * upload exists (52 of 53 lounges have Google Place enrichment). Also
- * surfaces provenance so the card can render an honest "AI" corner badge
- * on lounges whose primary image is a placeholder.
+ * Card image for an airport lounge. Hosted CDN thumbnails rank above
+ * AI-generated local images. No Google photo URL — an empty result uses
+ * the placeholder.
  */
 function getPrimaryImage(
-  images: { storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean }[],
-  googlePlace: GooglePlace | null,
-): { url: string; isAi: boolean; isGoogle: boolean } | null {
-  if (images && images.length > 0) {
-    const primary = images.find(img => img.is_primary)
-      ?? [...images].sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99))[0]
-    if (primary) {
-      return {
-        url: imageUrl(primary.storage_path),
-        isAi: !!primary.is_ai_generated,
-        isGoogle: false,
-      }
-    }
-  }
-  const firstGooglePhoto = googlePlace?.photos?.[0]
-  if (firstGooglePhoto?.name) {
-    return { url: googlePhotoUrl(firstGooglePhoto.name, 800), isAi: false, isGoogle: true }
-  }
-  return null
+  images: { storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean; alt_text?: string | null }[],
+  googlePlaceData: unknown,
+  loungeName: string,
+  airport: string,
+): { url: string; alt: string; isAi: boolean } | null {
+  const photo = loungePhotos({
+    googlePlaceData,
+    images,
+    loungeName,
+    airport,
+  })[0]
+  if (!photo) return null
+  return { url: photo.thumbUrl, alt: photo.alt, isAi: photo.provenance === 'ai' }
 }
 
 // ── Metadata ──────────────────────────────────────────────
@@ -248,8 +240,8 @@ interface RawLoungeRow {
   review_count: number
   access_types: unknown
   updated_at: Date | null
-  google_place_data: GooglePlace | null
-  images: Array<{ storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean }>
+  google_place_data: unknown
+  images: Array<{ storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean; alt_text?: string | null }>
 }
 
 export default async function AirportPage({ params }: Props) {
@@ -273,6 +265,7 @@ export default async function AirportPage({ params }: Props) {
              'storage_path', i.storage_path,
              'is_primary', i.is_primary,
              'sort_order', i.sort_order,
+             'alt_text', i.alt_text,
              'is_ai_generated', i.is_ai_generated)
              ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
            FROM lounge_images i WHERE i.lounge_id = l.id),
@@ -291,8 +284,9 @@ export default async function AirportPage({ params }: Props) {
     getAirportDepartures(code).catch(() => []),
   ])
 
+  const airportLabel = `${airport.name} (${code})`
   const lounges: LoungeSummary[] = rawLounges.map(l => {
-    const img = getPrimaryImage(l.images ?? [], (l.google_place_data as GooglePlace | null) ?? null)
+    const img = getPrimaryImage(l.images ?? [], l.google_place_data, l.name, airportLabel)
     return {
       id:                l.id,
       name:              l.name,
@@ -305,6 +299,7 @@ export default async function AirportPage({ params }: Props) {
       access_types:      l.access_types as LoungeSummary['access_types'],
       updated_at:        l.updated_at ? new Date(l.updated_at).toISOString() : null,
       primaryImage:      img?.url ?? null,
+      primaryImageAlt:   img?.alt ?? `${l.name} at ${airportLabel}`,
       primaryImageIsAi:  img?.isAi ?? false,
     }
   })

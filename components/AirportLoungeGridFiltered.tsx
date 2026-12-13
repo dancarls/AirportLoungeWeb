@@ -16,6 +16,8 @@ export interface LoungeSummary {
   review_count: number
   access_types: { type: string; name: string; details?: string }[] | null
   primaryImage: string | null
+  /** Alt text for the card image. Includes the lounge and airport. */
+  primaryImageAlt?: string
   /**
    * True when `primaryImage` is an AI-generated placeholder rather than a
    * real photograph. The card renders a small "AI" corner badge on top-left
@@ -259,7 +261,7 @@ export default function AirportLoungeGridFiltered({ lounges, iata }: Props) {
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
                     src={lounge.primaryImage}
-                    alt={lounge.name}
+                    alt={lounge.primaryImageAlt ?? `${lounge.name} at ${iata}`}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   />
                 ) : (

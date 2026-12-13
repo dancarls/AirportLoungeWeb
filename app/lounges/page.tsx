@@ -7,6 +7,7 @@ import { COLLECTIONS } from '@/lib/collections'
 import { affiliate, AFFILIATE_REL } from '@/lib/affiliates'
 import type { Metadata } from 'next'
 import type { Lounge, Airport, Amenity } from '@/lib/types'
+import { loungePhotos, omitPrivatePlaceData } from '@/lib/hosted-photos'
 
 type LoungeWithJoins = Lounge & {
   airport?: Pick<Airport, 'name' | 'iata_code' | 'city'>
@@ -208,7 +209,21 @@ export default async function LoungesPage() {
           </div>
         }>
           <LoungeGrid
-            lounges={lounges ?? []}
+            lounges={(lounges ?? []).map(lounge => {
+              const airport = lounge.airport
+              const lead = loungePhotos({
+                googlePlaceData: (lounge as { google_place_data?: unknown }).google_place_data,
+                images: lounge.images,
+                loungeName: lounge.name,
+                airport: airport ? `${airport.name} (${airport.iata_code})` : null,
+              })[0]
+              return {
+                ...omitPrivatePlaceData(lounge),
+                cardImage: lead
+                  ? { url: lead.thumbUrl, alt: lead.alt, provenance: lead.provenance }
+                  : null,
+              }
+            })}
             airports={airports ?? []}
           />
         </Suspense>

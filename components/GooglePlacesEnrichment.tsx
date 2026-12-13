@@ -1,30 +1,28 @@
 import type { GooglePlace } from '@/lib/google-places'
-import { photoUrl } from '@/lib/google-places'
+import { listHostedPhotos, photoAlt } from '@/lib/hosted-photos'
 import { formatRating } from '@/lib/format-rating'
 
 interface Props {
   place: GooglePlace | null | undefined
   loungeName: string
+  airport?: string | null
 }
 
 /**
- * Sidebar block on the lounge detail page that surfaces Google-verified
- * rating + review count + photos + hours + link out to Google Maps. Renders
- * nothing when the lounge has not been enriched yet, so the page degrades
- * cleanly during the backfill window.
- *
- * All photos come from Google's photo/media endpoint with the site's Places
- * API key inlined — Google's ToS requires the key on the URL. Photos may not
- * be re-hosted; the direct URL must resolve on every load.
+ * Sidebar block on the lounge detail page that surfaces the Google-verified
+ * rating, review count, hours, and a link out to Google Maps. Photos are the
+ * self-hosted CDN copies. The block renders nothing when the lounge has not
+ * been enriched yet.
  */
-export default function GooglePlacesEnrichment({ place, loungeName }: Props) {
+export default function GooglePlacesEnrichment({ place, loungeName, airport }: Props) {
   if (!place) return null
 
   const rating = place.rating
   const formattedRating = formatRating(rating)
   const reviewCount = place.userRatingCount ?? 0
-  const photos = (place.photos ?? []).slice(0, 6)
+  const photos = listHostedPhotos(place).slice(0, 6)
   const openingHours = place.regularOpeningHours?.weekdayDescriptions
+  const credits = [...new Set(photos.map(photo => photo.attribution).filter((name): name is string => !!name))]
 
   return (
     <div className="bg-white border border-outline-variant/30 p-6 rounded-xl shadow-sm">
@@ -45,12 +43,12 @@ export default function GooglePlacesEnrichment({ place, loungeName }: Props) {
 
       {photos.length > 0 && (
         <div className="grid grid-cols-3 gap-1 mb-4">
-          {photos.map((p, i) => (
+          {photos.map((photo, i) => (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
-              key={p.name}
-              src={photoUrl(p.name, 400)}
-              alt={`${loungeName} — Google photo ${i + 1}`}
+              key={`${photo.index}-${i}`}
+              src={photo.thumbUrl}
+              alt={photoAlt(loungeName, airport, i + 1)}
               loading="lazy"
               className="w-full aspect-square object-cover"
             />
@@ -91,7 +89,8 @@ export default function GooglePlacesEnrichment({ place, loungeName }: Props) {
       )}
 
       <p className="text-[10px] text-secondary/50 mt-4 leading-relaxed">
-        Google rating and photos are third-party data supplementing our verified operator information. Photos © Google and their contributors.
+        Google rating is third-party data supplementing our verified operator information.
+        {credits.length > 0 ? ` Photos: ${credits.join(', ')}.` : ' Photos are hosted by AirportLounges.ca.'}
       </p>
     </div>
   )

@@ -6,12 +6,19 @@ import { imageUrl } from '@/lib/image-url'
 
 interface GalleryImage {
   id: string
-  storage_path: string
+  storage_path?: string
+  /** Full-size CDN URL. Used for the large frame when set. */
+  src?: string
+  /** Thumbnail CDN URL. Used for the small strip when set. */
+  thumbSrc?: string
   alt_text?: string | null
 }
 
-function imgUrl(path: string) {
-  return imageUrl(path)
+function imgUrl(img: GalleryImage, size: 'full' | 'thumb') {
+  if (size === 'thumb' && img.thumbSrc) return img.thumbSrc
+  if (img.src) return img.src
+  if (img.storage_path) return imageUrl(img.storage_path)
+  return ''
 }
 
 export default function GalleryLightbox({
@@ -86,7 +93,7 @@ export default function GalleryLightbox({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         className="max-h-[80vh] max-w-[88vw] object-contain select-none drop-shadow-2xl"
-        src={imgUrl(images[open].storage_path)}
+        src={imgUrl(images[open], 'full')}
         alt={images[open].alt_text ?? `${loungeName} photo ${open + 1}`}
         onClick={e => e.stopPropagation()}
         draggable={false}
@@ -125,7 +132,7 @@ export default function GalleryLightbox({
             aria-label={`View photo ${i + 1}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="w-full h-full object-cover" src={imgUrl(img.storage_path)} alt="" />
+            <img className="w-full h-full object-cover" src={imgUrl(img, 'thumb')} alt="" />
           </button>
         ))}
       </div>
@@ -145,7 +152,7 @@ export default function GalleryLightbox({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-              src={imgUrl(images[0].storage_path)}
+              src={imgUrl(images[0], 'full')}
               alt={images[0].alt_text ?? loungeName}
             />
           </div>
@@ -159,7 +166,7 @@ export default function GalleryLightbox({
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
-                  src={imgUrl(img.storage_path)}
+                  src={imgUrl(img, 'full')}
                   alt={img.alt_text ?? `${loungeName} ${i + 2}`}
                 />
                 {i === 1 && hasMore && (
