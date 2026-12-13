@@ -80,6 +80,22 @@ const nextConfig: NextConfig = {
       { source: '/guides/priority-pass-canada-2026', destination: '/blog/priority-pass-lounges-canada', statusCode: 301 },
       // /contact has never had a page. About is the contact surface.
       { source: '/contact', destination: '/about', statusCode: 301 },
+      { source: '/contact-us', destination: '/about', statusCode: 301 },
+      // No /guides index. The printable guide above stays the more specific rule.
+      { source: '/guides', destination: '/blog', statusCode: 301 },
+      { source: '/login', destination: '/auth/login', statusCode: 301 },
+      { source: '/signin', destination: '/auth/login', statusCode: 301 },
+      // /fr itself has no page. French hubs are /fr/blog and
+      // /fr/airports/{YUL,YYZ,YVR}, so this does not send /fr to /.
+      { source: '/fr', destination: '/fr/blog', statusCode: 301 },
+      // Retired Plaza Premium slugs from early guides. Listed before the
+      // suffix rules so a wrong airport in the path still lands on the
+      // current lounge in one hop. statusCode 301 — `permanent: true` is 308.
+      { source: '/airports/:iata/lounges/plaza-premium-pier-b-yvr', destination: '/airports/YVR/lounges/plaza-premium-domestic-yvr', statusCode: 301 },
+      { source: '/airports/:iata/lounges/plaza-premium-pier-c-yvr', destination: '/airports/YVR/lounges/plaza-premium-domestic-pier-c-yvr', statusCode: 301 },
+      { source: '/airports/:iata/lounges/plaza-premium-pier-e-yvr', destination: '/airports/YVR/lounges/plaza-premium-us-yvr', statusCode: 301 },
+      { source: '/airports/:iata/lounges/plaza-premium-international-24h-yvr', destination: '/airports/YVR/lounges/plaza-premium-international-yvr', statusCode: 301 },
+      { source: '/airports/:iata/lounges/plaza-premium-landmark-yyz', destination: '/airports/YYZ/lounges/plaza-premium-international-t3-yyz', statusCode: 301 },
       // Lounge slugs that end in an airport code are that airport's page.
       // A different IATA in the path used to 200 and self-canonical
       // (the French YUL hub linked all 13 YVR lounges this way). statusCode

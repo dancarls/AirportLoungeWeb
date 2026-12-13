@@ -2887,7 +2887,7 @@ const yulLoungeAccessContent = `
 <h2>YUL-specific tactics</h2>
 
 <ul>
-  <li><strong>Flying Air France out of Montreal?</strong> The <a href="https://airportlounges.ca/airports/YUL/lounges/air-france-klm-lounge-yul">Air France – KLM Lounge</a> (Gates 55–57) is reserved for AF/KL customers from 3:30 p.m. to 6:30 p.m. daily. Outside that window Priority Pass works. If you have an evening Paris departure, the Aspire International next door is your Priority Pass home.</li>
+  <li><strong>Flying Air France out of Montreal?</strong> The <a href="/airports/YUL/lounges/air-france-klm-lounge-yul">Air France – KLM Lounge</a> (Gates 55–57) is reserved for AF/KL customers from 3:30 p.m. to 6:30 p.m. daily. Outside that window Priority Pass works. If you have an evening Paris departure, the Aspire International next door is your Priority Pass home.</li>
   <li><strong>Flying US-bound after preclearance?</strong> You cross CBP first — only the Desjardins Odyssey Plaza Premium Lounge above Gate 81 is airside after US customs. Priority Pass + DragonPass + Amex Platinum + Desjardins Odyssey Visa Infinite all work. 04:30–20:30 daily, 2-hour stay. An evening US departure after 20:30 has no lounge option on this side.</li>
   <li><strong>Flying domestic through YUL?</strong> The Aspire American Express Lounge across from Gate 1 (opened August 2025) is the Priority Pass answer in the domestic zone — before 2025 there was none. The Air Canada Café at Gate A2 is the Aeroplan-cardholder alternative.</li>
   <li><strong>Family of four?</strong> The National Bank World Elite's "+1 guest +2 kids under 12" rule is the only Canadian card that admits a family of four into any lounge free of charge. Everyone else charges per guest at Priority Pass's US$35 rate.</li>

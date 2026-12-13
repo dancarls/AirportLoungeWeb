@@ -26,6 +26,16 @@ export function loungeCanonicalPath(
   return `/airports/${actual}/lounges/${slug}`
 }
 
+/**
+ * Airport page for a lounge URL whose slug is not in the directory.
+ * Null when the airport code is not safe to put in a Location header.
+ * The page still checks that the airport exists before redirecting.
+ */
+export function unknownLoungeAirportPath(requestedIata: string): string | null {
+  if (!IATA.test(requestedIata)) return null
+  return `/airports/${requestedIata.toUpperCase()}`
+}
+
 /** Redirect issued from the lounge page. Null when the edge rules own it. */
 export function loungePageRedirect(
   requestedIata: string,

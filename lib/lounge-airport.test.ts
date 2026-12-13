@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { loungeCanonicalPath, loungePageRedirect } from './lounge-airport.ts'
+import { loungeCanonicalPath, loungePageRedirect, unknownLoungeAirportPath } from './lounge-airport.ts'
 
 test('matching airport stays put, including case differences', () => {
   assert.equal(loungeCanonicalPath('YVR', 'YVR', 'skyteam-lounge-yvr'), null)
@@ -28,6 +28,13 @@ test('suffix slugs are left to the edge 301, other slugs redirect from the page'
     loungePageRedirect('YVR', 'YYC', 'aspire-lounge-yyc-international'),
     '/airports/YYC/lounges/aspire-lounge-yyc-international',
   )
+})
+
+test('an unknown lounge slug falls back to that airport', () => {
+  assert.equal(unknownLoungeAirportPath('YVR'), '/airports/YVR')
+  assert.equal(unknownLoungeAirportPath('yyz'), '/airports/YYZ')
+  assert.equal(unknownLoungeAirportPath('not-an-iata'), null)
+  assert.equal(unknownLoungeAirportPath('../admin'), null)
 })
 
 test('missing or unsafe pieces do not redirect', () => {
