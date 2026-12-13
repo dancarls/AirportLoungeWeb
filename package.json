@@ -5,9 +5,12 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "prebuild": "node --experimental-strip-types scripts/check-internal-links.ts",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --experimental-strip-types --test lib/*.test.ts"
+    "test": "node --experimental-strip-types --test lib/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check:links": "node --experimental-strip-types scripts/check-internal-links.ts"
   },
   "dependencies": {
     "@sentry/nextjs": "^10.57.0",

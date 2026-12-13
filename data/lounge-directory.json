@@ -1,0 +1,244 @@
+{
+  "source": "Active airports and lounges from https://www.airportlounges.ca/sitemap.xml on 2026-12-07. The live directory is Postgres; this file is the offline copy the link check uses so CI and the Vercel build need no database or secrets. Refresh it when lounges are added, renamed, or removed.",
+  "airports": [
+    "YEG",
+    "YHZ",
+    "YOW",
+    "YQB",
+    "YQR",
+    "YTZ",
+    "YUL",
+    "YVR",
+    "YWG",
+    "YXE",
+    "YYC",
+    "YYT",
+    "YYZ"
+  ],
+  "lounges": [
+    {
+      "slug": "ac-maple-leaf-lounge-yeg",
+      "iata": "YEG"
+    },
+    {
+      "slug": "plaza-premium-lounge-yeg",
+      "iata": "YEG"
+    },
+    {
+      "slug": "plaza-premium-transborder-yeg",
+      "iata": "YEG"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-yow",
+      "iata": "YOW"
+    },
+    {
+      "slug": "aspire-salon-lounge-yow",
+      "iata": "YOW"
+    },
+    {
+      "slug": "salon-yqb",
+      "iata": "YQB"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-yqr",
+      "iata": "YQR"
+    },
+    {
+      "slug": "aspire-ac-cafe-ytz",
+      "iata": "YTZ"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-domestic-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-international-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-transborder-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "air-canada-cafe-domestic-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "air-canada-cafe-transborder-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "air-france-klm-lounge-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "aspire-amex-lounge-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "aspire-international-lounge-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "desjardins-odyssey-lounge-international-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "desjardins-odyssey-lounge-transborder-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "national-bank-lounge-yul",
+      "iata": "YUL"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-domestic-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-international-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-transborder-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "ac-signature-suite-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "air-canada-cafe-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "air-canada-petit-cafe-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "cathay-pacific-lounge-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "plaza-premium-domestic-pier-c-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "plaza-premium-domestic-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "plaza-premium-first-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "plaza-premium-international-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "plaza-premium-us-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "skyteam-lounge-yvr",
+      "iata": "YVR"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-ywg",
+      "iata": "YWG"
+    },
+    {
+      "slug": "plaza-premium-lounge-ywg",
+      "iata": "YWG"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-yxe",
+      "iata": "YXE"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-yyc",
+      "iata": "YYC"
+    },
+    {
+      "slug": "aspire-lounge-yyc-international",
+      "iata": "YYC"
+    },
+    {
+      "slug": "aspire-lounge-yyc-us-transborder",
+      "iata": "YYC"
+    },
+    {
+      "slug": "m-club-marriott-yyc",
+      "iata": "YYC"
+    },
+    {
+      "slug": "westjet-elevation-lounge-yyc",
+      "iata": "YYC"
+    },
+    {
+      "slug": "yyc-quiet-space",
+      "iata": "YYC"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-yyt",
+      "iata": "YYT"
+    },
+    {
+      "slug": "ac-cafe-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-domestic-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-express-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-international-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "ac-maple-leaf-lounge-transborder-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "ac-signature-suite-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "air-france-klm-crown-lounge-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "american-airlines-admirals-club-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "plaza-premium-domestic-t1-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "plaza-premium-domestic-t3-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "plaza-premium-international-t3-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "plaza-premium-transborder-t1-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "plaza-premium-transborder-t3-yyz",
+      "iata": "YYZ"
+    },
+    {
+      "slug": "wait-n-rest-t3-yyz",
+      "iata": "YYZ"
+    }
+  ]
+}
