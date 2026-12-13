@@ -2,8 +2,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import type { Lounge } from '@/lib/types'
 import LoungePlaceholder from './LoungePlaceholder'
-import { photoUrl as googlePhotoUrl, type GooglePlace } from '@/lib/google-places'
-import { imageUrl } from '@/lib/image-url'
+import { loungePhotos } from '@/lib/hosted-photos'
 import { formatRating } from '@/lib/format-rating'
 
 interface Props {
@@ -11,32 +10,24 @@ interface Props {
   airportIata?: string
 }
 
-function getImageUrl(path: string): string {
-  return imageUrl(path)
-}
-
 /**
- * Resolve the best card image: locally-uploaded primary → Google Places
- * first photo → null (placeholder). 52 of 53 lounges have Google enrichment,
- * so this backfills virtually every card that lacked a local upload.
- * When the local primary is flagged is_ai_generated, provenance is 'ai' so
- * the card can render an honest "AI" corner badge.
+ * Card image: hosted CDN thumbnail, then a real local upload, then an
+ * AI-generated local image. No Google photo URL. Null renders the placeholder.
+ * AI provenance keeps the corner badge on placeholder photography.
  */
-function resolveCardImage(lounge: Lounge): { url: string; alt: string; provenance: 'local' | 'google' | 'ai' } | null {
-  const primary = lounge.images?.find(i => i.is_primary) ?? lounge.images?.[0]
-  if (primary) {
-    return {
-      url: getImageUrl(primary.storage_path),
-      alt: primary.alt_text ?? lounge.name,
-      provenance: primary.is_ai_generated ? 'ai' : 'local',
-    }
-  }
-  const gp = (lounge as unknown as { google_place_data?: GooglePlace | null }).google_place_data
-  const firstGooglePhoto = gp?.photos?.[0]
-  if (firstGooglePhoto?.name) {
-    return { url: googlePhotoUrl(firstGooglePhoto.name, 800), alt: `${lounge.name} — photo via Google`, provenance: 'google' }
-  }
-  return null
+function resolveCardImage(lounge: Lounge): { url: string; alt: string; provenance: 'hosted' | 'local' | 'ai' } | null {
+  const airport = lounge.airport
+  const airportLabel = airport
+    ? [airport.name, airport.iata_code ? `(${airport.iata_code})` : null].filter(Boolean).join(' ')
+    : null
+  const photo = loungePhotos({
+    googlePlaceData: (lounge as { google_place_data?: unknown }).google_place_data,
+    images: lounge.images,
+    loungeName: lounge.name,
+    airport: airportLabel,
+  })[0]
+  if (!photo) return null
+  return { url: photo.thumbUrl, alt: photo.alt, provenance: photo.provenance }
 }
 
 function isOpenNow(hours: Lounge['opening_hours']): boolean | null {
@@ -89,7 +80,7 @@ export default function LoungeCard({ lounge, airportIata }: Props) {
   return (
     <Link href={href} className="bg-white fine-border group block overflow-hidden hover:shadow-md transition-shadow">
 
-      {/* Image — local upload, Google Places fallback, then placeholder */}
+      {/* Image — hosted CDN thumbnail, local upload, then placeholder */}
       <div className="relative h-48 bg-secondary-fixed overflow-hidden">
         {cardImage ? (
           <Image
@@ -97,17 +88,11 @@ export default function LoungeCard({ lounge, airportIata }: Props) {
             alt={cardImage.alt}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
-            unoptimized={cardImage.provenance === 'google'}
           />
         ) : (
           <LoungePlaceholder name={lounge.name} variant="card" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
-        {cardImage?.provenance === 'google' && (
-          <span className="absolute bottom-2 right-2 text-[8px] font-semibold uppercase tracking-widest text-white/80 bg-black/40 px-1.5 py-0.5 rounded">
-            via Google
-          </span>
-        )}
         {cardImage?.provenance === 'ai' && (
           <span
             title="AI-generated placeholder; real photography of this lounge is being sourced."

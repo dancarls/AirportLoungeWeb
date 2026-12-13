@@ -3,11 +3,11 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { db } from '@/lib/db'
 import { getCollection, allCollectionSlugs, type Collection } from '@/lib/collections'
-import { imageUrl } from '@/lib/image-url'
 import type { Lounge, Airport, Amenity } from '@/lib/types'
 import NewsletterCTA from '@/components/NewsletterCTA'
 import LoungePlaceholder from '@/components/LoungePlaceholder'
 import { formatRating } from '@/lib/format-rating'
+import { loungePhotos } from '@/lib/hosted-photos'
 
 interface Props { params: Promise<{ collection: string }> }
 
@@ -38,11 +38,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export const revalidate = 3600
 export const dynamicParams = true
 
-function getImg(path: string) {
-  return imageUrl(path)
+type Row = Lounge & {
+  airport?: Airport
+  amenities?: Amenity[]
+  images?: { storage_path: string; is_primary: boolean; sort_order?: number | null; alt_text?: string | null; is_ai_generated?: boolean }[]
 }
-
-type Row = Lounge & { airport?: Airport; amenities?: Amenity[]; images?: { storage_path: string; is_primary: boolean }[] }
 
 export default async function CollectionPage({ params }: Props) {
   const { collection: slug } = await params
@@ -61,8 +61,13 @@ export default async function CollectionPage({ params }: Props) {
           '[]'::json
         ) AS amenities,
         COALESCE(
-          (SELECT json_agg(json_build_object('storage_path', i.storage_path, 'is_primary', i.is_primary)
-                           ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
+          (SELECT json_agg(json_build_object(
+             'storage_path', i.storage_path,
+             'is_primary', i.is_primary,
+             'sort_order', i.sort_order,
+             'alt_text', i.alt_text,
+             'is_ai_generated', i.is_ai_generated)
+             ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
            FROM lounge_images i WHERE i.lounge_id = l.id),
           '[]'::json
         ) AS images
@@ -188,7 +193,12 @@ export default async function CollectionPage({ params }: Props) {
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {airportLounges.map(l => {
-                    const primaryImg = l.images?.find(i => i.is_primary) ?? l.images?.[0]
+                    const lead = loungePhotos({
+                      googlePlaceData: (l as { google_place_data?: unknown }).google_place_data,
+                      images: l.images,
+                      loungeName: l.name,
+                      airport: `${airport.name} (${airport.iata_code})`,
+                    })[0]
                     return (
                       <Link
                         key={l.id}
@@ -196,11 +206,11 @@ export default async function CollectionPage({ params }: Props) {
                         className="bg-white border border-outline-variant/30 group hover:border-primary/40 transition-colors block overflow-hidden"
                       >
                         <div className="aspect-[16/9] bg-secondary-container overflow-hidden">
-                          {primaryImg ? (
+                          {lead ? (
                             // eslint-disable-next-line @next/next/no-img-element
                             <img
-                              src={getImg(primaryImg.storage_path)}
-                              alt={l.name}
+                              src={lead.thumbUrl}
+                              alt={lead.alt}
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                               loading="lazy"
                             />

@@ -9,7 +9,12 @@ import LoungePlaceholder from './LoungePlaceholder'
 import { imageUrl } from '@/lib/image-url'
 import { formatRating } from '@/lib/format-rating'
 
-type FullLounge = Lounge & { airport?: Airport; amenities?: Amenity[]; images?: { storage_path: string; is_primary: boolean }[] }
+type FullLounge = Lounge & {
+  airport?: Airport
+  amenities?: Amenity[]
+  images?: { storage_path: string; is_primary: boolean }[]
+  cardImage?: { url: string; alt: string; provenance: 'hosted' | 'local' | 'ai' } | null
+}
 
 const ACCESS_OPTIONS = [
   { label: 'All Access Types', value: '' },
@@ -331,7 +336,8 @@ export default function LoungeGrid({ lounges, airports }: Props) {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
           {filtered.map(lounge => {
             const iata = lounge.airport?.iata_code
-            const img  = lounge.images?.find(i => i.is_primary) ?? lounge.images?.[0]
+            const card = lounge.cardImage
+            const img  = card ? null : (lounge.images?.find(i => i.is_primary) ?? lounge.images?.[0])
             const openStatus = mounted ? isOpenNow(lounge.opening_hours) : null
             const href = iata ? `/airports/${iata}/lounges/${lounge.slug}` : `/lounges/${lounge.slug}`
             return (
@@ -341,12 +347,24 @@ export default function LoungeGrid({ lounges, airports }: Props) {
                 className="bg-white fine-border group cursor-pointer overflow-hidden block hover:editorial-shadow transition-all"
               >
                 <div className="aspect-[4/3] overflow-hidden relative bg-secondary-container">
-                  {img ? (
+                  {card ? (
                     // eslint-disable-next-line @next/next/no-img-element
-                    <img src={getImg(img.storage_path)} alt={lounge.name}
+                    <img src={card.url} alt={card.alt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
+                  ) : img ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={getImg(img.storage_path)} alt={lounge.airport ? `${lounge.name} at ${lounge.airport.name}` : lounge.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
                   ) : (
                     <LoungePlaceholder name={lounge.name} variant="card" />
+                  )}
+                  {card?.provenance === 'ai' && (
+                    <span
+                      title="AI-generated placeholder; real photography of this lounge is being sourced."
+                      className="absolute bottom-4 left-4 inline-flex items-center gap-1 bg-amber-500/95 text-white text-[9px] font-bold uppercase tracking-widest px-2 py-1"
+                    >
+                      AI
+                    </span>
                   )}
                   {iata && (
                     <div className="absolute top-4 left-4 bg-primary text-white text-[10px] px-2 py-1 uppercase tracking-tighter">

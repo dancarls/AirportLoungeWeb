@@ -1,35 +1,25 @@
 /**
  * Audit every lounge's primary image URL and report which ones 404.
  *
- * Checks two sources per lounge:
- *   1. Supabase storage (if lounge_images rows exist for it)
- *   2. Google Places photo (if google_place_data exists)
+ * Uses the same photo choice as the site: a hosted CDN thumbnail, then a
+ * real local upload, then an AI-generated local image. Google photo URLs
+ * are not requested.
  *
  * Reports a table of lounge name, source, status, and the failing URL.
  * No writes — purely diagnostic.
  *
- * Run: node --env-file=.env.local scripts/audit-lounge-images.mjs
+ * Run: node --experimental-strip-types --env-file=.env.local scripts/audit-lounge-images.mjs
  */
 
 import { createClient } from './vps-db.mjs'
+import { loungePhotos } from '../lib/hosted-photos.ts'
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL
-const SUPABASE_KEY = process.env.SUPABASE_SECRET_KEY
-const GOOGLE_KEY   = process.env.NEXT_PUBLIC_GOOGLE_MAPS_KEY
-
-if (!SUPABASE_URL || !SUPABASE_KEY) {
-  console.error('Missing NEXT_PUBLIC_SUPABASE_URL or SUPABASE_SECRET_KEY in .env.local')
+if (!process.env.DATABASE_URL) {
+  console.error('DATABASE_URL is not set. Maintenance scripts use the VPS database.')
   process.exit(1)
 }
-if (!GOOGLE_KEY) {
-  console.error('⚠  NEXT_PUBLIC_GOOGLE_MAPS_KEY missing — Google photo check will be skipped')
-}
 
-const sb = createClient(SUPABASE_URL, SUPABASE_KEY)
-
-function photoUrl(photoName, maxWidthPx = 800) {
-  return `https://places.googleapis.com/v1/${photoName}/media?maxWidthPx=${maxWidthPx}&key=${GOOGLE_KEY}`
-}
+const sb = createClient()
 
 async function check(url) {
   try {
@@ -44,7 +34,7 @@ async function main() {
   console.log('Fetching all active lounges + their images...')
   const { data: lounges, error } = await sb
     .from('lounges')
-    .select('id, name, slug, airport_id, google_place_data, airports(iata_code), images:lounge_images(storage_path, is_primary, sort_order)')
+    .select('id, name, slug, airport_id, google_place_data, airports(iata_code, name), images:lounge_images(storage_path, is_primary, sort_order, alt_text, is_ai_generated)')
     .eq('is_active', true)
     .order('name')
 
@@ -60,31 +50,24 @@ async function main() {
   for (const l of lounges) {
     const iata = l.airports?.iata_code ?? '???'
     const label = `[${iata}] ${l.name}`
+    const airport = l.airports?.name ? `${l.airports.name} (${iata})` : iata
+    const photo = loungePhotos({
+      googlePlaceData: l.google_place_data,
+      images: l.images,
+      loungeName: l.name,
+      airport,
+    })[0]
 
-    // Which source would the page use?
-    let source, url
-    if (l.images && l.images.length > 0) {
-      const primary = l.images.find(i => i.is_primary)
-        ?? [...l.images].sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99))[0]
-      source = 'cdn'
-      url = `https://cdn.airportlounges.ca/${primary.storage_path}`
-    } else if (l.google_place_data?.photos?.[0]?.name) {
-      source = 'google'
-      url = photoUrl(l.google_place_data.photos[0].name, 800)
-    } else {
-      source = 'none'
-      url = null
-    }
-
-    if (!url) {
-      results.push({ label, source, status: '—', note: 'no image source' })
+    if (!photo) {
+      results.push({ label, source: 'none', status: '—', note: 'no image source' })
       continue
     }
 
+    const url = photo.provenance === 'hosted' ? photo.thumbUrl : photo.url
     const r = await check(url)
     results.push({
       label,
-      source,
+      source: photo.provenance,
       status: r.ok ? '✓ ' + r.status : '✗ ' + (r.status || r.error),
       url: r.ok ? null : url,
     })

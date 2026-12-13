@@ -4,17 +4,22 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import type { NavigatorLounge } from '@/components/IndoorNavigator'
 import IndoorNavigator from '@/components/IndoorNavigatorLoader'
-import { imageUrl } from '@/lib/image-url'
+import { loungePhotos } from '@/lib/hosted-photos'
 
 interface Props { params: Promise<{ iata: string }> }
 
 function getPrimaryImageUrl(
-  images: { storage_path: string; is_primary: boolean; sort_order: number }[]
+  images: { storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean }[],
+  googlePlaceData: unknown,
+  loungeName: string,
+  airport: string,
 ): string | null {
-  if (!images?.length) return null
-  const primary = images.find(i => i.is_primary)
-    ?? [...images].sort((a, b) => (a.sort_order ?? 99) - (b.sort_order ?? 99))[0]
-  return primary ? imageUrl(primary.storage_path) : null
+  return loungePhotos({
+    googlePlaceData,
+    images,
+    loungeName,
+    airport,
+  })[0]?.thumbUrl ?? null
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -76,7 +81,8 @@ interface NavRawLounge {
   opening_hours: unknown
   latitude: number | null
   longitude: number | null
-  images: Array<{ storage_path: string; is_primary: boolean; sort_order: number }>
+  google_place_data: unknown
+  images: Array<{ storage_path: string; is_primary: boolean; sort_order: number; is_ai_generated?: boolean }>
 }
 
 export default async function NavigatePage({ params }: Props) {
@@ -96,12 +102,13 @@ export default async function NavigatePage({ params }: Props) {
   const rawLounges = await db<NavRawLounge[]>`
     SELECT l.id, l.name, l.slug, l.terminal, l.location_detail, l.description,
       l.rating, l.review_count, l.access_types, l.updated_at, l.website, l.phone,
-      l.opening_hours, l.latitude, l.longitude,
+      l.opening_hours, l.latitude, l.longitude, l.google_place_data,
       COALESCE(
         (SELECT json_agg(json_build_object(
            'storage_path', i.storage_path,
            'is_primary', i.is_primary,
-           'sort_order', i.sort_order)
+           'sort_order', i.sort_order,
+           'is_ai_generated', i.is_ai_generated)
            ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
          FROM lounge_images i WHERE i.lounge_id = l.id),
         '[]'::json
@@ -122,7 +129,7 @@ export default async function NavigatePage({ params }: Props) {
     review_count:   l.review_count,
     access_types:   l.access_types as NavigatorLounge['access_types'],
     updated_at:     l.updated_at ? new Date(l.updated_at).toISOString() : null,
-    primaryImage:   getPrimaryImageUrl(l.images ?? []),
+    primaryImage:   getPrimaryImageUrl(l.images ?? [], l.google_place_data, l.name, `${airport.name} (${code})`),
     website:        l.website ?? null,
     phone:          l.phone   ?? null,
     opening_hours:  l.opening_hours as NavigatorLounge['opening_hours'] ?? null,

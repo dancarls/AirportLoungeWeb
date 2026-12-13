@@ -1,9 +1,13 @@
 /**
  * Google Places API (New) client — the v1 REST endpoints at
  * places.googleapis.com. Field-masked so we pay only for what we actually
- * display: photos, rating, reviewCount, hours, phone, editorial summary,
- * website, and geometry. Never fetches without a field mask; that would
- * cost the full "Advanced" tier per request.
+ * display: rating, reviewCount, hours, phone, editorial summary, website,
+ * and geometry. Never fetches without a field mask; that would cost the
+ * full "Advanced" tier per request.
+ *
+ * Lounge photos are not loaded from this API at request time. Pages render
+ * the self-hosted copies in google_place_data.hosted_photos via
+ * lib/hosted-photos.ts. Do not build a places.googleapis.com media URL.
  *
  * Auth: uses NEXT_PUBLIC_GOOGLE_MAPS_KEY. The Places API (New) must be
  * enabled on the same Google Cloud project. HTTP-referrer restrictions on
@@ -137,16 +141,6 @@ export async function getPlaceDetails(placeId: string): Promise<GooglePlace | nu
     throw new Error(`Places Details failed (${res.status}): ${text.slice(0, 200)}`)
   }
   return (await res.json()) as GooglePlace
-}
-
-/**
- * Build a Google-hosted photo URL from a photo.name reference. Google's photo
- * URLs need the API key inline and are single-use redirects — safe to inline
- * server-side but do not proxy through your own domain (that violates ToS).
- * `maxWidthPx` caps at 4800 per the API; 1600 is a good gallery size.
- */
-export function photoUrl(photoName: string, maxWidthPx = 1600): string {
-  return `${PLACES_API_BASE}/${photoName}/media?maxWidthPx=${maxWidthPx}&key=${apiKey()}`
 }
 
 /**

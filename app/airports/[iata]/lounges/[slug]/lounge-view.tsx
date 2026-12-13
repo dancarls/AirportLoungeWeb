@@ -16,7 +16,7 @@ import LoungeClosureBanner from '@/components/LoungeClosureBanner'
 import LoungeDetailV2 from '@/components/LoungeDetailV2'
 import { getWeather } from '@/lib/weather'
 import { affiliate, AFFILIATE_REL } from '@/lib/affiliates'
-import { imageUrl } from '@/lib/image-url'
+import { loungePhotos, publicPlaceData } from '@/lib/hosted-photos'
 import AdSlot from '@/components/AdSlot'
 import type { Metadata } from 'next'
 import type { Lounge, Review, AccessType, Airport, Amenity } from '@/lib/types'
@@ -184,14 +184,20 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     name: string
     description: string | null
     airport: { name: string; city: string; iata_code: string } | null
-    images: Array<{ storage_path: string; is_primary: boolean }>
+    google_place_data: unknown
+    images: Array<{ storage_path: string; is_primary: boolean; sort_order?: number | null; alt_text?: string | null; is_ai_generated?: boolean }>
   }
   const rows = await db<MetaRow[]>`
-    SELECT l.name, l.description,
+    SELECT l.name, l.description, l.google_place_data,
       json_build_object('name', a.name, 'city', a.city, 'iata_code', a.iata_code) AS airport,
       COALESCE(
-        (SELECT json_agg(json_build_object('storage_path', i.storage_path, 'is_primary', i.is_primary)
-                         ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
+        (SELECT json_agg(json_build_object(
+           'storage_path', i.storage_path,
+           'is_primary', i.is_primary,
+           'sort_order', i.sort_order,
+           'alt_text', i.alt_text,
+           'is_ai_generated', i.is_ai_generated)
+           ORDER BY i.is_primary DESC, i.sort_order ASC NULLS LAST, i.id ASC)
          FROM lounge_images i WHERE i.lounge_id = l.id),
         '[]'::json
       ) AS images
@@ -210,9 +216,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (mismatch) permanentRedirect(mismatch)
 
   const airport = data.airport
-  const imgs = data.images ?? []
-  const primaryImg = imgs.find(i => i.is_primary) ?? imgs[0]
-  const ogImg = primaryImg ? imageUrl(primaryImg.storage_path) : null
+  const airportLabel = airport ? `${airport.name} (${code})` : code
+  const leadPhoto = loungePhotos({
+    googlePlaceData: data.google_place_data,
+    images: data.images,
+    loungeName: data.name,
+    airport: airportLabel,
+  })[0]
 
   // Hand-tuned per-slug CTR override wins when present; otherwise the
   // description falls through to a word-boundary-aware cut of the DB
@@ -235,7 +245,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: override?.title ?? `${data.name} | ${code} Airport Lounge`,
       description,
       url: canonicalUrl,
-      ...(ogImg && { images: [{ url: ogImg, width: 1200, height: 630, alt: data.name }] }),
+      ...(leadPhoto && {
+        images: [{
+          url: leadPhoto.url,
+          width: leadPhoto.width ?? 1200,
+          height: leadPhoto.height ?? 630,
+          alt: leadPhoto.alt,
+        }],
+      }),
     },
   }
 }
@@ -253,10 +270,6 @@ async function redirectMissingLounge(code: string): Promise<never> {
   `
   if (!rows[0]) notFound()
   permanentRedirect(destination)
-}
-
-function getImageUrl(path: string) {
-  return imageUrl(path)
 }
 
 // Reliable Material Symbols icon names for airport lounge amenities.
@@ -355,7 +368,10 @@ export async function renderLoungeDetail(
   const mismatch = loungePageRedirect(code, lounge.airport?.iata_code, slug)
   if (mismatch) permanentRedirect(mismatch)
 
-  const googlePlace = (lounge.google_place_data as GooglePlace | null) ?? null
+  // Public place payload only. Drops hosted_photos.source and the legacy
+  // photos array so a Google photo name cannot reach the rendered page.
+  const googlePlace = (publicPlaceData(lounge.google_place_data) as GooglePlace | null) ?? null
+  lounge.google_place_data = googlePlace
 
   // Load all other active lounges at this airport. Used for two things:
   //   1. The closure banner "alternatives" block (only when this lounge is
@@ -423,13 +439,20 @@ export async function renderLoungeDetail(
   ])
 
   const l = lounge as Lounge
-  const images = l.images ?? []
-  const primaryIdx = images.findIndex(i => i.is_primary)
-  const orderedImages = primaryIdx > 0
-    ? [images[primaryIdx], ...images.filter((_, i) => i !== primaryIdx)]
-    : images
-
-  const heroImg = orderedImages[0]
+  const airportLabel = l.airport?.name ? `${l.airport.name} (${code})` : code
+  const displayPhotos = loungePhotos({
+    googlePlaceData: googlePlace,
+    images: l.images,
+    loungeName: l.name,
+    airport: airportLabel,
+  })
+  const heroPhoto = displayPhotos[0]
+  const galleryImages = displayPhotos.map((photo, index) => ({
+    id: `photo-${index + 1}`,
+    src: photo.url,
+    thumbSrc: photo.thumbUrl,
+    alt_text: photo.alt,
+  }))
   const accessTypes = (l.access_types ?? []) as AccessType[]
 
   // Google Rich Results prefers each `item` to be an object with both an
@@ -531,8 +554,8 @@ export async function renderLoungeDetail(
       ? l.description.replace(/<[^>]*>/g, '').trim()
       : `${l.name} — airport lounge at ${l.airport?.name ?? code}`,
     url: `https://www.airportlounges.ca/airports/${code}/lounges/${l.slug}`,
-    ...(heroImg && {
-      image: getImageUrl(heroImg.storage_path),
+    ...(heroPhoto && {
+      image: heroPhoto.url,
     }),
     ...(l.airport && {
       address: {
@@ -618,12 +641,12 @@ export async function renderLoungeDetail(
       {/* ── HERO ─────────────────────────────────────────────────── */}
       <div className="max-w-container-max mx-auto px-margin-desktop pt-8">
         <section className="relative h-[460px] min-h-[360px] overflow-hidden">
-          {heroImg ? (
+          {heroPhoto ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
               className="w-full h-full object-cover"
-              src={getImageUrl(heroImg.storage_path)}
-              alt={heroImg.alt_text ?? l.name}
+              src={heroPhoto.url}
+              alt={heroPhoto.alt}
             />
           ) : (
             <LoungePlaceholder name={l.name} variant="hero" />
@@ -744,7 +767,7 @@ export async function renderLoungeDetail(
           )}
 
           {/* Photo gallery */}
-          <GalleryLightbox images={orderedImages} loungeName={l.name} />
+          <GalleryLightbox images={galleryImages} loungeName={l.name} />
 
           {/* Sponsored slot — routes to FinlyWealth category page best matched
               to this lounge's network (Aeroplan cards for MLL, general
@@ -1035,7 +1058,7 @@ export async function renderLoungeDetail(
 
           {/* Google Places enrichment — rating, photos, verified hours, Maps link.
               Renders nothing until the lounge is backfilled with google_place_data. */}
-          <GooglePlacesEnrichment place={googlePlace} loungeName={l.name} />
+          <GooglePlacesEnrichment place={googlePlace} loungeName={l.name} airport={airportLabel} />
 
           {/* Newsletter capture in the sidebar — high-intent slot */}
           <NewsletterCTA

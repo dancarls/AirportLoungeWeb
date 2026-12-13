@@ -12,6 +12,7 @@ import TerminalMapVisual from '@/components/TerminalMapVisual'
 import { getWeather } from '@/lib/weather'
 import { getAllPosts, getFeaturedPost } from '@/lib/blog'
 import { imageUrl } from '@/lib/image-url'
+import { loungePhotos, omitPrivatePlaceData } from '@/lib/hosted-photos'
 import type { Lounge, Airport } from '@/lib/types'
 import { formatRating } from '@/lib/format-rating'
 
@@ -37,10 +38,6 @@ export const revalidate = 300
 // required). The Postgres read is cached for `revalidate` seconds so repeat
 // hits do not open a connection. Airport and lounge URLs use on-demand ISR.
 export const dynamic = 'force-dynamic'
-
-function getImg(path: string) {
-  return imageUrl(path)
-}
 
 // Flagship airport IDs — featured content always comes from these
 const FLAGSHIP_AIRPORT_IDS = [
@@ -125,8 +122,16 @@ export default async function HomePage() {
   const airportCount = Number(airportCountRow[0]?.count ?? 0)
 
   const fl = featuredLounge as HomeLounge | null
-  const flPrimaryImg = fl?.images?.find((i: { is_primary: boolean }) => i.is_primary) ?? fl?.images?.[0]
-  const flImgUrl = flPrimaryImg ? getImg(flPrimaryImg.storage_path) : null
+  const flLead = fl
+    ? loungePhotos({
+        googlePlaceData: (fl as { google_place_data?: unknown }).google_place_data,
+        images: fl.images,
+        loungeName: fl.name,
+        airport: fl.airport ? `${fl.airport.name} (${fl.airport.iata_code})` : null,
+      })[0]
+    : undefined
+  const flImgUrl = flLead?.thumbUrl ?? null
+  const flForClient = fl ? omitPrivatePlaceData(fl) : null
 
   // Fetch weather for each map airport in parallel
   const weatherResults = mapAirports
@@ -312,8 +317,8 @@ export default async function HomePage() {
       })()}
 
       {/* ── FEATURED LOUNGE (with working buttons + modals) ─────── */}
-      {fl && (
-        <FeaturedLoungeSection lounge={fl} primaryImageUrl={flImgUrl} />
+      {flForClient && (
+        <FeaturedLoungeSection lounge={flForClient} primaryImageUrl={flImgUrl} />
       )}
 
       {/* ── INTERACTIVE TOOLS PROMO ─────────────────────────────── */}
@@ -330,16 +335,21 @@ export default async function HomePage() {
           {renownedLounges.length > 0 ? (
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {renownedLounges.map(lounge => {
-                const img  = lounge.images?.find((i: { is_primary: boolean }) => i.is_primary) ?? lounge.images?.[0]
                 const iata = lounge.airport?.iata_code
+                const lead = loungePhotos({
+                  googlePlaceData: (lounge as { google_place_data?: unknown }).google_place_data,
+                  images: (lounge as HomeLounge).images,
+                  loungeName: lounge.name,
+                  airport: lounge.airport ? `${lounge.airport.name} (${iata})` : iata,
+                })[0]
                 return (
                   <Link key={lounge.id}
                     href={iata ? `/airports/${iata}/lounges/${lounge.slug}` : '/lounges'}
                     className="bg-white fine-border group cursor-pointer overflow-hidden block">
                     <div className="aspect-[4/3] overflow-hidden relative bg-secondary-container">
-                      {img ? (
+                      {lead ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={getImg(img.storage_path)} alt={lounge.name}
+                        <img src={lead.thumbUrl} alt={lead.alt}
                           className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center">
@@ -373,14 +383,13 @@ export default async function HomePage() {
             /* Fallback showcase */
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               {[
-                { name:'Air Canada Maple Leaf Lounge', airport:'YYZ', terminal:'T1', rating:'4.8', tags:['Business Class','Air Canada Altitude'], href:'/airports/YYZ/lounges/ac-maple-leaf-lounge-international-yyz', img:'https://lh3.googleusercontent.com/aida-public/AB6AXuAtO22ExhjNghpFztoO3sP7dhkL9RmAYYCKZZO6vsXBlO13JtnaUPQMgO5Q6ooU9QyVsvHyaTaifKN_I9zG2MWkPbB4xAN4aBSDYWyFCIIKTY90N4yjFx2cYS2fsk1BaJa-YufPuoFh6lErDGvo91aDQnNXIYWexA0nzYzUtEcmXmoPEiU0MTN-jpkPcnTRn2QuhmokaUQhcyjp3G1ANGfuiPbpDOnWaLFMfEO_QYqE-vz7Wqe0HeyPnjxQ3_SHLg4pIOOGzxNXn51O' },
-                { name:'Plaza Premium First Lounge',    airport:'YVR', terminal:'Intl',rating:'4.7', tags:['Priority Pass','DragonPass'],          href:'/airports/YVR/lounges/plaza-premium-first-yvr', img:'https://lh3.googleusercontent.com/aida-public/AB6AXuC9m6f_mOaxYRfeHpcrj1iCfkNykD54AODxJcRgbd7MJzO5BpxlV6KOflL583VaJkdwc1rxNXxz2vJMMsH4cv7IZRbhK0P3WjX78WH5zu_Iybd3rX92jVmqdIN-WgsRgD1xuM6L6kyYf1nb9o0TrJQNQDS6xlfwkjVUq-Ie7Qfn8L1-wR_3qisMCGpieEH3IA_Ry5lPDAqYbye2ESlKRJcOxf5mS0T2xIvYeCVEkRu8SJM__jsRRvGPacnsdCCbhp-li8UZxOCM8jEQ' },
-                { name:'Air Canada Signature Suite',    airport:'YYZ', terminal:'T1', rating:'4.9', tags:['Super Elite 100K','Invitation Only'],   href:'/airports/YYZ/lounges/ac-signature-suite-yyz', img:'https://lh3.googleusercontent.com/aida-public/AB6AXuCVhhz58CUA54OconUPBzNnuEXlVw1HyiFdYPmiXJeND-guKgs0-b3_OnboFf1KR2oI4Bo4q7TMzDabMVJlGbQy6JUbTFfoyuexjiPOzbTkk3WqiAajL7xEgyQd83esElACwj6YLMsD83ZyYgs6Cv5mRh-2mN51sT8tq41kcS2exYd5HcqX80jTFiAbbpPxC_n7X3uNgm_xKDc4LY2d_5pcXinfNo9Zpu4M7Pf2WFI7JSVqLfdkjVk8W9pXu04bSxciH6mhZjiqbIVo' },
+                { name:'Air Canada Maple Leaf Lounge', airport:'YYZ', terminal:'T1', rating:'4.8', tags:['Business Class','Air Canada Altitude'], href:'/airports/YYZ/lounges/ac-maple-leaf-lounge-international-yyz' },
+                { name:'Plaza Premium First Lounge',    airport:'YVR', terminal:'Intl',rating:'4.7', tags:['Priority Pass','DragonPass'],          href:'/airports/YVR/lounges/plaza-premium-first-yvr' },
+                { name:'Air Canada Signature Suite',    airport:'YYZ', terminal:'T1', rating:'4.9', tags:['Super Elite 100K','Invitation Only'],   href:'/airports/YYZ/lounges/ac-signature-suite-yyz' },
               ].map(c => (
                 <Link key={c.name} href={c.href} className="bg-white fine-border group cursor-pointer overflow-hidden block">
-                  <div className="aspect-[4/3] overflow-hidden relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500" src={c.img} alt={c.name} />
+                  <div className="aspect-[4/3] overflow-hidden relative bg-secondary-container flex items-center justify-center">
+                    <span className="material-symbols-outlined text-secondary" style={{ fontSize: '48px' }}>local_bar</span>
                     <div className="absolute top-4 left-4 bg-primary text-white text-[10px] px-2 py-1 uppercase tracking-tighter">{c.airport} • {c.terminal}</div>
                   </div>
                   <div className="p-8">

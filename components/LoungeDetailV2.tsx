@@ -31,7 +31,6 @@ import ReviewCard from '@/components/ReviewCard'
 import ReviewAuthGate from '@/components/ReviewAuthGate'
 import { affiliate, AFFILIATE_REL } from '@/lib/affiliates'
 import {
-  getImageUrl,
   amenityIcon,
   DAY_ORDER,
   accessTierIcon,
@@ -41,7 +40,7 @@ import {
   sellsWalkInDayPass,
   closureStatusCopy,
 } from '@/lib/lounge-helpers'
-import { photoUrl as googlePhotoUrl } from '@/lib/google-places'
+import { loungePhotos, type DisplayPhoto } from '@/lib/hosted-photos'
 import type { Lounge, Review, AccessType } from '@/lib/types'
 import type { GooglePlace } from '@/lib/google-places'
 import { formatRating } from '@/lib/format-rating'
@@ -93,22 +92,20 @@ export default function LoungeDetailV2({
   code,
   cardsCta,
 }: Props) {
-  const images   = l.images ?? []
-  const primaryIdx = images.findIndex(i => i.is_primary)
-  const orderedImages = primaryIdx > 0
-    ? [images[primaryIdx], ...images.filter((_, i) => i !== primaryIdx)]
-    : images
-
-  // Hero-photo pipeline: prefer local uploads, then fall back to Google Places
-  // photos (the enrichment already fetches up to 10 per lounge). Every hero
-  // slot has provenance metadata so the UI can render the Google-attribution
-  // caption when required by Google's Places API terms.
-  const heroPhotos = buildHeroPhotos(orderedImages, googlePlace, l.name)
+  const airportLabel = [l.airport?.name, code ? `(${code})` : null].filter(Boolean).join(' ')
+  const displayPhotos = loungePhotos({
+    googlePlaceData: googlePlace,
+    images: l.images,
+    loungeName: l.name,
+    airport: airportLabel,
+  })
+  const realPhotos = displayPhotos.filter(photo => photo.provenance !== 'ai')
+  const heroPhotos = (realPhotos.length > 0 ? realPhotos : displayPhotos).slice(0, 3)
   const heroPrimary   = heroPhotos[0]
   const heroSecondary = heroPhotos[1]
   const heroTertiary  = heroPhotos[2]
-  const hasGooglePhotoInHero = heroPhotos.some(p => p?.provenance === 'google')
-  const hasAiPhotoInHero     = heroPhotos.some(p => p?.provenance === 'ai')
+  const hasAiPhotoInHero = heroPrimary?.provenance === 'ai'
+  const photoCredit = [...new Set(heroPhotos.map(photo => photo.attribution).filter((name): name is string => !!name))]
 
   const accessTypes = (l.access_types ?? []) as AccessType[]
   const closure = closureStatusCopy(l.closure_status, l.closure_reopen_estimate ?? null)
@@ -251,7 +248,7 @@ export default function LoungeDetailV2({
             </div>
           </div>
 
-          {/* ── HERO GALLERY: 1 large + 2 stacked (falls back to Google Places) ── */}
+          {/* ── HERO GALLERY: full-size hosted photos, then local uploads ── */}
           <div className="mt-6 grid grid-cols-1 md:grid-cols-12 gap-2 rounded-xl overflow-hidden shadow-2xl">
             <div className="md:col-span-8 relative h-72 lg:h-96 group">
               {heroPrimary ? (
@@ -274,9 +271,7 @@ export default function LoungeDetailV2({
                     </span>
                     {hasAiPhotoInHero
                       ? 'AI-generated placeholder · real photos coming soon'
-                      : hasGooglePhotoInHero
-                        ? `${heroPhotos.length} photo${heroPhotos.length === 1 ? '' : 's'} · via Google`
-                        : `${orderedImages.length} verified photo${orderedImages.length === 1 ? '' : 's'}`}
+                      : `${displayPhotos.length} photo${displayPhotos.length === 1 ? '' : 's'}${photoCredit.length > 0 ? ` · ${photoCredit.join(', ')}` : ''}`}
                   </span>
                   {l.terminal && (
                     <span className="font-mono text-[#68dba9] text-xs bg-[#0e2a38]/60 backdrop-blur-md px-3 py-1 rounded-full">
@@ -691,7 +686,7 @@ export default function LoungeDetailV2({
             )}
 
             {/* ─── PHOTO GALLERY (extra photos beyond the hero grid) ─── */}
-            {orderedImages.length > 3 && (
+            {displayPhotos.length > 3 && (
               <section id="gallery" className="bg-white rounded-xl p-6 md:p-8 border border-[#e5e7eb] space-y-4">
                 <div>
                   <div className="flex items-center gap-2 text-[#059669] text-[11px] font-bold uppercase tracking-[0.08em] mb-1">
@@ -702,7 +697,7 @@ export default function LoungeDetailV2({
                     More Photos of {l.name}
                   </h2>
                 </div>
-                <GalleryLightbox images={orderedImages} loungeName={l.name} />
+                <GalleryLightbox images={galleryImages(displayPhotos)} loungeName={l.name} />
               </section>
             )}
 
@@ -1013,7 +1008,7 @@ export default function LoungeDetailV2({
             )}
 
             {/* Google Places enrichment */}
-            <GooglePlacesEnrichment place={googlePlace} loungeName={l.name} />
+            <GooglePlacesEnrichment place={googlePlace} loungeName={l.name} airport={airportLabel} />
 
             {/* Newsletter */}
             <NewsletterCTA
@@ -1111,36 +1106,13 @@ function MetaTile({ icon, label, value }: { icon: string; label: string; value: 
   )
 }
 
-// ────────────────────────────────────────────────────────────────────────────
-// Hero photos: prefer local uploads (curated), fall back to Google Places
-// photos (up to 3 total). Every entry carries provenance so the UI can render
-// the "via Google" attribution required by Google Places API terms.
-// ────────────────────────────────────────────────────────────────────────────
-interface HeroPhoto {
-  url: string
-  alt: string
-  provenance: 'local' | 'google' | 'ai'
-}
-
-function buildHeroPhotos(
-  localImages: Array<{ storage_path: string; alt_text: string | null; is_ai_generated?: boolean }>,
-  googlePlace: GooglePlace | null,
-  loungeName: string,
-): HeroPhoto[] {
-  const HERO_COUNT = 3
-  const locals: HeroPhoto[] = localImages.slice(0, HERO_COUNT).map((img, i) => ({
-    url: getImageUrl(img.storage_path),
-    alt: img.alt_text ?? `${loungeName} — interior view ${i + 1}`,
-    provenance: img.is_ai_generated ? 'ai' : 'local',
+function galleryImages(photos: DisplayPhoto[]) {
+  return photos.map((photo, index) => ({
+    id: `photo-${index + 1}`,
+    src: photo.url,
+    thumbSrc: photo.thumbUrl,
+    alt_text: photo.alt,
   }))
-  if (locals.length >= HERO_COUNT) return locals
-  const need = HERO_COUNT - locals.length
-  const gPhotos = (googlePlace?.photos ?? []).slice(0, need).map((p, i) => ({
-    url: googlePhotoUrl(p.name, 1600),
-    alt: `${loungeName} — photo ${locals.length + i + 1} (via Google)`,
-    provenance: 'google' as const,
-  }))
-  return [...locals, ...gPhotos]
 }
 
 // ────────────────────────────────────────────────────────────────────────────
