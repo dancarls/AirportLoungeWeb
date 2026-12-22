@@ -13,7 +13,7 @@
     "check:links": "node --experimental-strip-types scripts/check-internal-links.ts"
   },
   "dependencies": {
-    "@sentry/nextjs": "^10.57.0",
+    "@sentry/nextjs": "^10.75.2",
     "@supabase/ssr": "^0.6.1",
     "@supabase/supabase-js": "^2.49.1",
     "date-fns": "^4.1.0",
