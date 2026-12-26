@@ -87,7 +87,7 @@ function Board({ iata, rows }: { iata: string; rows: FlightStatus[] }) {
           const status = flightStatusLabel(f.status, f.departure.delay)
           const scheduled = flightClock(f.departure.scheduledTime)
           const revised = f.departure.estimatedTime ? flightClock(f.departure.estimatedTime) : scheduled
-          const struck = status.tone === 'delay' || status.tone === 'cancel'
+          const struck = status.tone === 'cancel' || (status.tone === 'delay' && revised !== scheduled)
           return (
             <li key={`${f.flightNumber}-${i}`} className="p-3 flex items-center gap-3">
               <div className="w-14 shrink-0 text-center">
