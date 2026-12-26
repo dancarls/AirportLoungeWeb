@@ -7,6 +7,7 @@
 const WALK_IN_PRICE_CONFIRMED = new Set([
   'national bank lounge',
   'desjardins odyssey lounge (international)',
+  'desjardins odyssey lounge (transborder)',
 ])
 
 /**

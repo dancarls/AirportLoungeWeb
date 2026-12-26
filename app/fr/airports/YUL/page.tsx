@@ -73,7 +73,7 @@ const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Onze salons à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en juillet 2025), le Salon Air France-KLM par Plaza Premium, le Salon Odyssée Desjardins (transfrontalier), les trois Salons Feuille d\'érable Air Canada, et les deux Cafés Air Canada.',
+          'Onze salons à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en juillet 2025), le Salon Air France-KLM par Plaza Premium, les deux Salons Odyssée Desjardins (international et transfrontalier), les trois Salons Feuille d\'érable Air Canada, et les deux Cafés Air Canada.',
       },
     },
     {
@@ -321,7 +321,7 @@ export default async function YulAirportHubFr() {
                     <span className="material-symbols-outlined text-sand-dark shrink-0 group-open:rotate-180 transition-transform" style={{ fontSize: '20px' }}>expand_more</span>
                   </summary>
                   <div className="px-5 pb-5 text-on-surface-variant text-sm leading-relaxed border-t border-outline-variant/20 pt-4">
-                    Onze salons à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en juillet 2025), le Salon Air France-KLM par Plaza Premium, le Salon Odyssée Desjardins (transfrontalier), les trois Salons Feuille d'érable Air Canada, et les deux Cafés Air Canada.
+                    Onze salons à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en juillet 2025), le Salon Air France-KLM par Plaza Premium, les deux Salons Odyssée Desjardins (international et transfrontalier), les trois Salons Feuille d'érable Air Canada, et les deux Cafés Air Canada.
                   </div>
                 </details>
 

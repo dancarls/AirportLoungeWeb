@@ -153,7 +153,7 @@ export const CARDS: Card[] = [
     name: 'Desjardins Odyssey Visa Infinite Privilege',
     issuer: 'Desjardins',
     network: 'visa',
-    annualFee: 180,
+    annualFee: 395,
     affiliateKey: 'finlywealth-lounge-access-cards',
     accessKeys: ['Desjardins Odyssey Visa Infinite Privilege', 'Desjardins Odyssey World Elite Mastercard', 'Desjardins Odyssey Gold Visa'],
     blurb: 'Desjardins Odyssey Lounge access at YUL',
