@@ -1,4 +1,5 @@
 import 'server-only'
+import fixture from '@/lib/test-fixture.json'
 import postgres from 'postgres'
 import type { Sql } from 'postgres'
 import { after } from 'next/server'
@@ -119,7 +120,33 @@ function isConnectTimeout(err: unknown): boolean {
   return typeof err === 'object' && err !== null && (err as { code?: string }).code === 'CONNECT_TIMEOUT'
 }
 
+/** TEST BRANCH ONLY: answers reads from saved public lounge records. Never merge. */
+function fixtureRead(strings: readonly string[], values: unknown[]): unknown[] {
+  const text = strings.join('?')
+  const lounges = fixture as unknown as Array<Record<string, any>>
+  const airports = [...new Map(lounges.map(l => [l.airport_id, {
+    id: l.airport_id, is_active: true, country: 'Canada', country_code: 'CA', timezone: 'America/Toronto',
+    latitude: l.latitude, longitude: l.longitude, terminal_map_url: null, website: null, ...l.airport,
+  }])).values()]
+  if (/INSERT|UPDATE|DELETE/.test(text)) throw new Error('fixture is read-only')
+  if (/SELECT COUNT/.test(text)) return [{ count: String(/FROM lounges/.test(text) ? 56 : 22) }]
+  const has = (v: unknown) => values.some(x => x === v || (Array.isArray(x) && x.includes(v)))
+  if (/^\s*SELECT[\s\S]*?FROM airports/.test(text) && !/^[\s\S]*FROM lounges l\s+JOIN/.test(text)) {
+    const list = /iata_code = \?/.test(text) ? airports.filter(a => has(a.iata_code)) : airports
+    return list.map(a => ({ ...a, lounges: lounges.filter(l => l.airport_id === a.id) }))
+  }
+  if (/FROM lounges/.test(text)) {
+    let list = lounges.map(l => ({ ...l, airport: airports.find(a => a.id === l.airport_id), google_place_data: null }))
+    if (values.some(v => lounges.some(l => l.slug === v))) list = list.filter(l => has((l as any).slug))
+    else if (values.some(v => airports.some(a => has(a.id)))) list = list.filter(l => has((l as any).airport_id))
+    const limit = text.match(/LIMIT (\d+)\s*$/)
+    return limit ? list.slice(0, Number(limit[1])) : list
+  }
+  return []
+}
+
 const dbCall = (...args: unknown[]) => {
+  if (Array.isArray(args[0])) return Promise.resolve(fixtureRead(args[0] as string[], args.slice(1)))
   const run = () => {
     const client = sql()
     const release = queries.begin()

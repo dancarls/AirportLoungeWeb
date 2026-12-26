@@ -2,6 +2,20 @@ import { createServerClient } from '@supabase/ssr'
 import { NextResponse, type NextRequest } from 'next/server'
 
 export async function middleware(request: NextRequest) {
+  // TEST BRANCH ONLY: refuse chosen scripts when the page address asks for it.
+  const path = request.nextUrl.pathname
+  if (path.startsWith('/_next/static/chunks/')) {
+    const mode = /[?&]fail=(\w+)/.exec(request.headers.get('referer') ?? '')?.[1]
+    const refuse =
+      mode === 'all' ? true
+      : mode === 'layout' ? /\/chunks\/app\/(layout|error|global-error)-/.test(path)
+      : mode === 'page' ? /\/chunks\/app\/.*page-/.test(path)
+      : false
+    return refuse
+      ? new NextResponse('refused for the test', { status: 503, headers: { 'cache-control': 'no-store' } })
+      : NextResponse.next()
+  }
+
   let supabaseResponse = NextResponse.next({ request })
 
   const supabase = createServerClient(
@@ -51,5 +65,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
+  matcher: ['/_next/static/chunks/:path*', '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)'],
 }
