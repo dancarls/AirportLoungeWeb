@@ -7,6 +7,8 @@
 
 import { imageUrl } from '@/lib/image-url'
 
+export { sellsWalkInDayPass } from './walk-in-day-pass'
+
 export { closureStatusCopy, type ClosureStatusCopy } from './closure-status'
 
 export function getImageUrl(path: string) {
@@ -137,26 +139,6 @@ const OPERATOR_AFFILIATES: { match: RegExp; key: 'plaza-premium-booking' | 'aspi
   { match: /plaza premium/i, key: 'plaza-premium-booking', brand: 'Plaza Premium',    cta: 'View on Plaza Premium',    primaryHost: 'plazapremiumlounge.com' },
   { match: /aspire/i,        key: 'aspire-lounge-booking', brand: 'Executive Lounges', cta: 'View on Executive Lounges', primaryHost: 'executivelounges.com' },
 ]
-
-/**
- * Whether the operator brand ACTUALLY sells walk-in day passes to the general
- * public. Used by the UI to decide whether to display `guest_fee` as a
- * prominent "Book Now $XX" price on the primary card. Air Canada MLLs have
- * a `guest_fee` in the DB — but that is the additional-guest fee an eligible
- * *member* pays to bring a companion, NOT a walk-in ticket price. Showing it
- * as "Book Now $59" would be misleading to a non-member reader.
- */
-export function sellsWalkInDayPass(loungeName: string, accessTypes: readonly { type: string; name: string }[]): boolean {
-  const n = loungeName.toLowerCase()
-  if (n.includes('plaza premium')) return true
-  if (n.includes('aspire'))         return true
-  if (n.includes('westjet'))        return true
-  // Fall-through: only if the DB explicitly marks a day_pass access type NOT
-  // labelled as an "add-on" or "fare" (which are fare-conditional, not walk-in)
-  return accessTypes.some(at =>
-    at.type === 'day_pass' && !/add[- ]on|fare/i.test(at.name)
-  )
-}
 
 // Domains we treat as verified stable operator sites — checked 2026-09-14.
 // Any lounge.website hostname not on this list is treated as suspect and we
