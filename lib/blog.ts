@@ -153,7 +153,7 @@ const sleepPodsContent = `
   <li><strong>Format:</strong> Wider-seat lounge sections + shower suites (no dedicated pods)</li>
   <li><strong>Time limit:</strong> 2 hours on Priority Pass; longer if you pay walk-in or hold an Amex-tier entry</li>
   <li><strong>Access:</strong> Priority Pass (via Amex Platinum, Amex Business Platinum, Scotiabank Platinum Amex, or standalone membership), Amex Platinum direct entry, DragonPass via Visa Airport Companion or Mastercard Travel Pass, walk-in day pass at Plaza Premium's published rate.</li>
-  <li><strong>Extra cost:</strong> Included with card / membership; walk-in from about $69 CAD</li>
+  <li><strong>Extra cost:</strong> Included with card / membership; walk-in from $68 CAD for 2 hours, tax included</li>
   <li><strong>Operating hours:</strong> 24/7 — the only Canadian lounge that never closes</li>
 </ul>
 
@@ -165,7 +165,7 @@ const sleepPodsContent = `
   <li><strong>Format:</strong> Quiet nap corner (no pods; expanded seat spacing)</li>
   <li><strong>Time limit:</strong> Standard Plaza Premium 2-hour Priority Pass stay; longer if you pay walk-in</li>
   <li><strong>Access:</strong> Priority Pass (Amex-issued cards + Scotiabank Platinum Amex), Amex Platinum direct, DragonPass, walk-in day pass</li>
-  <li><strong>Extra cost:</strong> Included with card; walk-in around $60–65 CAD</li>
+  <li><strong>Extra cost:</strong> Included with card; walk-in from $73 CAD for 2 hours, tax included</li>
   <li><strong>Operating hours:</strong> 04:00 to 21:00 (verify on the day)</li>
 </ul>
 
@@ -1172,7 +1172,7 @@ ${yvrDomesticClosureAddendum}
 
 <h3>#8 — Plaza Premium Domestic Pier B, Vancouver (YVR)</h3>
 
-<p><em>Access: Priority Pass and DragonPass (lounge free; shower = +$25 CAD); walk-in from $48 CAD for 3 hours with shower included in some packages. Domestic terminal only.</em></p>
+<p><em>Access: Priority Pass and DragonPass (lounge free; shower = +$25 CAD); walk-in from $68 CAD for 2 hours, tax included. Domestic terminal only.</em></p>
 
 <p>For domestic departures at YVR, Plaza Premium at Pier B (Gate B15) is the only Priority Pass shower option available — and it comes with a $25 CAD surcharge on top of lounge entry. The lounge itself is free with a PP or DragonPass card. Shower rooms are confirmed present and available during opening hours (5 AM to 10 PM daily).</p>
 
