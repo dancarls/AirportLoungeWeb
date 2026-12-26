@@ -4575,7 +4575,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Is there a 24-hour airport lounge in Canada?',
-        answer: 'Yes — the Plaza Premium Lounge at YVR International Departures is open 24 hours a day, every day. It is the only Canadian airport lounge that never closes. It accepts Priority Pass (2-hour stay limit), DragonPass via Visa Airport Companion, Amex Platinum direct entry, and walk-in day passes from about $69 CAD.',
+        answer: 'Yes — the Plaza Premium Lounge at YVR International Departures is open 24 hours a day, every day. It is the only Canadian airport lounge that never closes. It accepts Priority Pass (2-hour stay limit), DragonPass via Visa Airport Companion, Amex Platinum direct entry, and walk-in day passes from $68 CAD for 2 hours, tax included.',
       },
       {
         question: 'Can I sleep at a Canadian airport lounge?',
