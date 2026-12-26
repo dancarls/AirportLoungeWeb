@@ -71,10 +71,10 @@ const CARDS = [
   {
     name: 'RBC Avion Visa Infinite Privilege',
     fee: '$399',
-    lounges: 'DragonPass (6 complimentary visits/yr); Desjardins Odyssey Lounges at YUL',
+    lounges: 'DragonPass (6 complimentary visits/yr), including the Desjardins Odyssey lounge for US flights at YUL',
     guests: 'Shared visit pool — bringing a guest uses two of your 6 annual visits',
     mll: '❌ No',
-    highlight: 'Best DragonPass card — the only major Canadian route into Desjardins Odyssey lounges at YUL.',
+    highlight: 'Six DragonPass visits a year, including the Desjardins Odyssey lounge for US flights at YUL.',
     affiliateKey: 'finlywealth-rbc-avion-vip' as const,
   },
   {
@@ -344,7 +344,7 @@ export default function BestCreditCardsForLoungeAccessPage() {
                 { type: 'Frequent traveller with a companion', pick: 'Amex Aeroplan Reserve', why: 'Unlimited free Priority Pass guests means your partner enters every lounge at no cost. Also unlocks Maple Leaf Lounges on Air Canada flights.' },
                 { type: 'US business traveller', pick: 'Amex Platinum', why: 'Amex Centurion Lounge access when travelling to the US, plus Delta Sky Club on Delta flights (through Feb 2027) and full Priority Pass.' },
                 { type: 'Air Canada loyalist', pick: 'CIBC or TD Aeroplan Visa Infinite Privilege', why: 'Highest Aeroplan earn rates on Air Canada spend, plus Maple Leaf Lounge access. CIBC wins on AC tickets specifically (2x), TD wins on everyday spending.' },
-                { type: 'YUL / Quebec-based traveller', pick: 'RBC Avion Visa Infinite Privilege', why: 'Only major Canadian card that unlocks Desjardins Odyssey lounges at Montreal via DragonPass. Plus 6 DragonPass visits/yr elsewhere.' },
+                { type: 'YUL / Quebec-based traveller', pick: 'RBC Avion Visa Infinite Privilege', why: '6 DragonPass visits a year, usable at the Desjardins Odyssey lounge for US flights at Montreal and at other DragonPass lounges.' },
                 { type: 'Two lounge trips per year (occasional)', pick: 'Scotia Passport Visa Infinite', why: 'Breaks even in 3 visits. If you fly rarely, don\'t pay $599–$799 for benefits you won\'t use.' },
               ].map((row) => (
                 <div key={row.type} className="bg-white border border-outline-variant/30 p-5">
@@ -391,7 +391,7 @@ export default function BestCreditCardsForLoungeAccessPage() {
             </p>
             <ul className="space-y-3 text-on-surface-variant leading-relaxed">
               <li><strong>Scotia Passport ($150):</strong> Breaks even in <strong>3 lounge visits per year</strong>. The cheapest way into a Canadian airport lounge for anyone who travels 3+ times annually.</li>
-              <li><strong>RBC Avion VIP ($399):</strong> Breaks even in <strong>7 visits per year</strong>. Add DragonPass Desjardins Odyssey access at YUL for the strongest Quebec-based value.</li>
+              <li><strong>RBC Avion VIP ($399):</strong> Breaks even in <strong>7 visits per year</strong>. At YUL, those visits work at the Desjardins Odyssey lounge for US flights.</li>
               <li><strong>TD or CIBC Aeroplan VIP ($599):</strong> Breaks even in <strong>10 MLL visits per year</strong> with a companion. Add the annual Air Canada companion voucher (~$300 value) and 8 lounge visits pays the card off.</li>
               <li><strong>Amex Aeroplan Reserve ($599):</strong> Breaks even in <strong>6 combined MLL + Priority Pass visits</strong> per year, because you effectively get two lounge networks for one fee.</li>
               <li><strong>Amex Platinum ($799):</strong> After the $200 travel credit and $200 dining credit, the net cost is about <strong>$399</strong>. At $50 per lounge entry, that is roughly <strong>8 solo visits or 4 couple trips per year</strong> to break even on lounges alone. A major benefit change on January 1, 2027 caps Plaza Premium and Priority Pass at 6 visits each per calendar year unless you spend $20,000/year on the card — factor that into the math before applying.</li>

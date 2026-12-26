@@ -22,13 +22,13 @@ const yulLoungeAccessContentFr = `
     <tr><td><strong>Salon International Aspire</strong> (portes 52-53)</td><td>International</td><td>Amex Platine, Business Platine (entrée directe)</td><td>Priority Pass, DragonPass, DreamFolks, laissez-passer d'un jour à l'entrée</td></tr>
     <tr><td><strong>Salon American Express Aspire</strong> (portes 1-2, ouvert en août 2025)</td><td>Domestique</td><td>Amex Platine, Business Platine (entrée directe)</td><td>Priority Pass, DragonPass, DreamFolks, laissez-passer d'un jour à l'entrée</td></tr>
     <tr><td><strong>Salon Air France – KLM par Plaza Premium</strong> (portes 55-57)</td><td>International</td><td>Billet Classe Affaires Air France / KLM uniquement ; fermé à Priority Pass de 15 h 30 à 18 h 30 chaque jour</td><td>Priority Pass en dehors de la plage AF/KL — téléphonez à l'avance</td></tr>
-    <tr><td><strong>Salon Odyssée Desjardins</strong> par Plaza Premium (au-dessus de la porte 81)</td><td>Transfrontalier (États-Unis)</td><td>Visa Infinite Odyssée Desjardins (directe), <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platine</a></td><td>Priority Pass, DragonPass, laissez-passer d'un jour (4 h 30 – 20 h 30, séjour 2 h)</td></tr>
+    <tr><td><strong>Salon Odyssée Desjardins</strong> par Plaza Premium (au-dessus de la porte 81)</td><td>Transfrontalier (États-Unis)</td><td>Visa Infinite Odyssée Desjardins (directe), <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platine</a></td><td>Priority Pass, DragonPass, laissez-passer d'un jour (4 h – 20 h, séjour 2 h)</td></tr>
     <tr><td><strong>Salon Feuille d'érable Air Canada</strong> (porte 53 international, portes 1-2 domestique, portes 73-74 transfrontalier)</td><td>Les trois zones</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">Visa Infinite Privilège Aéroplan TD</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">Visa Infinite Privilège Aéroplan CIBC</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aéroplan Réserve</a></td><td>Non admissible à Priority Pass ; Aéroplan 50K+, Star Alliance Gold ou billet Classe Affaires</td></tr>
     <tr><td><strong>Café Air Canada</strong> — Domestique (porte A2, depuis mars 2025) et Transfrontalier (portes 73-74, depuis mars 2026)</td><td>Domestique + Transfrontalier</td><td>Même accès que le Salon Feuille d'érable</td><td>Non admissible à Priority Pass ; entrée eGate, pas de comptoir d'enregistrement</td></tr>
   </tbody>
 </table>
 
-<p>Sept espaces distincts à travers trois zones. Celui qui s'applique à vous dépend d'où vous volez, à quelle fréquence et quelle carte est déjà dans votre portefeuille.</p>
+<p>Onze espaces à travers trois zones. Celui qui s'applique à vous dépend d'où vous volez, à quelle fréquence et quelle carte est déjà dans votre portefeuille.</p>
 
 <h2>Les six cartes à considérer pour YUL</h2>
 
@@ -93,13 +93,13 @@ const yulLoungeAccessContentFr = `
 <p>Pour les voyageurs basés à Montréal qui font quelques voyages internationaux par année, la <a href="https://www.finlywealth.com/credit-cards/reviews/national-bank-world-elite-mastercard" target="_blank" rel="sponsored nofollow noopener">Mastercard Mondiale Élite Banque Nationale</a> à 150 $ est inégalée. C'est la seule carte canadienne qui ouvre le Salon Banque Nationale à YUL — visites illimitées pour le titulaire principal, un invité et deux enfants de moins de 12 ans.</p>
 
 <h3>Combien de salons l'aéroport Montréal-Trudeau compte-t-il ?</h3>
-<p>Sept espaces distincts à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en août 2025), le Salon Air France-KLM par Plaza Premium, le Salon Odyssée Desjardins (transfrontalier), les trois Salons Feuille d'érable Air Canada, et les deux Cafés Air Canada.</p>
+<p>Onze espaces à travers trois zones : le Salon Banque Nationale (international, espace temporaire), le Salon International Aspire, le Salon American Express Aspire (domestique, ouvert en août 2025), le Salon Air France-KLM par Plaza Premium, les deux Salons Odyssée Desjardins (international près de la porte 63, transfrontalier au-dessus de la porte 81), les trois Salons Feuille d'érable Air Canada, et les deux Cafés Air Canada.</p>
 
 <h3>Est-ce que Priority Pass fonctionne au Salon Banque Nationale à YUL en ce moment ?</h3>
 <p>L'acceptation de Priority Pass au Salon Banque Nationale temporaire (ouvert le 1er août 2026) n'est pas confirmée dans les avis de l'opérateur en date du 13 octobre 2026. À vérifier dans l'application Priority Pass avant de vous y rendre.</p>
 
 <h3>Puis-je entrer dans un salon à YUL sans carte de crédit ?</h3>
-<p>Oui, aux salons Aspire (International et Domestique) et au Salon Odyssée Desjardins. Le Salon Aspire Amex commence à 60 $ CAD en ligne, taxes comprises, et Desjardins affiche 42 $ CAD plus taxes.</p>
+<p>Oui, aux salons Aspire (International et Domestique) et aux deux Salons Odyssée Desjardins. Le Salon Aspire Amex commence à 60 $ CAD en ligne, taxes comprises, et Desjardins affiche 42 $ CAD plus taxes.</p>
 
 <h2>Sources</h2>
 <ul>

@@ -7,6 +7,7 @@ const filedAsMembership = [{ type: 'membership', name: 'Paid Day Pass' }]
 test('Montréal lounges with a confirmed day pass price show it as a walk-in price', () => {
   assert.equal(sellsWalkInDayPass('National Bank Lounge', filedAsMembership), true)
   assert.equal(sellsWalkInDayPass('Desjardins Odyssey Lounge (International)', filedAsMembership), true)
+  assert.equal(sellsWalkInDayPass('Desjardins Odyssey Lounge (Transborder)', filedAsMembership), true)
 })
 
 test('an Air Canada guest fee is still not shown as a walk-in price', () => {

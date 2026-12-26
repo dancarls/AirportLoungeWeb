@@ -166,7 +166,7 @@ export default async function AirportsPage({ searchParams }: Props) {
         name: 'How do I get into a Canadian airport lounge with a credit card?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Premium travel cards like American Express Platinum, Scotiabank Passport Visa Infinite, and CIBC Aventura Visa Infinite Privilege typically include complimentary Priority Pass or DragonPass memberships. These give you access to most independent lounges across Canada, including Plaza Premium, Aspire, and Desjardins Odyssey lounges.',
+          text: 'Premium travel cards like American Express Platinum, Scotiabank Passport Visa Infinite, and CIBC Aventura Visa Infinite Privilege typically include complimentary Priority Pass or DragonPass memberships. These give you access to most independent lounges across Canada, including Plaza Premium, Aspire, and the Desjardins Odyssey lounge for US flights.',
         },
       },
       {
@@ -190,7 +190,7 @@ export default async function AirportsPage({ searchParams }: Props) {
         name: 'Can I buy a day pass to a Canadian airport lounge?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Most independent lounges in Canada — including Plaza Premium, Aspire, and Desjardins Odyssey — sell walk-in day passes. Prices typically range from $53 to $75 CAD per visit. Some lounges offer reduced rates if you book online in advance.',
+          text: 'Yes. Most independent lounges in Canada — including Plaza Premium, Aspire, and Desjardins Odyssey — sell walk-in day passes. Prices typically range from $42 to $75 CAD per visit. Some lounges offer reduced rates if you book online in advance.',
         },
       },
     ],

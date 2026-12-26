@@ -468,7 +468,7 @@ const priorityPassContent = `
   <li>The <strong>National Bank Lounge</strong> near Gate 53: a temporary, reduced-capacity lounge opened at the same location on 1 August 2026, with a 2-hour stay limit (3 hours for National Bank Private Banking 1859 clients). The renovated lounge is expected in 2027. Priority Pass acceptance at the temporary lounge is unconfirmed in operator notices — verify in the Priority Pass app before you walk over.</li>
   <li>Two Aspire lounges are new since 2025. The <strong>Aspire Domestic Lounge</strong> across from Gate 1 opened in August 2025 — a full lounge in the domestic zone on Priority Pass, so domestic flyers are no longer limited to a dining credit. The <strong>Aspire International Lounge</strong> between Gates 52 and 53 accepts Priority Pass, DragonPass, DreamFolks and Amex Platinum, with a three-hour stay. Published hours differ between Priority Pass and reviewers — check the app.</li>
   <li>The <strong>Air France Lounge</strong> between Gates 55 and 57 is an Air France lounge, not a Plaza Premium one. It is closed to everyone but Air France and KLM customers from 3:30 to 6:30 p.m. every day.</li>
-  <li><strong>US-bound:</strong> the Desjardins Plaza Premium Lounge above Gate 81, 04:30 to 20:30, two-hour stay, also on DragonPass and Amex.</li>
+  <li><strong>US-bound:</strong> the Desjardins Plaza Premium Lounge above Gate 81, 04:00 to 20:00, two-hour stay, also on DragonPass and Amex.</li>
 </ul>
 
 <h3>Ottawa (YOW)</h3>
@@ -1214,7 +1214,7 @@ ${yvrDomesticClosureAddendum}
     <tr style="background:#f7f9fb;">
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0;">Desjardins Odyssey Lounge — Transborder</td>
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; text-align:center;">YUL</td>
-      <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0;">Reviewed as having no bathrooms in the lounge at all — uses terminal facilities.</td>
+      <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0;">No shower listed by Desjardins or Plaza Premium. Moved to a new space above Gate 81 in November 2026.</td>
     </tr>
     <tr style="background:#ffffff;">
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0;">Plaza Premium — US Departures (Gate E88)</td>
@@ -1311,7 +1311,7 @@ const guestFeesContent = `
     <tr><td>Plaza Premium (walk-in)</td><td>n/a</td><td>From $68–73 CAD for 2 hours by airport, tax included</td><td>Under 2 free at most</td><td>Plaza Premium First YVR: from $127 direct, Priority Pass not accepted</td></tr>
     <tr><td>Air Canada Maple Leaf Lounge</td><td>1 with status, Maple Leaf Club or a premium Aeroplan card</td><td>$59 in the lounge's local currency</td><td>50K+ status: up to 5 dependents under 25</td><td>Same-day Air Canada or Star Alliance departure required</td></tr>
     <tr><td>WestJet Elevation Lounge (YYC)</td><td>No standard allowance</td><td>$59 + GST on WestJet; $65 + GST other airlines</td><td>$30 / $33 + GST ages 2–17; under 2 free</td><td>Card guest allowances not confirmed by WestJet</td></tr>
-    <tr><td>Desjardins Odyssey Lounges (YUL)</td><td>8 passes / year on World Elite, usable for companions</td><td>$42–44 + tax adult walk-in; 50% off with a Desjardins card</td><td>Under 3 free; $26 child rate</td><td>Zone-restricted; flight delay uses another pass</td></tr>
+    <tr><td>Desjardins Odyssey Lounges (YUL)</td><td>8 passes / year on World Elite, usable for companions</td><td>$42 + tax adult walk-in; 50% off with an Odyssey card</td><td>Under 3 free; $26 + tax ages 3 to 11</td><td>Zone-restricted; flight delay uses another pass</td></tr>
     <tr><td>National Bank Lounge (YUL international)</td><td>1 guest + 2 children ≤12 with World Elite</td><td>$37 + tax adult; $26 child</td><td>Under 2 free</td><td>International departures only; temporary lounge opened 1 August 2026; renovated lounge expected in 2027</td></tr>
     <tr><td>Centurion Lounge (US; none in Canada)</td><td>1 since July 8, 2026</td><td>Amex sets the fee</td><td>Set by Amex</td><td>Guest must be on the same flight</td></tr>
   </tbody>
@@ -1376,9 +1376,9 @@ const guestFeesContent = `
 
 <h2>Desjardins Odyssey Lounges at YUL</h2>
 
-<p>Montréal has two Desjardins Odyssey lounges. The international lounge near Gate 63 is open only to passengers flying outside Canada and the US. The transborder lounge near Gate 76 opened March 1, 2024, for US-bound passengers from Gates 72 to 89. Neither serves domestic flyers. The Odyssey World Elite Mastercard includes eight passes per account per year, then 50% off entry. On each visit the discount also covers one companion, or another cardholder on the account, plus up to three children under 18. The Odyssey Visa Infinite Privilege has its own pass rules. The Gold Visa and Platinum cards get the 50% discount with no passes.</p>
+<p>Montréal has two Desjardins Odyssey lounges. The international lounge near Gate 63 is open only to passengers flying outside Canada and the US. The transborder lounge serves US-bound passengers from Gates 72 to 89. It moved from the Gate 76 area to level 2 above Gate 81 on November 26, 2026. Neither serves domestic flyers. The Odyssey World Elite Mastercard includes eight passes per account per year, then 50% off entry. On each visit the discount also covers one companion, or another cardholder on the account, plus up to three children under 18. The Odyssey Visa Infinite Privilege includes 12 passes a year, then 50% off. The Odyssey Gold Visa and Prestige Platinum cards get the 50% discount with no passes.</p>
 
-<p>The rules that bite: every person who enters uses a pass, except children under three. A pass covers only the three hours before your flight. If the flight is delayed, another pass is consumed for you and for each person staying with you. Walk-in entry is about $42 to $44 plus tax for an adult and $26 for a child, with a three-hour limit. On Priority Pass, coverage varies by location and has changed over time — the transborder Desjardins Plaza Premium Lounge appears in Priority Pass's YUL directory as of this update; the international lounge's status has flipped before. Check the Priority Pass app for your concourse on the day; do not rely on a blanket yes or no, including from us.</p>
+<p>The rules that bite: every person who enters uses a pass, except children under three. A pass covers only the three hours before your flight. If the flight is delayed, another pass is consumed for you and for each person staying with you. Entry is $42 plus tax for ages 12 and over and $26 plus tax for ages 3 to 11. On Priority Pass, coverage varies by location and has changed over time — the transborder Desjardins Plaza Premium Lounge appears in Priority Pass's YUL directory as of this update; the international lounge's status has flipped before. Check the Priority Pass app for your concourse on the day; do not rely on a blanket yes or no, including from us.</p>
 
 <h2>The National Bank Lounge at YUL: Canada's cheapest card with a guest included</h2>
 
@@ -1390,7 +1390,7 @@ const guestFeesContent = `
 
 <h2>Bringing children to a Canadian airport lounge</h2>
 
-<p>Under 2 is free almost everywhere: the National Bank Lounge, the Aspire lounges at YUL, WestJet Elevation and most Priority Pass lounges. With the Amex Platinum, an infant does not count as a guest. Desjardins Odyssey draws the line at under 3. Above that, every operator sets its own rule. WestJet charges a child rate of $30 or $33 plus GST for ages 2 to 17. National Bank charges $26 plus tax per child beyond the two included with a World Elite card. Desjardins counts every child over 3 as one pass or one discounted entry. Some Priority Pass lounges admit ages 2 to 12 free; others charge the full adult guest fee. Check the lounge listing. Aeroplan 50K status and above covers up to five dependent children under 25 in Maple Leaf Lounges. Anyone under the age of majority must be with an adult who has access.</p>
+<p>Under 2 is free almost everywhere: the National Bank Lounge, the Aspire lounges at YUL, WestJet Elevation and most Priority Pass lounges. With the Amex Platinum, an infant does not count as a guest. Desjardins Odyssey draws the line at under 3. Above that, every operator sets its own rule. WestJet charges a child rate of $30 or $33 plus GST for ages 2 to 17. National Bank charges $26 plus tax per child beyond the two included with a World Elite card. Desjardins counts every child aged 3 or over as one pass or one discounted entry. Some Priority Pass lounges admit ages 2 to 12 free; others charge the full adult guest fee. Check the lounge listing. Aeroplan 50K status and above covers up to five dependent children under 25 in Maple Leaf Lounges. Anyone under the age of majority must be with an adult who has access.</p>
 
 <h2>How many guests can you actually bring?</h2>
 
@@ -1418,7 +1418,7 @@ const guestFeesContent = `
   </thead>
   <tbody>
     <tr><td>National Bank World Elite Mastercard</td><td>$150</td><td>National Bank Lounge YUL: 1 guest + 2 children ≤12</td><td>International departures only; income $80,000 / $150,000</td></tr>
-    <tr><td>Desjardins Odyssey World Elite Mastercard</td><td>About $130</td><td>Odyssey Lounges YUL: 8 passes a year usable for companions</td><td>YUL only; each person over 3 uses a pass; delays cost a pass</td></tr>
+    <tr><td>Desjardins Odyssey World Elite Mastercard</td><td>About $130</td><td>Odyssey Lounges YUL: 8 passes a year usable for companions</td><td>YUL only; each person aged 3 or over uses a pass; delays cost a pass</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">TD Aeroplan Visa Infinite Privilege</a></td><td>$599</td><td>Maple Leaf Lounge: 1 guest per cardholder</td><td>Confirmed through Dec 31, 2026; income $150,000 / $200,000; 6 DragonPass visits shared with guests</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">CIBC Aeroplan Visa Infinite Privilege</a></td><td>$599</td><td>Maple Leaf Lounge and Air Canada Café: 1 guest per cardholder</td><td>Confirmed through Dec 31, 2026; 6 Visa Airport Companion visits shared with guests</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aeroplan Reserve</a></td><td>$599</td><td>Maple Leaf Lounge only: 1 guest</td><td>Priority Pass is pay-per-visit for cardholder and guests</td></tr>
@@ -1455,7 +1455,7 @@ const guestFeesContent = `
   </thead>
   <tbody>
     <tr><td>International from Montréal</td><td>National Bank World Elite Mastercard</td><td>$150</td><td>Cheaper than paying — save ~$204</td></tr>
-    <tr><td>Any zone at Montréal, a few trips a year</td><td>Desjardins Odyssey World Elite Mastercard</td><td>~$130</td><td>Cheaper than paying — save ~$224</td></tr>
+    <tr><td>International or US flights from Montréal, a few trips a year</td><td>Desjardins Odyssey World Elite Mastercard</td><td>~$130</td><td>Cheaper than paying — save ~$224</td></tr>
     <tr><td>Air Canada flyers as a couple</td><td>CIBC or TD Aeroplan VIP</td><td>$599</td><td>Costs $245 more than paying guest fees alone (Aeroplan earning + other benefits stack on top)</td></tr>
     <tr><td>Mixed airlines, frequent trips</td><td>Amex Platinum</td><td>$799</td><td>Costs $445 more than paying alone; break-even improves when $200 travel + $200 dining credits are used</td></tr>
     <tr><td>Occasional trips, guest fees under $150 a year</td><td>None — pay the fee</td><td>—</td><td>Every card above costs more than the guest fees you would otherwise pay</td></tr>
@@ -2502,7 +2502,7 @@ const centurionLoungeCanadaContent = `
     <tr><td>Bar</td><td>Full bar, no charge for most pours</td><td>Full bar, premium pours sometimes charged</td><td>Full bar, no charge</td></tr>
     <tr><td>Access via Amex Platinum</td><td>Direct, with 1 guest since July 8 2026</td><td>Direct through 2026; capped from 2027</td><td>Direct, uncapped in 2027</td></tr>
     <tr><td>Overcrowding risk</td><td>High at major US hubs (LAS, LGA)</td><td>Moderate at YYZ/YVR; low elsewhere</td><td>Low overall</td></tr>
-    <tr><td>Shower suites</td><td>At most locations</td><td>At YVR Pier B, YYZ T3 Landmark, YUL Odyssey</td><td>At most Canadian Aspire locations</td></tr>
+    <tr><td>Shower suites</td><td>At most locations</td><td>At YVR Pier B and YYZ T3 Landmark</td><td>At most Canadian Aspire locations</td></tr>
   </tbody>
 </table>
 
@@ -2686,7 +2686,7 @@ const priorityPassYulContent = `
     <tr><td><a href="/airports/YUL/lounges/aspire-international-lounge-yul">Aspire International Lounge</a></td><td>International (Gates 52–53)</td><td>06:00 – 22:00</td><td>3 hours</td><td>Also accepts DragonPass, DreamFolks, Amex Platinum direct entry.</td></tr>
     <tr><td><a href="/airports/YUL/lounges/air-france-klm-lounge-yul">Air France – KLM Lounge</a></td><td>International (Gates 55–57)</td><td>05:30 – 22:00</td><td>3 hours</td><td><strong>Closed to Priority Pass 3:30 p.m. – 6:30 p.m. daily</strong> (reserved for AF/KL Business + Elite Plus). See our <a href="/blog/air-france-klm-lounge-montreal-yul-access">dedicated AF-KLM guide</a>.</td></tr>
     <tr><td><a href="/airports/YUL/lounges/national-bank-lounge-yul">National Bank Lounge</a></td><td>International (near Gate 53, temporary space)</td><td>Reduced capacity</td><td>2 hours (3 for NB Private Banking)</td><td>Temporary lounge opened 1 August 2026; renovated lounge expected in 2027. <strong>Priority Pass acceptance at the temporary lounge is unconfirmed as of Oct 13 2026</strong> — verify in the app.</td></tr>
-    <tr><td><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Desjardins Odyssey Lounge</a></td><td>US Transborder (above Gate 81)</td><td>04:30 – 20:30</td><td>2 hours</td><td>After US preclearance — cannot return. Also accepts DragonPass, Amex Platinum direct, and the Desjardins Odyssey Visa Infinite.</td></tr>
+    <tr><td><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Desjardins Odyssey Lounge</a></td><td>US Transborder (above Gate 81)</td><td>04:00 – 20:00</td><td>2 hours</td><td>After US preclearance — cannot return. Also accepts DragonPass, Amex Platinum direct, and the Desjardins Odyssey Visa Infinite.</td></tr>
   </tbody>
 </table>
 
@@ -2779,13 +2779,13 @@ const yulLoungeAccessContent = `
     <tr><td><strong>Aspire International Lounge</strong> (Gates 52–53)</td><td>International</td><td>Amex Platinum, Business Platinum (direct entry)</td><td>Priority Pass, DragonPass, DreamFolks, walk-in day pass</td></tr>
     <tr><td><strong>Aspire American Express Lounge</strong> (Gates 1–2, opened August 2025)</td><td>Domestic</td><td>Amex Platinum, Business Platinum (direct entry)</td><td>Priority Pass, DragonPass, DreamFolks, walk-in day pass</td></tr>
     <tr><td><strong>Air France – KLM Lounge by Plaza Premium</strong> (Gates 55–57)</td><td>International</td><td>Air France / KLM Business or Elite+ ticket only; closed to Priority Pass 3:30 p.m. – 6:30 p.m. daily</td><td>Priority Pass outside the AF/KL window — call ahead</td></tr>
-    <tr><td><strong>Desjardins Odyssey Lounge</strong> by Plaza Premium (above Gate 81)</td><td>US Transborder</td><td>Desjardins Odyssey Visa Infinite (direct), <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a></td><td>Priority Pass, DragonPass, walk-in day pass (04:30–20:30, 2-hr stay)</td></tr>
+    <tr><td><strong>Desjardins Odyssey Lounge</strong> by Plaza Premium (above Gate 81)</td><td>US Transborder</td><td>Desjardins Odyssey Visa Infinite (direct), <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a></td><td>Priority Pass, DragonPass, walk-in day pass (04:00–20:00, 2-hr stay)</td></tr>
     <tr><td><strong>Air Canada Maple Leaf Lounge</strong> (Gate 53 international, Gate 1-2 domestic, Gate 73-74 transborder)</td><td>All three zones</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">TD Aeroplan Visa Infinite Privilege</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">CIBC Aeroplan Visa Infinite Privilege</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aeroplan Reserve</a></td><td>Not Priority Pass eligible; Aeroplan 50K+, Star Alliance Gold or Business class ticket</td></tr>
     <tr><td><strong>Air Canada Café</strong> — Domestic (Gate A2, since Mar 2025) and Transborder (Gates 73–74, since Mar 2026)</td><td>Domestic + Transborder</td><td>Same as Maple Leaf Lounge access</td><td>Not Priority Pass eligible; eGate entry, no desk check-in</td></tr>
   </tbody>
 </table>
 
-<p>Seven distinct spaces across three zones. The one that applies to you depends on where you fly, how often, and which card is already in your wallet.</p>
+<p>Eleven spaces across three zones. The one that applies to you depends on where you fly, how often, and which card is already in your wallet.</p>
 
 <h2>The six cards worth considering for YUL</h2>
 
@@ -2867,7 +2867,7 @@ const yulLoungeAccessContent = `
     <tr><td>Frequent traveller across multiple airlines + airports</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a></td><td>Covers both Aspire lounges + Desjardins Odyssey + Air France lounge + global coverage. Credits bring net cost near $399. Watch the 2027 cap.</td></tr>
     <tr><td>Air Canada loyalist (Aeroplan 50K+ or Business class)</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aeroplan Reserve</a></td><td>Only card that opens the Maple Leaf Lounge AND bundles Priority Pass. Also 3 points per $1 on Air Canada.</td></tr>
     <tr><td>Occasional traveller (2–4 trips/year), wants Priority Pass</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum American Express</a></td><td>$399 with 10 included Priority Pass visits. No foreign transaction fee.</td></tr>
-    <tr><td>US transborder flyer from YUL</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> or <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum Amex</a></td><td>Both open Desjardins Odyssey (Gate 81) and the Aspire US-side alternative. Amex Platinum also includes Centurion access when connecting through US hubs.</td></tr>
+    <tr><td>US transborder flyer from YUL</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> or <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum Amex</a></td><td>The Amex Platinum opens Desjardins Odyssey (Gate 81) directly. With the Scotiabank card, check the lounge in the Priority Pass app first. Amex Platinum also includes Centurion access when connecting through US hubs.</td></tr>
     <tr><td>Just want the cheapest card with ANY lounge access</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a></td><td>$150. 6 DragonPass visits cover both YUL Aspires and the transborder lounge.</td></tr>
   </tbody>
 </table>
@@ -2887,7 +2887,7 @@ const yulLoungeAccessContent = `
 
 <ul>
   <li><strong>Flying Air France out of Montreal?</strong> The <a href="/airports/YUL/lounges/air-france-klm-lounge-yul">Air France – KLM Lounge</a> (Gates 55–57) is reserved for AF/KL customers from 3:30 p.m. to 6:30 p.m. daily. Outside that window Priority Pass works. If you have an evening Paris departure, the Aspire International next door is your Priority Pass home.</li>
-  <li><strong>Flying US-bound after preclearance?</strong> You cross CBP first — only the Desjardins Odyssey Plaza Premium Lounge above Gate 81 is airside after US customs. Priority Pass + DragonPass + Amex Platinum + Desjardins Odyssey Visa Infinite all work. 04:30–20:30 daily, 2-hour stay. An evening US departure after 20:30 has no lounge option on this side.</li>
+  <li><strong>Flying US-bound after preclearance?</strong> You cross CBP first — only the Desjardins Odyssey Plaza Premium Lounge above Gate 81 is airside after US customs. Priority Pass + DragonPass + Amex Platinum + Desjardins Odyssey Visa Infinite all work. 04:00–20:00 daily, 2-hour stay. An evening US departure after 20:00 has no lounge option on this side.</li>
   <li><strong>Flying domestic through YUL?</strong> The Aspire American Express Lounge across from Gate 1 (opened August 2025) is the Priority Pass answer in the domestic zone — before 2025 there was none. The Air Canada Café at Gate A2 is the Aeroplan-cardholder alternative.</li>
   <li><strong>Family of four?</strong> The National Bank World Elite's "+1 guest +2 kids under 12" rule is the only Canadian card that admits a family of four into any lounge free of charge. Everyone else charges per guest at Priority Pass's US$35 rate.</li>
   <li><strong>Pre-booking:</strong> the Aspire Domestic Lounge is on the Priority Pass pre-book list. If you have a tight connection, reserve a seat ahead — a reserved spot is one a full lounge cannot refuse.</li>
@@ -2902,10 +2902,10 @@ const yulLoungeAccessContent = `
 <p>Priority Pass acceptance at the temporary National Bank Lounge (opened 1 August 2026) is unconfirmed in operator notices as of October 13, 2026. Previous acceptance at the main lounge was by Priority Pass arrangement — but the temporary space may have different rules while the renovated lounge is expected in 2027. Verify in the Priority Pass app before you walk over, or use the Aspire International Lounge next door (Gates 52–53), which accepts Priority Pass without ambiguity.</p>
 
 <h3>How many lounges does Montreal-Trudeau airport have?</h3>
-<p>Seven distinct lounge spaces across three zones: the National Bank Lounge (international, temporary space), the Aspire International Lounge (international), the Aspire American Express Lounge (domestic, opened August 2025), the Air France–KLM Lounge by Plaza Premium (international), the Desjardins Odyssey Plaza Premium Lounge (US transborder), the Air Canada Maple Leaf Lounge (one in each zone), and the two Air Canada Cafés (Gate A2 domestic since March 2025, Gates 73–74 transborder since March 2026).</p>
+<p>Eleven lounge spaces across three zones: the National Bank Lounge (international, temporary space), the Aspire International Lounge (international), the Aspire American Express Lounge (domestic, opened August 2025), the Air France–KLM Lounge by Plaza Premium (international), the two Desjardins Odyssey lounges (international near Gate 63, US transborder above Gate 81), the Air Canada Maple Leaf Lounge (one in each zone), and the two Air Canada Cafés (Gate A2 domestic since March 2025, Gates 73–74 transborder since March 2026).</p>
 
 <h3>Can I get into an airport lounge at YUL without a credit card?</h3>
-<p>Yes, but it is pricey. Walk-in day passes are available at the Aspire lounges (both International and Domestic) and at the Desjardins Odyssey transborder lounge. Rates start at C$60 at the Aspire Amex Lounge booked online, and Desjardins lists C$42 plus tax. The National Bank Lounge in its temporary state publishes a pay-per-visit rate for non-cardholder Mastercard holders: $63.24 per adult, $40.24 per child (ages 2–12), with a 25% National Bank discount. The Air France–KLM lounge and the Air Canada Maple Leaf Lounges do not sell walk-in passes.</p>
+<p>Yes, but it is pricey. Walk-in day passes are available at the Aspire lounges (both International and Domestic) and at both Desjardins Odyssey lounges. Rates start at C$60 at the Aspire Amex Lounge booked online, and Desjardins lists C$42 plus tax. The National Bank Lounge in its temporary state publishes a pay-per-visit rate for non-cardholder Mastercard holders: $63.24 per adult, $40.24 per child (ages 2–12), with a 25% National Bank discount. The Air France–KLM lounge and the Air Canada Maple Leaf Lounges do not sell walk-in passes.</p>
 
 <h3>Is the Amex Platinum worth $799 just for lounge access at YUL?</h3>
 <p>Only if you use it everywhere else. The <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> at $799 drops to about $399 net after the $200 travel and $200 dining credits — roughly 8 lounge entries a year at a $50-ish walk-in rate. If YUL is your only airport and you fly 2–4 international trips a year, the <a href="https://www.finlywealth.com/credit-cards/reviews/national-bank-world-elite-mastercard" target="_blank" rel="sponsored nofollow noopener">National Bank World Elite</a> at $150 is a stronger value because every Montreal departure uses the one lounge the Amex Platinum does not open.</p>
@@ -2914,7 +2914,7 @@ const yulLoungeAccessContent = `
 <p>Priority Pass membership is included but every visit is charged at the prevailing rate (about US$35), for the cardholder and any guests. The Reserve's real benefit is the Air Canada Maple Leaf Lounge access with one guest — three physical rooms at YUL (international, domestic, transborder) plus the two Air Canada Cafés. If most of your YUL flying is Air Canada metal, that benefit alone justifies the $599. If you fly Air France or Air Transat more than Air Canada, pick the <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> or <a href="https://www.finlywealth.com/credit-cards/reviews/national-bank-world-elite-mastercard" target="_blank" rel="sponsored nofollow noopener">National Bank World Elite</a> instead.</p>
 
 <h3>Does the Desjardins Odyssey Visa Infinite open any lounges in Montreal?</h3>
-<p>Yes — direct entry to the Desjardins Odyssey Plaza Premium Lounge above Gate 81 in the US transborder zone. The card also includes Visa Airport Companion access, which overlaps with the other YUL lounges that take DragonPass. Our full card comparison is in the <a href="/blog/best-aeroplan-credit-card-airport-lounge-access">best Aeroplan credit card guide</a>; for Priority Pass alternatives see the <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a> guide.</p>
+<p>Yes. The Odyssey Visa Infinite Privilege includes 12 free passes a year at both Desjardins lounges: near Gate 63 for international flights, and above Gate 81 for US flights. The card also includes Visa Airport Companion access, which overlaps with the other YUL lounges that take DragonPass. Our full card comparison is in the <a href="/blog/best-aeroplan-credit-card-airport-lounge-access">best Aeroplan credit card guide</a>; for Priority Pass alternatives see the <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a> guide.</p>
 
 <h3>Which YUL lounge has the best food?</h3>
 <p>Among Priority Pass–eligible lounges, the <a href="/airports/YUL/lounges/aspire-international-lounge-yul">Aspire International Lounge</a> (Gates 52–53) is consistently rated the strongest for food — hot buffet, barista coffee, Quebec beer and wine selection. The <a href="/airports/YUL/lounges/national-bank-lounge-yul">National Bank Lounge</a> was historically the YUL benchmark for food but the temporary space has a reduced menu until the renovated lounge expected in 2027. For a US-bound flight, the <a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Desjardins Odyssey</a> matches Aspire quality.</p>
@@ -3451,7 +3451,7 @@ const waitNRestTorontoContent = `
 // Priority Pass lounges at YUL. Low-competition content opportunity.
 // ─────────────────────────────────────────────────────────────────────────
 const desjardinsOdysseyYulContent = `
-<p data-speakable="intro"><strong>Desjardins — a Quebec credit union cooperative — runs two of the five Priority Pass lounges at Montréal-Trudeau: the Odyssey International Lounge near Gate 63 and the Odyssey Transborder Lounge near Gate 76 (opened March 1, 2024). You can get in with a Desjardins Odyssey World Elite Mastercard (8 passes/year + 50% off thereafter), the Visa Infinite Privilège Odyssée, Priority Pass, DragonPass, Amex Platinum, or a walk-in day pass. This guide covers both locations, every access route, and when the Desjardins card is worth it vs. alternatives. Verified October 2026.</strong></p>
+<p data-speakable="intro"><strong>Desjardins, a Quebec credit union cooperative, has two Odyssey lounges at Montréal-Trudeau (YUL). The international lounge is near Gate 63. The lounge for U.S. flights moved on November 26, 2026 to a larger space one level above Gate 81, run with Plaza Premium. Desjardins lists the same entrance fee for both: $42 plus tax for ages 12 and over, $26 plus tax for ages 3 to 11, and free under 3. Odyssey cards include 8 or 12 free passes a year. Checked December 26, 2026 against Desjardins, Plaza Premium and the airport.</strong></p>
 
 <blockquote>
 <p><strong>Quick answer:</strong> If you fly YUL a few times a year and the Odyssey lounges are near your gate, the <strong>Desjardins Odyssey World Elite Mastercard</strong> (~$130/year) is the cheapest break-even card in Canada for lounge access — under $20/visit at 8 visits. If you need lounge access at multiple Canadian airports, skip Desjardins and use the <a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum</a>, Priority Pass, or DragonPass instead.</p>
@@ -3463,38 +3463,38 @@ const desjardinsOdysseyYulContent = `
     <tr><th>Lounge</th><th>Zone</th><th>Flights it serves</th><th>Notable</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-international-yul">Odyssey International Lounge</a></strong></td><td>International (near Gate 63)</td><td>Flights outside Canada and the U.S.</td><td>Not open to U.S.-bound or domestic flyers</td></tr>
-    <tr><td><strong><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Odyssey Transborder Lounge</a></strong></td><td>Transborder (near Gate 76)</td><td>U.S.-bound passengers (Gates 72-89, post-preclearance)</td><td>Opened March 1, 2024. Listed in Priority Pass directory.</td></tr>
+    <tr><td><strong><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-international-yul">Odyssey International Lounge</a></strong></td><td>International (near Gate 63, for Gates 51 to 68)</td><td>Flights outside Canada and the U.S.</td><td>Open daily from 4 a.m. until the last flight, around 10 p.m. About 260 seats.</td></tr>
+    <tr><td><strong><a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Odyssey Transborder Lounge</a></strong></td><td>Transborder (level 2, above Gate 81)</td><td>U.S.-bound passengers (Gates 72 to 89, after U.S. preclearance)</td><td>Open daily from 4 a.m. to 8 p.m. In this space since November 26, 2026. The first one opened near Gate 76 on March 1, 2024.</td></tr>
   </tbody>
 </table>
-<p><em>Neither Desjardins Odyssey lounge admits domestic flyers.</em> If you're flying domestic from YUL, the <a href="/airports/YUL/lounges/aspire-amex-lounge-yul">Aspire American Express Lounge</a>, the <a href="/airports/YUL/lounges/national-bank-lounge-yul">National Bank Lounge</a>, or an Air Canada Maple Leaf Lounge is your access path.</p>
+<p><em>Neither Desjardins Odyssey lounge admits domestic flyers.</em> If you're flying domestic from YUL, the <a href="/airports/YUL/lounges/aspire-amex-lounge-yul">Aspire American Express Lounge</a> or the domestic Air Canada Maple Leaf Lounge is your access path.</p>
 
 <h2>Every way to get into a Desjardins Odyssey lounge</h2>
 
 <h3>Access route #1 — Desjardins Odyssey World Elite Mastercard (~$130/year)</h3>
-<p>The World Elite Mastercard tier of the Desjardins Odyssey program is the primary purpose-built card for these lounges. It includes 8 lounge passes per account per year. Beyond 8, you get 50% off the walk-in rate. A single pass covers one companion on the same visit (or another cardholder on the account), plus up to three children under 18.</p>
+<p>The World Elite Mastercard tier of the Desjardins Odyssey program is the primary purpose-built card for these lounges. It includes 8 lounge passes per account per year. Beyond 8, you get 50% off the walk-in rate. Each person aged 3 or over who goes in uses one pass, including the people with you. The 50% discount covers you, one other person and up to three children under 18 on each visit.</p>
 <ul>
-  <li><strong>Pros:</strong> By far the cheapest break-even math for YUL-only travellers. 8 visits = under $20/visit effective cost.</li>
-  <li><strong>Cons:</strong> YUL-only coverage. No Priority Pass visits at other Canadian airports. Flight delays still consume a pass.</li>
+  <li><strong>Pros:</strong> By far the cheapest break-even math for YUL-only travellers. 8 passes used = under $20 per person per visit.</li>
+  <li><strong>Cons:</strong> YUL-only coverage. No Priority Pass visits at other Canadian airports. A pass covers the 3 hours before your flight, so a delay can cost another one for each person.</li>
 </ul>
 
 <h3>Access route #2 — Visa Infinite Privilège Odyssée Desjardins</h3>
-<p>Desjardins's Visa Infinite Privilège Odyssée has its own pass structure (different from the World Elite Mastercard). It also unlocks the Odyssey lounges plus DragonPass access at Priority Pass / DragonPass lounges at other Canadian airports — a broader footprint than the World Elite Mastercard.</p>
+<p>This card includes 12 free passes per account per year, then 50% off. It also comes with Visa Airport Companion, which adds 6 visits a year at DragonPass lounges elsewhere. The annual fee is $295 for Desjardins members and $395 for everyone else.</p>
 
 <h3>Access route #3 — Priority Pass</h3>
-<p>Both Desjardins Odyssey lounges appear in the Priority Pass directory. That means the three Canadian cards with Priority Pass (<a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a>, Business Platinum, Scotiabank Platinum American Express) grant access on your included Priority Pass visits.</p>
+<p>Priority Pass is not a safe bet for both lounges. American Express's page for the Gate 81 lounge describes Priority Pass entry, with a 2-hour limit. We found no Priority Pass listing for the Gate 63 lounge. If your card includes Priority Pass (<a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a>, Business Platinum or Scotiabank Platinum American Express), look the lounge up in the Priority Pass app before you walk there.</p>
 
 <h3>Access route #4 — DragonPass / Visa Airport Companion</h3>
-<p>The DragonPass network (sold as Visa Airport Companion on CIBC/TD Aeroplan VIP and Scotiabank Passport Visa Infinite, and as Mastercard Travel Pass on HSBC World Elite) also covers the Odyssey lounges. Same visit allotment rules as your card's standard DragonPass benefit.</p>
+<p>DragonPass (offered on many cards as Visa Airport Companion or Mastercard Travel Pass) lists the lounge for U.S. flights. Its Montréal list does not show the Gate 63 lounge. Each entry uses one of your card's included visits.</p>
 
 <h3>Access route #5 — Amex Platinum direct benefit</h3>
-<p>The Canadian Amex Platinum's direct Plaza Premium / lounge benefit covers the Desjardins Odyssey Transborder lounge (listed in the Amex Global Lounge Collection). Direct entry means it does NOT consume a Priority Pass visit.</p>
+<p>The Canadian Amex Platinum's direct Plaza Premium / lounge benefit covers the Gate 81 lounge for U.S. flights, which has its own page on the American Express site. Direct entry means it does NOT consume a Priority Pass visit.</p>
 
-<h3>Access route #6 — Desjardins Gold Visa or Platinum Visa</h3>
-<p>These non-premium Desjardins cards do not include lounge passes, but they do get a 50% discount on the walk-in rate at Odyssey lounges. Modest benefit — only worth it if you already have the card and are at YUL.</p>
+<h3>Access route #6: Odyssey Gold Visa or Prestige Platinum</h3>
+<p>These Desjardins cards do not include lounge passes, but they do get 50% off the entrance fee. Prestige Platinum is no longer offered to new customers. Modest benefit — only worth it if you already have the card and are at YUL.</p>
 
 <h3>Access route #7 — Walk-in day pass</h3>
-<p>The walk-in rate is $42-$44 CAD plus tax per adult (varies by season and lounge). Under 3 is free. Children 3 to 17 are $26 CAD plus tax. The Desjardins card 50% discount applies here. No reservations — availability at the door.</p>
+<p>Desjardins lists $42 plus tax for ages 12 and over, $26 plus tax for ages 3 to 11, and free entry under 3, at both lounges. No reservation is needed, and entry depends on space. For the Gate 81 lounge, Plaza Premium also sells visits on its own booking page from $74.73, so compare before you pay.</p>
 
 <h2>Is the Desjardins Odyssey World Elite Mastercard worth it?</h2>
 
@@ -3502,13 +3502,13 @@ const desjardinsOdysseyYulContent = `
 <ul>
   <li>You fly YUL at least 3-4 times a year on international or U.S.-bound routes (not domestic — these lounges don't admit domestic flyers)</li>
   <li>You don't need lounge access at other Canadian airports (YYZ, YVR, YYC)</li>
-  <li>You can use the 8 annual passes before they expire — Desjardins does not roll unused passes forward</li>
+  <li>You will use most of the 8 passes, which are counted per account per year</li>
 </ul>
 
 <h3>Skip it, pick another card, if any of these</h3>
 <ul>
-  <li>You fly out of multiple Canadian airports — the <a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum</a> at $799 opens Plaza Premium at YVR + YYZ + YHZ + YUL + YOW + YWG + YEG and includes Priority Pass for everything else. Wider coverage at higher cost, but typically cheaper per visit at scale.</li>
-  <li>You fly domestic from YUL — you'd never use the Odyssey lounges. The <a href="https://www.finlywealth.com/credit-cards/reviews/national-bank-world-elite-mastercard" target="_blank" rel="sponsored nofollow noopener">National Bank World Elite Mastercard</a> ($150) with unlimited National Bank Lounge access is the better YUL-specific card for domestic flyers.</li>
+  <li>You fly out of multiple Canadian airports — the <a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum</a> at $799 opens Plaza Premium at YVR, YYZ, YEG, YWG and YUL (U.S. flights) and includes Priority Pass for everything else. Wider coverage at higher cost, but typically cheaper per visit at scale.</li>
+  <li>You fly domestic from YUL. You'd never use the Odyssey lounges, and the National Bank Lounge is international only too. Look at a card that opens the <a href="/airports/YUL/lounges/aspire-amex-lounge-yul">Aspire American Express Lounge</a> or the Maple Leaf Lounge.</li>
   <li>You want unlimited visits per year — Desjardins caps at 8 (then 50% off). Priority Pass Prestige or an Amex Platinum before the 2027 caps are the "unlimited" options.</li>
 </ul>
 
@@ -3518,54 +3518,57 @@ const desjardinsOdysseyYulContent = `
     <tr><th>Card</th><th>Annual fee</th><th>What it unlocks at YUL</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong>Desjardins Odyssey World Elite Mastercard</strong></td><td>~$130</td><td>Desjardins Odyssey Int'l + Transborder (8 passes + 50% off thereafter)</td></tr>
-    <tr><td><strong>Desjardins Visa Infinite Privilège Odyssée</strong></td><td>~$150</td><td>Odyssey + DragonPass at other Canadian airports</td></tr>
+    <tr><td><strong>Desjardins Odyssey World Elite Mastercard</strong></td><td>~$130</td><td>Both Desjardins Odyssey lounges (8 passes a year, then 50% off)</td></tr>
+    <tr><td><strong>Desjardins Visa Infinite Privilège Odyssée</strong></td><td>$295 members, $395 others</td><td>Both Desjardins Odyssey lounges (12 passes a year, then 50% off), plus 6 DragonPass visits</td></tr>
     <tr><td><strong>National Bank World Elite Mastercard</strong></td><td>$150</td><td>Unlimited National Bank Lounge (international zone) + 1 guest + 2 kids</td></tr>
-    <tr><td><strong><a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum</a></strong></td><td>$799</td><td>Direct Aspire + Plaza Premium + Odyssey Transborder; Priority Pass covers the rest at YUL. Full Canadian + global coverage.</td></tr>
-    <tr><td><strong>Scotiabank Platinum American Express</strong></td><td>$399</td><td>10 Priority Pass visits/year (covers all 5 PP lounges at YUL)</td></tr>
-    <tr><td><strong>Scotiabank Passport Visa Infinite</strong></td><td>$150</td><td>6 DragonPass visits/year (covers Odyssey + Aspire + AF-KLM at YUL)</td></tr>
+    <tr><td><strong><a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum</a></strong></td><td>$799</td><td>Direct entry at Aspire and the Gate 81 Odyssey lounge, plus the YUL lounges on Priority Pass. Full Canadian + global coverage.</td></tr>
+    <tr><td><strong>Scotiabank Platinum American Express</strong></td><td>$399</td><td>10 Priority Pass visits/year at the YUL lounges on Priority Pass</td></tr>
+    <tr><td><strong>Scotiabank Passport Visa Infinite</strong></td><td>$150</td><td>6 DragonPass visits/year (Gate 81 Odyssey, Aspire, National Bank and Air France/KLM at YUL)</td></tr>
   </tbody>
 </table>
 
 <h2>How to use the 8-pass benefit efficiently</h2>
 <ul>
-  <li><strong>Start the year with 8 passes.</strong> Desjardins doesn't roll unused ones into the next year. Plan your visits early if you'll fly less than 8 times.</li>
-  <li><strong>One pass covers you + 1 companion + up to 3 children under 18.</strong> Two adults travelling together = one pass, not two.</li>
-  <li><strong>Children over 3 count against the 3-child cap.</strong> A fourth child uses a second pass.</li>
-  <li><strong>Delays burn a pass.</strong> If your flight is delayed and you re-enter the lounge, that's a second pass. Call ahead.</li>
-  <li><strong>After 8 passes, the 50% discount kicks in</strong> — $21-22 per adult. Still cheaper than full walk-in but no longer a "free" visit.</li>
+  <li><strong>Start the year with 8 passes.</strong> They are counted per account per year, so plan your visits early if you'll fly less than 8 times.</li>
+  <li><strong>One pass covers one person.</strong> Two adults travelling together use two passes.</li>
+  <li><strong>Children aged 3 and over use a pass each.</strong> Under 3 is free.</li>
+  <li><strong>Delays burn a pass.</strong> A pass covers the 3 hours before your flight. If you stay longer because of a delay, each person needs another one.</li>
+  <li><strong>After 8 passes, the 50% discount kicks in</strong> at $21 plus tax per adult, for you, one other person and up to three children under 18. Still cheaper than full walk-in but no longer a "free" visit.</li>
 </ul>
 
 <h2>Frequently asked questions</h2>
 
 <h3>What is Desjardins Odyssey?</h3>
-<p>Desjardins Odyssey is the airport lounge and travel benefits program offered by Desjardins, a Quebec-based credit union cooperative. It operates two Priority Pass-listed lounges at Montréal-Trudeau Airport (YUL) — one in the International zone near Gate 63 and one in the Transborder zone near Gate 76. The Odyssey World Elite Mastercard is the primary purpose-built card for these lounges.</p>
+<p>Desjardins Odyssey is the airport lounge and travel benefits program offered by Desjardins, a Quebec-based credit union cooperative. It has two lounges at Montréal-Trudeau Airport (YUL): one for international flights near Gate 63, and one for U.S. flights above Gate 81. The Odyssey World Elite Mastercard is the primary purpose-built card for these lounges.</p>
 
 <h3>Which card is best for Desjardins Odyssey Lounge access?</h3>
-<p>The Desjardins Odyssey World Elite Mastercard (~$130) is the cheapest dedicated card for YUL-only travellers. For travellers who need wider Canadian lounge access, the Amex Platinum ($799) or Scotiabank Platinum American Express ($399) both cover the Odyssey Transborder via Priority Pass plus every other major Canadian lounge.</p>
+<p>The Desjardins Odyssey World Elite Mastercard (~$130) is the cheapest dedicated card for YUL-only travellers. For travellers who need wider Canadian lounge access, the Amex Platinum ($799) or Scotiabank Platinum American Express ($399) both include Priority Pass, and the Amex Platinum also opens the Gate 81 lounge directly.</p>
 
 <h3>Does Priority Pass cover Desjardins Odyssey at YUL?</h3>
-<p>Yes — both Odyssey lounges appear in the Priority Pass directory, so the three Canadian cards that include Priority Pass (Amex Platinum, Business Platinum, Scotiabank Platinum Amex) grant access on your included visits. DragonPass cards also cover both locations.</p>
+<p>Not both. American Express's page for the Gate 81 lounge (U.S. flights) describes Priority Pass entry with a 2-hour limit. We found no Priority Pass or DragonPass listing for the Gate 63 lounge (international flights). DragonPass lists the Gate 81 lounge. Check your app before you walk there.</p>
 
 <h3>Can I use a Desjardins Odyssey Lounge on a domestic flight at YUL?</h3>
-<p>No. Both Desjardins Odyssey lounges serve only international (non-Canada / non-U.S.) and U.S.-bound (transborder) flights. If you're flying domestic from YUL, use the <a href="/airports/YUL/lounges/aspire-amex-lounge-yul">Aspire American Express Lounge</a>, the <a href="/airports/YUL/lounges/national-bank-lounge-yul">National Bank Lounge</a>, or an Air Canada Maple Leaf Lounge instead.</p>
+<p>No. Both Desjardins Odyssey lounges serve only international (non-Canada / non-U.S.) and U.S.-bound (transborder) flights. If you're flying domestic from YUL, use the <a href="/airports/YUL/lounges/aspire-amex-lounge-yul">Aspire American Express Lounge</a> or the domestic Air Canada Maple Leaf Lounge instead.</p>
 
-<h3>What's the Transborder Odyssey Lounge's status with Priority Pass?</h3>
-<p>Listed and accepted. The Desjardins Odyssey Transborder Lounge opened March 1, 2024 and appears in the Priority Pass directory. Priority Pass members access it with their included visits, same as any other PP lounge.</p>
+<h3>Did the Desjardins lounge for U.S. flights move?</h3>
+<p>Yes. It moved from the Gate 76 area to level 2, above Gate 81, on November 26, 2026. It is open daily from 4 a.m. to 8 p.m. for flights leaving from Gates 72 to 89, after U.S. preclearance.</p>
 
 <h3>How much does the Desjardins Odyssey Lounge cost to walk into without a card?</h3>
-<p>Walk-in is $42-$44 CAD plus tax per adult; children 3-17 are $26 plus tax; under 3 is free. The Desjardins Gold Visa or Platinum Visa get 50% off at the door. Reservations are not available — availability is first-come.</p>
+<p>$42 plus tax for ages 12 and over, $26 plus tax for ages 3 to 11, and free under 3, as listed by Desjardins for both lounges. The Odyssey Gold Visa gets 50% off. You don't need a reservation, and entry depends on space.</p>
 
 <h3>Is Desjardins Odyssey World Elite worth the $130 annual fee?</h3>
-<p>Yes, if you fly international or U.S. out of YUL at least 3-4 times a year and don't need Canadian lounge access at other airports. At 8 visits per year, your effective cost is under $20 per visit — the cheapest sustainable lounge access card in Canada for a single-airport frequent flyer. If you fly multiple Canadian airports, the Amex Platinum or Scotiabank Platinum Amex is better value.</p>
+<p>Yes, if you fly international or U.S. out of YUL at least 3-4 times a year and don't need Canadian lounge access at other airports. If you use all 8 passes, your cost is under $20 per person per visit — the cheapest sustainable lounge access card in Canada for a single-airport frequent flyer. If you fly multiple Canadian airports, the Amex Platinum or Scotiabank Platinum Amex is better value.</p>
 
 <h2>Change log</h2>
 <ul>
+  <li><strong>December 26, 2026:</strong> Updated for the U.S.-flights lounge's move to Gate 81 and its new hours. Corrected child ages, how passes are counted, the Visa Infinite Privilege fee, and Priority Pass and DragonPass coverage.</li>
   <li><strong>November 24, 2026:</strong> First published as the dedicated Desjardins Odyssey guide for Montreal (YUL). Supplements our <a href="/blog/best-credit-card-montreal-yul-airport-lounge-access">YUL card guide</a> and the <a href="/blog/airport-lounge-guest-fees-canada">Canadian lounge guest fees</a> deep dive.</li>
 </ul>
 
 <h2>Sources</h2>
 <ul>
+  <li><a href="https://www.desjardins.com/en/credit-cards/desjardins-odyssey-lounges.html" rel="nofollow noopener" target="_blank">Desjardins: Odyssey Lounge locations, hours, fees and passes</a></li>
+  <li><a href="https://www.plazapremiumlounge.com/en-uk/find/Americas/Canada/Montreal/Pierre-Elliott-Trudeau-International-Airport/desjardins-ppl-dep-us" rel="nofollow noopener" target="_blank">Plaza Premium: Salon Odyssée Desjardins, U.S. Transborder</a></li>
   <li>AirportLounges.ca lounge pages — <a href="/airports/YUL/lounges/desjardins-odyssey-lounge-international-yul">Desjardins Odyssey International</a>, <a href="/airports/YUL/lounges/desjardins-odyssey-lounge-transborder-yul">Desjardins Odyssey Transborder</a>, <a href="/airports/YUL">YUL hub</a></li>
   <li><a href="/blog/best-credit-card-montreal-yul-airport-lounge-access">AirportLounges.ca — Best credit card for Montreal YUL</a></li>
   <li><a href="/blog/airport-lounge-guest-fees-canada">AirportLounges.ca — Canadian lounge guest fees</a></li>
@@ -4306,7 +4309,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'How many lounges does Montreal-Trudeau airport have?',
-        answer: 'Seven distinct lounge spaces across three zones: the National Bank Lounge (international, temporary lounge opened 1 August 2026; renovated lounge expected in 2027), the Aspire International Lounge (international), the Aspire American Express Lounge (domestic, opened August 2025), the Air France–KLM Lounge by Plaza Premium (international), the Desjardins Odyssey Plaza Premium Lounge (US transborder), the three Air Canada Maple Leaf Lounges (one per zone), and the two Air Canada Cafés (Gate A2 domestic since March 2025, Gates 73–74 transborder since March 2026).',
+        answer: 'Eleven lounge spaces across three zones: the National Bank Lounge (international, temporary lounge opened 1 August 2026; renovated lounge expected in 2027), the Aspire International Lounge (international), the Aspire American Express Lounge (domestic, opened August 2025), the Air France–KLM Lounge by Plaza Premium (international), the two Desjardins Odyssey lounges (international near Gate 63, US transborder above Gate 81), the three Air Canada Maple Leaf Lounges (one per zone), and the two Air Canada Cafés (Gate A2 domestic since March 2025, Gates 73–74 transborder since March 2026).',
       },
       {
         question: 'Does Priority Pass work at the National Bank Lounge at YUL?',
@@ -4770,10 +4773,10 @@ export const blogPosts: BlogPost[] = [
 <p>The domestic equivalent, between Gates 1 and 2. Opened August 2025 as a replacement for earlier domestic walk-in options. Aspire sells it online from $60 CAD, tax included, and does not publish a walk-up price. Same Priority Pass / DragonPass acceptance. Best for anyone flying Porter, Air Canada rouge, or domestic Air Canada without status.</p>
 
 <h3>3. Desjardins Odyssey Lounge (International) — $42 CAD ages 12 and over / $26 CAD ages 3–11, plus tax</h3>
-<p>Near Gate 63 in the international departures concourse. The cheapest sit-down option at YUL, run by Desjardins (the Québec credit union). Hot food, local wine, quiet work zones. Accepts Priority Pass and DragonPass. A Desjardins card is not free entry on its own: Odyssey World Elite includes 8 free visits, Odyssey Visa Infinite Privilege includes 12 free visits, and Odyssey Gold Visa is 50% off.</p>
+<p>Near Gate 63 in the international departures concourse. The cheapest sit-down option at YUL, run by Desjardins (the Québec credit union). Hot food, local wine, quiet work zones. We found no Priority Pass or DragonPass listing for this one, so check your app first. A Desjardins card is not free entry on its own: Odyssey World Elite includes 8 free visits, Odyssey Visa Infinite Privilege includes 12 free visits, and Odyssey Gold Visa is 50% off.</p>
 
 <h3>4. Desjardins Odyssey Lounge (Transborder) — $42 CAD plus tax</h3>
-<p>Past US pre-clearance, near Gates 76/77. Smaller than the international branch but same food and drink. If you're flying to the US via YUL, this is the only non-Maple-Leaf option in the transborder zone — worth the $42 if you have a longer connection.</p>
+<p>Past US pre-clearance, on level 2 above Gate 81 since November 26, 2026. Open 4 a.m. to 8 p.m. daily. Smaller than the international branch. DragonPass lists it, and Plaza Premium also sells visits online from $74.73. If you're flying to the US via YUL, this is the only non-Maple-Leaf option in the transborder zone — worth the $42 if you have a longer connection.</p>
 
 <h3>5. National Bank Lounge — $63.24 CAD</h3>
 <p><strong>Note: a temporary lounge opened on 1 August 2026</strong> and the renovated lounge is expected in 2027. Near Gate 53, international. Non-cardholders pay $63.24 CAD per adult and $40.24 per child aged 2 to 12, tax included. The temporary space is reduced capacity — self-service snacks and non-alcoholic drinks, not the main lounge's hot food and bar. Accepts Priority Pass, DragonPass, and the National Bank World Elite Mastercard (free).</p>
@@ -4806,7 +4809,7 @@ export const blogPosts: BlogPost[] = [
 
 <h2 id="cheaper-way">The cheaper way: a credit card instead of day passes</h2>
 
-<p>If you fly through YUL more than twice a year, a credit card beats day passes on math. The <strong>Scotiabank Passport Visa Infinite</strong> costs $150/yr and includes 6 free Priority Pass visits — four of those at YUL's Aspire or Desjardins lounges saves you around $170 vs. the annual fee. The <strong>Amex Platinum</strong> is pricier at $799/yr but gives unlimited Priority Pass visits and includes guests at YUL's Aspire Amex Lounge directly (no PP visit consumed).</p>
+<p>If you fly through YUL more than twice a year, a credit card beats day passes on math. The <strong>Scotiabank Passport Visa Infinite</strong> costs $150/yr and includes 6 free DragonPass visits — four of those at YUL's Aspire lounges or the Desjardins lounge for US flights saves you around $170 vs. the annual fee. The <strong>Amex Platinum</strong> is pricier at $799/yr but gives unlimited Priority Pass visits and includes guests at YUL's Aspire Amex Lounge directly (no PP visit consumed).</p>
 
 <p>Current welcome bonuses on both cards are substantial enough to cover the annual fee in year one. Check the current offers before deciding — welcome bonuses change monthly.</p>
 
@@ -4835,7 +4838,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'Does Priority Pass work at YUL?',
         answer:
-          'Yes. Priority Pass is accepted at the Aspire International Lounge, Aspire Amex Lounge (Domestic), both Desjardins Odyssey Lounges (International and Transborder), and the National Bank Lounge. It is not accepted at Air Canada Maple Leaf Lounges or the Air France / KLM Lounge (except for SkyTeam elite guests).',
+          'Yes. Priority Pass is accepted at the Aspire International Lounge, Aspire Amex Lounge (Domestic), the Desjardins Odyssey Lounge for US flights, and the National Bank Lounge. We found no Priority Pass listing for the Desjardins international lounge, so check the app. It is not accepted at Air Canada Maple Leaf Lounges or the Air France / KLM Lounge (except for SkyTeam elite guests).',
       },
       {
         question: 'Is a credit card cheaper than buying day passes at YUL?',
@@ -5221,10 +5224,10 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
   {
     slug: 'desjardins-odyssey-lounges-montreal-yul',
     title: 'Desjardins Odyssey Lounges at Montreal (YUL): Every Access Route',
-    excerpt: 'Desjardins — a Quebec credit union — runs two of the five Priority Pass lounges at Montréal-Trudeau. Here\'s every way in (Desjardins cards, Priority Pass, DragonPass, Amex Platinum, walk-in) and when the ~$130 Desjardins Odyssey World Elite is worth it.',
+    excerpt: 'Desjardins has two Odyssey lounges at Montréal-Trudeau: Gate 63 for international flights, and above Gate 81 for U.S. flights since November 26, 2026. Here\'s every way in, what it costs, and when the $130 Odyssey World Elite is worth it.',
     coverImage: imageUrl('airports/yul/hero.jpg'),
     publishedAt: '2026-11-24',
-    lastReviewed: '2026-11-24',
+    lastReviewed: '2026-12-26',
     category: 'Airport Guides',
     readingTime: '7 min read',
     // Dec 1 Monday slot. Target: "desjardins odyssey lounge" (202 wk
@@ -5232,10 +5235,10 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
     // Odyssey operator is YUL-exclusive, so our content faces almost no
     // competing authoritative sources.
     metaTitle: 'Desjardins Odyssey Lounges at Montreal (YUL) 2026',
-    metaDescription: 'Desjardins runs 2 Priority Pass lounges at YUL — International (Gate 63) + Transborder (Gate 76). Every access route + is the $130 Desjardins Odyssey card worth it?',
+    metaDescription: 'Desjardins has 2 lounges at YUL: Gate 63 (international) and Gate 81 (U.S. flights, moved Nov 2026). Hours, $42 entry, passes, and if the $130 card is worth it.',
     content: desjardinsOdysseyYulContent,
     authorName: 'AirportLounges.ca Editorial Team',
-    authorBio: 'Montreal airport coverage, verified against Desjardins operator pages + the Priority Pass Canadian directory.',
+    authorBio: 'Montreal airport coverage, verified against Desjardins, Plaza Premium and airport pages.',
     primaryCta: {
       heading: 'The cheapest YUL-only lounge card',
       subheading: 'The Desjardins Odyssey World Elite Mastercard is Canada\'s cheapest single-airport lounge card. For wider coverage, compare it against the Amex Platinum and Scotiabank options.',
@@ -5245,27 +5248,27 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
     faqs: [
       {
         question: 'What is Desjardins Odyssey?',
-        answer: 'Desjardins Odyssey is the airport lounge and travel benefits program run by Desjardins, a Quebec-based credit union cooperative. It operates two Priority Pass-listed lounges at Montréal-Trudeau Airport (YUL) — one in the International zone near Gate 63 and one in the Transborder zone near Gate 76. The Odyssey World Elite Mastercard is the primary purpose-built card for these lounges.',
+        answer: 'Desjardins Odyssey is the airport lounge and travel benefits program run by Desjardins, a Quebec-based credit union cooperative. It has two lounges at Montréal-Trudeau Airport (YUL): one for international flights near Gate 63, and one for U.S. flights above Gate 81. The Odyssey World Elite Mastercard is the primary purpose-built card for these lounges.',
       },
       {
         question: 'Which card is best for Desjardins Odyssey Lounge access?',
-        answer: 'The Desjardins Odyssey World Elite Mastercard (about $130) is the cheapest dedicated card for YUL-only travellers. For travellers who need wider Canadian lounge access, the Amex Platinum ($799) or Scotiabank Platinum American Express ($399) both cover the Odyssey Transborder via Priority Pass plus every other major Canadian lounge.',
+        answer: 'The Desjardins Odyssey World Elite Mastercard (about $130) is the cheapest dedicated card for YUL-only travellers. For travellers who need wider Canadian lounge access, the Amex Platinum ($799) or Scotiabank Platinum American Express ($399) both include Priority Pass, and the Amex Platinum also opens the Gate 81 lounge directly.',
       },
       {
         question: 'Does Priority Pass cover Desjardins Odyssey at YUL?',
-        answer: 'Yes — both Odyssey lounges appear in the Priority Pass directory, so the three Canadian cards that include Priority Pass (Amex Platinum, Business Platinum, Scotiabank Platinum Amex) grant access on your included visits. DragonPass cards also cover both locations.',
+        answer: 'Not both. American Express\'s page for the Gate 81 lounge (U.S. flights) describes Priority Pass entry with a 2-hour limit. We found no Priority Pass or DragonPass listing for the Gate 63 lounge (international flights). DragonPass lists the Gate 81 lounge. Check your app before you walk there.',
       },
       {
         question: 'Can I use a Desjardins Odyssey Lounge on a domestic flight at YUL?',
-        answer: 'No. Both Desjardins Odyssey lounges serve only international (non-Canada, non-U.S.) and U.S.-bound (transborder) flights. If you are flying domestic from YUL, use the Aspire American Express Lounge, the National Bank Lounge, or an Air Canada Maple Leaf Lounge instead.',
+        answer: 'No. Both Desjardins Odyssey lounges serve only international (non-Canada, non-U.S.) and U.S.-bound (transborder) flights. If you are flying domestic from YUL, use the Aspire American Express Lounge or the domestic Air Canada Maple Leaf Lounge instead.',
       },
       {
         question: 'How much does the Desjardins Odyssey Lounge cost to walk into?',
-        answer: 'Walk-in is $42-$44 CAD plus tax per adult; children 3-17 are $26 plus tax; under 3 is free. The Desjardins Gold Visa or Platinum Visa get 50% off at the door. Reservations are not available — availability is first-come.',
+        answer: '$42 plus tax for ages 12 and over, $26 plus tax for ages 3 to 11, and free under 3, as listed by Desjardins for both lounges. The Odyssey Gold Visa gets 50% off. You don\'t need a reservation, and entry depends on space.',
       },
       {
         question: 'Is the Desjardins Odyssey World Elite worth the $130 annual fee?',
-        answer: 'Yes, if you fly international or U.S. out of YUL at least 3-4 times a year and do not need Canadian lounge access at other airports. At 8 visits per year, the effective cost is under $20 per visit — the cheapest sustainable lounge access card in Canada for a single-airport frequent flyer. If you fly multiple Canadian airports, the Amex Platinum or Scotiabank Platinum Amex is better value.',
+        answer: 'Yes, if you fly international or U.S. out of YUL at least 3-4 times a year and do not need Canadian lounge access at other airports. If you use all 8 passes, the cost is under $20 per person per visit — the cheapest sustainable lounge access card in Canada for a single-airport frequent flyer. If you fly multiple Canadian airports, the Amex Platinum or Scotiabank Platinum Amex is better value.',
       },
     ],
   },
