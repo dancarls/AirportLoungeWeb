@@ -1949,40 +1949,40 @@ const aeroplanCardsContent = `
 `
 
 const loungeCostCanadaContent = `
-<p data-speakable="intro"><strong>Canadian airport lounge day-pass walk-in rates generally fall between C$55 and C$110 for 2 to 3 hours. Plaza Premium at Toronto Pearson and Vancouver runs C$59–75 for a 2-hour visit. Aspire lounges in Calgary and Ottawa charge C$55–65 for 3 hours. The YUL Aspire Amex Lounge publishes a $70 CAD walk-in. Plaza Premium First at YVR is the premium exception at C$110 for 2 hours. The National Bank Lounge at YUL charges C$63.24 per adult / C$40.24 per child for non-cardholders. Air Canada Maple Leaf Lounges do NOT sell walk-in day passes but offer pre-booked lounge upgrades at C$25–79 added to your ticket. Priority Pass overage runs US$35 per person and DragonPass runs US$32. The cheapest route to lounge access overall is a credit card: the <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> at C$150 (often first-year waived) covers 6 DragonPass visits annually.</strong></p>
+<p data-speakable="intro"><strong>Paid entry to a Canadian airport lounge generally costs C$53 to C$75 for 2 to 3 hours, tax included. Plaza Premium starts at C$68 in Vancouver and Edmonton and C$73 at Toronto Pearson and Winnipeg for a 2-hour visit. Aspire lounges booked online start at C$53 to C$70 in Calgary, C$57 in Ottawa and at Toronto's Billy Bishop airport, and C$60 at the Aspire Amex Lounge in Montréal. Plaza Premium First at YVR is the premium exception, from C$127. The National Bank Lounge at YUL charges C$63.24 per adult and C$40.24 per child. Air Canada Maple Leaf Lounges do NOT sell passes at the airport, but you can add access to some fares for C$49 to C$79. Extra visits cost US$35 per person with Priority Pass and US$32 with DragonPass. The cheapest route to regular lounge access is a credit card: the <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> at C$150 a year covers 6 DragonPass visits.</strong></p>
 
 <blockquote>
-<p><strong>Editorial disclosure:</strong> AirportLounges.ca may receive compensation if you apply for a card through links on this page. Walk-in rates and card facts verified October 14, 2026 against operator rate cards and issuer benefit guides.</p>
+<p><strong>Editorial disclosure:</strong> AirportLounges.ca may receive compensation if you apply for a card through links on this page. Lounge prices and card facts checked December 26, 2026 against operator and issuer pages.</p>
 </blockquote>
 
 <h2>What walk-in day passes actually cost in Canada</h2>
 
 <table>
   <thead>
-    <tr><th>Lounge type</th><th>Walk-in rate (CAD)</th><th>Duration</th><th>Notes</th></tr>
+    <tr><th>Lounge type</th><th>Price per adult (CAD)</th><th>Duration</th><th>Notes</th></tr>
   </thead>
   <tbody>
-    <tr><td>Plaza Premium (standard)</td><td>$59–75</td><td>2 hours</td><td>Available at YYZ T1/T3, YVR Pier B/C/D/E, YEG, YUL Odyssey (US), YWG</td></tr>
-    <tr><td>Plaza Premium First YVR</td><td>$110 direct or $30 upgrade</td><td>2 hours</td><td>Premium-tier; Priority Pass NOT accepted</td></tr>
-    <tr><td>Aspire Lounges</td><td>$55–65</td><td>3 hours</td><td>YYC International + Transborder, YOW Aspire Salon, YHZ, YTZ. YUL Aspire Amex Domestic is $70 CAD; YUL Aspire International does not publish a walk-in amount.</td></tr>
-    <tr><td>WestJet Elevation Lounge YYC</td><td>Not sold at door</td><td>n/a</td><td>Priority Pass + DragonPass only; walk-ins turned away</td></tr>
-    <tr><td>National Bank Lounge YUL (non-cardholders)</td><td>$63.24 adult / $40.24 child (ages 2–12)</td><td>2 hours</td><td>25% NBC discount; cardholders free</td></tr>
-    <tr><td>Air Canada Maple Leaf Lounge (pre-booked)</td><td>$25–$79</td><td>Flight-duration access</td><td>Not sold at door; pre-book at ticket purchase or 24 hours ahead</td></tr>
+    <tr><td>Plaza Premium (standard)</td><td>From $68–75, tax included</td><td>2 hours</td><td>From $68 at YVR and YEG, $73 at YYZ T1/T3 and YWG. The Desjardins Odyssey transborder lounge at YUL starts at $74.73 on Plaza Premium's booking page.</td></tr>
+    <tr><td>Plaza Premium First YVR</td><td>From $127, tax included</td><td>2 hours</td><td>Premium tier; Priority Pass NOT accepted. Ask at the desk about the current upgrade price from the standard lounge.</td></tr>
+    <tr><td>Aspire Lounges</td><td>From $53–70 booked online, tax included</td><td>3 hours before departure</td><td>From $53 at YYC International and Transborder, $57 at YOW and YTZ, $60 at the YUL Aspire Amex Lounge, $70 at the YYC Aspire Amex Lounge (domestic). Aspire doesn't publish its walk-up prices, so ask at the desk.</td></tr>
+    <tr><td>WestJet Elevation Lounge YYC</td><td>$59 plus GST on WestJet; $65 plus GST on other airlines</td><td>n/a</td><td>Children 2–17 pay $30 or $33 plus GST; under 2 free. Pay the agent at the lounge entrance.</td></tr>
+    <tr><td>National Bank Lounge YUL (non-cardholders)</td><td>$63.24 adult / $40.24 child (ages 2–12), tax included</td><td>2 hours</td><td>Free for National Bank World Elite Mastercard holders. Aspire also sells online bookings for this lounge from $58.</td></tr>
+    <tr><td>Air Canada Maple Leaf Lounge (pre-booked)</td><td>$49–$79</td><td>From 3 hours before departure</td><td>Not sold at the airport; add it when you book or at least 24 hours before you travel</td></tr>
     <tr><td>Air Canada Signature Suite YYZ</td><td>Not sold at any price</td><td>n/a</td><td>Invitation only — Signature Class ticket or Super Elite 100K</td></tr>
     <tr><td>Air France – KLM Lounge YUL (walk-in)</td><td>Not sold at door</td><td>n/a</td><td>Access requires AF/KL Business ticket, SkyTeam Elite Plus, Priority Pass (outside 3:30–6:30 p.m.) or DragonPass</td></tr>
     <tr><td>Cathay Pacific Lounge YVR</td><td>Not sold at door</td><td>n/a</td><td>Cathay Business ticket or oneworld Sapphire+ status only</td></tr>
   </tbody>
 </table>
 
-<p>Range: C$55 at the low end for an Aspire walk-in to C$110 at the premium end for Plaza Premium First at YVR. The average walk-in across Plaza Premium and Aspire sits around C$60–65. Priority Pass direct membership overage runs US$35 per person per visit — roughly C$48 at current exchange — making Priority Pass more expensive than a walk-in in some cases.</p>
+<p>The range runs from C$53 for the lowest online Aspire prices to C$127 for Plaza Premium First at YVR. These are starting prices, so check the total for your date and length of stay before you pay.</p>
 
 <h2>Priority Pass vs DragonPass overage rates</h2>
 
 <p>If you have a Priority Pass or DragonPass card and exceed your visit allotment, overage charges apply:</p>
 
 <ul>
-  <li><strong>Priority Pass:</strong> US$35 per person per visit after your included visits are used (US$47 CAD approximately).</li>
-  <li><strong>DragonPass (Visa Airport Companion / Mastercard Travel Pass):</strong> US$32 per person per visit (US$43 CAD approximately).</li>
+  <li><strong>Priority Pass:</strong> US$35 per person per visit after your included visits are used (about C$50).</li>
+  <li><strong>DragonPass (Visa Airport Companion / Mastercard Travel Pass):</strong> US$32 per person per visit (about C$46).</li>
   <li><strong>Guest fees:</strong> Both networks charge US$32–35 per guest even when the cardholder entry is included.</li>
 </ul>
 
@@ -1990,11 +1990,11 @@ const loungeCostCanadaContent = `
 
 <h2>The cheapest route to Canadian lounge access</h2>
 
-<p>Walk-ins add up fast. Three round trips with lounge visits at both ends at C$60 average equals C$360 — more than the net annual cost of several lounge-access credit cards. The cheapest paths:</p>
+<p>Paid visits add up fast. Three round trips with a lounge visit at both ends is six visits. At C$65 each, that is C$390 — more than the net annual cost of several lounge-access credit cards. The cheapest paths:</p>
 
 <ol>
-  <li><strong><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> — C$150 annual fee</strong> (often first-year waived). Six DragonPass visits per year + no foreign transaction fees. Breakeven: 2–3 lounge visits per year.</li>
-  <li><strong>National Bank World Elite Mastercard — C$150 annual fee</strong>. If you fly through Montreal (YUL), this is unmatched — unlimited National Bank Lounge access with +1 guest + 2 kids, plus 4 DragonPass visits a year.</li>
+  <li><strong><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> — C$150 annual fee</strong>. Six DragonPass visits per year + no foreign transaction fees. Breakeven: 2–3 lounge visits per year.</li>
+  <li><strong>National Bank World Elite Mastercard — C$150 annual fee</strong>. If you fly through Montreal (YUL), this is unmatched — unlimited National Bank Lounge access with +1 guest + 2 kids on international flights. It also includes a DragonPass membership, but those visits are pay-per-use at US$32 each.</li>
   <li><strong><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum American Express</a> — C$399 annual fee</strong>. 10 Priority Pass visits per year, no foreign transaction fee. Breakeven for a solo traveller: 7 lounge visits.</li>
   <li><strong><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> — C$799 annual fee (net ~C$399 after credits)</strong>. Unlimited Priority Pass + Plaza Premium through December 31, 2026; capped at 6+6 from January 1, 2027 unless $20,000 is spent. For frequent flyers this is the best value Canadian-wide.</li>
 </ol>
@@ -2002,16 +2002,16 @@ const loungeCostCanadaContent = `
 <h2>Lounge pricing by airport</h2>
 
 <h3>Toronto Pearson (YYZ)</h3>
-<p>Plaza Premium walk-ins at both T1 and T3 run C$59 for 2 hours. The T3 Landmark (Gate C32) is Plaza Premium's YYZ flagship. T1 International Plaza Premium closed December 2025 for rebuild. Air Canada Maple Leaf Lounge pre-booked access C$25 (Latitude) up to C$79 (Flex). The Air Canada Signature Suite is not sold at any price. Full card-by-card analysis in our <a href="/blog/best-credit-card-toronto-pearson-yyz-airport-lounge-access">YYZ card guide</a>.</p>
+<p>Plaza Premium at both T1 and T3 starts at C$73 for 2 hours, tax included. The T3 Landmark (Gate C32) is Plaza Premium's YYZ flagship. T1 International Plaza Premium closed December 2025 for rebuild. Air Canada Maple Leaf Lounge pre-booked access runs from C$49 (Latitude) to C$79 (Flex). The Air Canada Signature Suite is not sold at any price. Full card-by-card analysis in our <a href="/blog/best-credit-card-toronto-pearson-yyz-airport-lounge-access">YYZ card guide</a>.</p>
 
 <h3>Vancouver (YVR)</h3>
-<p>Plaza Premium walk-ins across all four locations run C$65–75 for 2 hours. Plaza Premium First (Pier D, premium tier) runs C$110 direct or C$30 upgrade from the standard Plaza Premium International next door — Priority Pass NOT accepted at Plaza Premium First. The SkyTeam Lounge is Priority Pass only; the Cathay Pacific Lounge is Cathay/oneworld only.</p>
+<p>All four standard Plaza Premium locations start at C$68 for 2 hours, tax included. Plaza Premium First (Pier D, premium tier) starts at C$127 — Priority Pass is NOT accepted at Plaza Premium First. The SkyTeam Lounge is Priority Pass only; the Cathay Pacific Lounge is Cathay/oneworld only.</p>
 
 <h3>Montreal (YUL)</h3>
-<p>The National Bank Lounge charges non-cardholders C$63.24 per adult / C$40.24 per child in its temporary space (opened 1 August 2026; the renovated lounge is expected in 2027). Aspire American Express (Domestic) publishes a $70 CAD walk-in. Aspire International lists a paid day pass without a published dollar amount on its lounge page. Desjardins Odyssey Transborder is $42 CAD. Full detail in our <a href="/blog/best-credit-card-montreal-yul-airport-lounge-access">YUL card guide</a>.</p>
+<p>The National Bank Lounge charges non-cardholders C$63.24 per adult / C$40.24 per child, tax included, in its temporary space while the main lounge is renovated. The Aspire Amex Lounge (Domestic) starts at C$60 booked online. For the Desjardins Odyssey transborder lounge, Desjardins lists C$42 plus tax for ages 12 and over, while Plaza Premium's booking page starts at C$74.73, so compare both before you pay. Full detail in our <a href="/blog/best-credit-card-montreal-yul-airport-lounge-access">YUL card guide</a>.</p>
 
 <h3>Calgary (YYC), Ottawa (YOW), Edmonton (YEG), Winnipeg (YWG), Halifax (YHZ)</h3>
-<p>Aspire walk-in rates sit at C$55 (YYC International + Transborder) to C$65 (YOW Aspire Salon). Plaza Premium at YEG and YWG matches Vancouver pricing at approximately C$65–75. WestJet Elevation Lounge at YYC does not sell walk-ins. HWY MLL at Halifax is currently closed for renovation.</p>
+<p>Aspire starts at C$57 in Ottawa and C$53 at both the International and Transborder lounges in Calgary, booked online. The newer Aspire Amex Lounge for domestic flights in Calgary starts at C$70. WestJet's Elevation Lounge in Calgary sells entry for C$59 plus GST with a WestJet boarding pass, or C$65 plus GST on other airlines. Plaza Premium starts at C$68 in Edmonton and C$73 in Winnipeg. The Maple Leaf Lounge in Halifax is closed for renovation, with reopening expected in early 2027.</p>
 
 <h2>What's included in the walk-in price</h2>
 
@@ -2020,7 +2020,7 @@ const loungeCostCanadaContent = `
   <li>Hot and cold buffet food (varies by lounge)</li>
   <li>Full bar — beer, wine, spirits (premium pours may incur extra charges)</li>
   <li>Wi-Fi and workspace</li>
-  <li>Showers where available (shower surcharge of C$25 at Plaza Premium Pier B YVR; Aspire typically includes showers)</li>
+  <li>Showers where available (an extra charge can apply at Plaza Premium)</li>
   <li>Comfortable seating with power at every seat (not always; varies)</li>
 </ul>
 
@@ -2029,40 +2029,39 @@ const loungeCostCanadaContent = `
   <li>Pre-flight meals in a sit-down restaurant format (except Signature Suite at YYZ, which is invitation-only anyway)</li>
   <li>Massages or spa treatments (Be Relax at YYZ T1 offers Priority Pass treatment credit, not seated lounge access)</li>
   <li>Priority security or expedited boarding</li>
-  <li>Private sleep rooms (Plaza Premium First at YVR has rest suites but at the $110 price point)</li>
+  <li>Private sleep rooms (Plaza Premium First at YVR has rest suites but from C$127)</li>
 </ul>
 
 <h2>Frequently Asked Questions</h2>
 
 <h3>How much does an airport lounge cost in Canada?</h3>
-<p>Walk-in day passes at Canadian airport lounges typically cost between C$55 and C$75 for 2–3 hours. Plaza Premium charges C$59–75 for 2 hours; Aspire lounges generally charge C$55–65 for 3 hours (the YUL Aspire Amex Lounge publishes $70 CAD); the premium Plaza Premium First at Vancouver costs C$110 for 2 hours. The National Bank Lounge at Montreal charges non-cardholders C$63.24 per adult. Air Canada Maple Leaf Lounges don't sell walk-in day passes but offer pre-booked lounge access at C$25–79 added to your ticket.</p>
+<p>Paid entry to a Canadian airport lounge generally costs C$53 to C$75 for 2 to 3 hours, tax included. Plaza Premium starts at C$68 to C$75 for 2 hours, and Aspire lounges start at C$53 to C$70 booked online. Plaza Premium First at Vancouver starts at C$127. The National Bank Lounge at Montreal charges non-cardholders C$63.24 per adult. Air Canada Maple Leaf Lounges don't sell passes at the airport, but you can add access to some fares for C$49 to C$79.</p>
 
 <h3>What's the cheapest way to get lounge access in Canada?</h3>
-<p>A C$150 credit card is the cheapest sustainable route. The <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> (C$150, often first-year waived) includes 6 DragonPass visits per year plus no foreign transaction fees. For Montreal residents, the National Bank World Elite Mastercard (C$150) with unlimited National Bank Lounge access + 1 guest + 2 kids is unmatched.</p>
+<p>A C$150 credit card is the cheapest sustainable route. The <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a> (C$150) includes 6 DragonPass visits per year plus no foreign transaction fees. For Montreal residents, the National Bank World Elite Mastercard (C$150) with unlimited National Bank Lounge access + 1 guest + 2 kids is unmatched.</p>
 
 <h3>Does Priority Pass have an overage charge in Canada?</h3>
 <p>Yes. Once you exhaust your included visits (10 on the Scotiabank Platinum Amex, 6 on the Amex Platinum from 2027, or 0 on the Amex Aeroplan Reserve), each additional visit costs US$35 per person — about C$48. Guests always cost US$35 each regardless of your card. Full detail in our <a href="/blog/priority-pass-vs-dragonpass-canada">Priority Pass vs DragonPass Canada guide</a>.</p>
 
 <h3>Can I buy an Air Canada Maple Leaf Lounge day pass?</h3>
-<p>Not at the door. Air Canada does not sell walk-in day passes at any of its Maple Leaf Lounges. However, you can purchase a pre-booked lounge add-on at ticket purchase or up to 24 hours before departure for C$25 (Latitude fare) up to C$79 (Flex fare). Other fare classes fall in between. This purchase gives you flight-duration lounge access, not a fixed stay limit.</p>
+<p>Not at the airport. Air Canada does not sell day passes at any of its Maple Leaf Lounges. You can add access when you book, or at least 24 hours before you travel: C$49 on Latitude and Premium Economy fares, C$59 on Comfort and C$79 on Flex. Entry opens 3 hours before departure.</p>
 
 <h3>Does Air Canada Signature Suite at YYZ sell day passes?</h3>
 <p>No. The Air Canada Signature Suite at Toronto Pearson Terminal 1 is invitation-only. Access requires a same-day Air Canada Signature Class international ticket or Aeroplan Super Elite 100K travelling on a Signature Class routing. No credit card, no walk-in rate, no pre-book option. See our <a href="/blog/best-credit-card-toronto-pearson-yyz-airport-lounge-access">YYZ card guide</a> for alternatives.</p>
 
-<h3>How does Canadian lounge pricing compare to the US and UK?</h3>
-<p>Similar to US airport lounges — US walk-in rates at Plaza Premium and Priority Pass equivalent lounges run US$45–75, which maps to C$60–100 CAD. UK pricing is slightly higher (£35–55 ≈ C$60–95). Premium tiers like Plaza Premium First at YVR or the Centurion Lounges in the US are more expensive per hour but include substantially better food and amenities.</p>
-
 <h2>Sources</h2>
 <ul>
-  <li>Plaza Premium Group — walk-in rate cards for all Canadian locations.</li>
-  <li>Aspire Lounges — walk-in pricing (verified October 14, 2026).</li>
-  <li>National Bank of Canada — National Bank Lounge temporary pricing notice.</li>
-  <li>Air Canada — Maple Leaf Lounge pre-booked access pricing by fare class.</li>
+  <li>Plaza Premium Lounge — booking pages for Vancouver, Toronto Pearson, Edmonton, Winnipeg and Montréal; Toronto Pearson — 2-hour rate.</li>
+  <li>Aspire Lounges — online prices in CAD for Calgary, Ottawa, Toronto Billy Bishop and Montréal.</li>
+  <li>WestJet — Elevation Lounge entry fees.</li>
+  <li>Desjardins — Odyssey Lounge entrance fees.</li>
+  <li>National Bank of Canada — National Bank Lounge entrance fees and World Elite Mastercard terms.</li>
+  <li>Air Canada — Maple Leaf Lounge access prices by fare.</li>
   <li>Priority Pass and DragonPass (Visa Airport Companion / Mastercard Travel Pass) — overage rate schedules.</li>
   <li>AirportLounges.ca — <a href="/blog/best-credit-card-toronto-pearson-yyz-airport-lounge-access">YYZ card guide</a>, <a href="/blog/best-credit-card-montreal-yul-airport-lounge-access">YUL card guide</a>, <a href="/blog/priority-pass-vs-dragonpass-canada">Priority Pass vs DragonPass</a>, <a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum guide</a>.</li>
 </ul>
 
-<p><em>All walk-in rates and card fees reflect information current as of October 14, 2026. Prices change without notice — always confirm with the lounge operator before travelling.</em></p>
+<p><em>All lounge prices and card fees were checked on December 26, 2026. Prices change without notice — always confirm with the lounge operator before travelling.</em></p>
 `
 
 const loungeEntryTimingCanadaContent = `
@@ -3966,31 +3965,31 @@ export const blogPosts: BlogPost[] = [
   {
     slug: 'airport-lounge-cost-canada',
     title: 'How Much Does an Airport Lounge Cost in Canada? (2026 Walk-in and Card Pricing)',
-    excerpt: 'Walk-in day passes at Canadian airport lounges run C$55–75 for 2–3 hours. Plaza Premium First at YVR costs C$110. Air Canada Maple Leaf Lounges don\'t sell walk-ins but offer C$25–79 pre-booked lounge add-ons. The cheapest sustainable route is a C$150 credit card with DragonPass or Priority Pass.',
+    excerpt: 'Paid entry to a Canadian airport lounge runs C$53–75 for 2–3 hours, tax included. Plaza Premium First at YVR starts at C$127. Air Canada Maple Leaf Lounges don\'t sell passes at the airport but offer C$49–79 add-ons on some fares. The cheapest sustainable route is a C$150 credit card with DragonPass or Priority Pass.',
     coverImage: '/blog/guest-fees-canada-hero.png',
     publishedAt: '2026-10-14',
-    lastReviewed: '2026-10-14',
+    lastReviewed: '2026-12-26',
     category: 'Lounge Guides',
     readingTime: '7 min read',
     metaTitle: 'How Much Does an Airport Lounge Cost in Canada',
-    metaDescription: 'What a Canadian airport lounge costs in 2026: walk-in day passes are typically C$55–75 for 2–3 hours. Maple Leaf, Aspire, and cheaper card options.',
+    metaDescription: 'What a Canadian airport lounge costs in 2026: paid entry is typically C$53–75 for 2–3 hours. Maple Leaf, Aspire, and cheaper card options.',
     content: loungeCostCanadaContent,
     authorName: 'AirportLounges.ca Editorial Team',
     authorBio: 'Lounge walk-in rates and card alternatives verified against operator rate cards and Canadian issuer benefit guides.',
     primaryCta: {
       heading: 'The C$150 card that beats walk-in rates',
-      subheading: 'The Scotiabank Passport Visa Infinite (C$150, often first-year waived) includes 6 DragonPass visits per year — breakeven at 2–3 Canadian lounge visits.',
+      subheading: 'The Scotiabank Passport Visa Infinite (C$150) includes 6 DragonPass visits per year — breakeven at 2–3 Canadian lounge visits.',
       ctaLabel: 'Compare Lounge-Access Cards',
       affiliateKey: 'finlywealth-lounge-access-cards',
     },
     faqs: [
       {
         question: 'How much does an airport lounge cost in Canada?',
-        answer: 'Walk-in day passes at Canadian airport lounges typically cost between C$55 and C$75 for 2–3 hours. Plaza Premium charges C$59–75 for 2 hours; Aspire lounges generally charge C$55–65 for 3 hours (the YUL Aspire Amex Lounge publishes $70 CAD); the premium Plaza Premium First at Vancouver costs C$110 for 2 hours. The National Bank Lounge at Montreal charges non-cardholders C$63.24 per adult.',
+        answer: 'Paid entry to a Canadian airport lounge generally costs C$53 to C$75 for 2 to 3 hours, tax included. Plaza Premium starts at C$68 to C$75 for 2 hours, and Aspire lounges start at C$53 to C$70 booked online. Plaza Premium First at Vancouver starts at C$127. The National Bank Lounge at Montreal charges non-cardholders C$63.24 per adult.',
       },
       {
         question: 'What is the cheapest way to get lounge access in Canada?',
-        answer: 'A C$150 credit card is the cheapest sustainable route. The Scotiabank Passport Visa Infinite (C$150, often first-year waived) includes 6 DragonPass visits per year. For Montreal residents, the National Bank World Elite Mastercard (C$150) with unlimited National Bank Lounge access + 1 guest + 2 kids is unmatched.',
+        answer: 'A C$150 credit card is the cheapest sustainable route. The Scotiabank Passport Visa Infinite (C$150) includes 6 DragonPass visits per year. For Montreal residents, the National Bank World Elite Mastercard (C$150) with unlimited National Bank Lounge access + 1 guest + 2 kids is unmatched.',
       },
       {
         question: 'Does Priority Pass have an overage charge in Canada?',
@@ -3998,15 +3997,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Can I buy an Air Canada Maple Leaf Lounge day pass?',
-        answer: 'Not at the door. Air Canada does not sell walk-in day passes. However, you can purchase a pre-booked lounge add-on at ticket purchase or up to 24 hours before departure for C$25 (Latitude fare) up to C$79 (Flex fare).',
+        answer: 'Not at the airport. You can add access when you book, or at least 24 hours before you travel: C$49 on Latitude and Premium Economy fares, C$59 on Comfort and C$79 on Flex.',
       },
       {
         question: 'Does Air Canada Signature Suite at YYZ sell day passes?',
         answer: 'No. The Air Canada Signature Suite at Toronto Pearson Terminal 1 is invitation-only. Access requires a same-day Air Canada Signature Class international ticket or Aeroplan Super Elite 100K travelling on a Signature Class routing.',
-      },
-      {
-        question: 'How does Canadian lounge pricing compare to the US and UK?',
-        answer: 'Similar to US airport lounges — US walk-in rates run US$45–75 (C$60–100 CAD). UK pricing is slightly higher (£35–55 ≈ C$60–95). Premium tiers like Plaza Premium First at YVR are more expensive per hour but include substantially better food and amenities.',
       },
     ],
   },
