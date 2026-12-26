@@ -130,6 +130,8 @@ function fixtureRead(strings: readonly string[], values: unknown[]): unknown[] {
   }])).values()]
   if (/INSERT|UPDATE|DELETE/.test(text)) throw new Error('fixture is read-only')
   if (/SELECT COUNT/.test(text)) return [{ count: String(/FROM lounges/.test(text) ? 56 : 22) }]
+  if (/to_regclass/.test(text)) return [{ reviews: true, profiles: true, users: true }]
+  if (/FROM (reviews|profiles|saved)/.test(text)) return []
   const has = (v: unknown) => values.some(x => x === v || (Array.isArray(x) && x.includes(v)))
   if (/^\s*SELECT[\s\S]*?FROM airports/.test(text) && !/^[\s\S]*FROM lounges l\s+JOIN/.test(text)) {
     const list = /iata_code = \?/.test(text) ? airports.filter(a => has(a.iata_code)) : airports
