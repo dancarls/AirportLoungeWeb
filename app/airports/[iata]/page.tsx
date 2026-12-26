@@ -2,7 +2,6 @@ import { notFound } from 'next/navigation'
 import { db } from '@/lib/db'
 import { getWeather } from '@/lib/weather'
 import { getAirportAirQuality } from '@/lib/air-quality'
-import { getAirportDepartures } from '@/lib/flights'
 import { loungePhotos } from '@/lib/hosted-photos'
 import Link from 'next/link'
 import type { Metadata } from 'next'
@@ -256,7 +255,7 @@ export default async function AirportPage({ params }: Props) {
   const airport = airportRows[0]
   if (!airport) notFound()
 
-  const [rawLounges, weather, airQuality, departures] = await Promise.all([
+  const [rawLounges, weather, airQuality] = await Promise.all([
     db<RawLoungeRow[]>`
       SELECT l.id, l.name, l.slug, l.terminal, l.location_detail, l.description,
         l.rating, l.review_count, l.access_types, l.updated_at, l.google_place_data,
@@ -281,7 +280,6 @@ export default async function AirportPage({ params }: Props) {
     airport.latitude && airport.longitude
       ? getAirportAirQuality(airport.id, airport.latitude, airport.longitude)
       : Promise.resolve(null),
-    getAirportDepartures(code).catch(() => []),
   ])
 
   const airportLabel = `${airport.name} (${code})`
@@ -496,8 +494,8 @@ export default async function AirportPage({ params }: Props) {
         {/* ── Sidebar ─────────────────────────────────────── */}
         <aside className="lg:col-span-4 space-y-8">
 
-          {/* Live departures — AeroDataBox, cached 2 min */}
-          <DepartureBoard iata={code} departures={departures} />
+          {/* Live departures — AeroDataBox, fetched when the visitor asks */}
+          <DepartureBoard iata={code} />
 
           {/* Air quality — Google Air Quality API, cached 1 hour */}
           <AirQualityWidget reading={airQuality} airportCity={airport.city} iata={code} />

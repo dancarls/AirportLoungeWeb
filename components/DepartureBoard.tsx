@@ -1,28 +1,66 @@
+'use client'
+
+import { useState } from 'react'
+import { flightClock, flightStatusLabel, type FlightTone } from '@/lib/flight-status-label'
 import type { FlightStatus } from '@/lib/types'
 
-interface Props {
-  iata: string
-  departures: FlightStatus[] | null
+const TONES: Record<FlightTone, string> = {
+  ontime: 'bg-emerald-100 text-emerald-800',
+  delay:  'bg-amber-100 text-amber-800',
+  board:  'bg-blue-100 text-blue-800',
+  depart: 'bg-slate-200 text-slate-700',
+  cancel: 'bg-red-100 text-red-700',
+  sched:  'bg-slate-100 text-slate-600',
 }
 
+type State =
+  | { step: 'closed' | 'loading' | 'failed' }
+  | { step: 'open'; departures: FlightStatus[] }
+
 /**
- * Compact live-departures board rendered on each airport hub page. Shows the
- * next 10 flights with airline, flight number, destination, scheduled time,
- * a normalised status pill (On time / Delayed / Boarding / Departed /
- * Cancelled / Scheduled) and — when the flight is delayed — the estimated
- * revised time. Source: AeroDataBox via lib/flights.ts (2-min revalidate).
+ * Next departures for an airport page, fetched when the visitor asks for them.
  *
- * When the API returns [] (rate limit, network error, unauthenticated key)
- * the component renders a friendly empty state instead of failing.
+ * Every lookup is paid for from a monthly allowance. When the page itself
+ * fetched departures, each page refresh and crawler visit used some, and the
+ * month's allowance was gone within hours.
  */
-export default function DepartureBoard({ iata, departures }: Props) {
-  if (!departures || departures.length === 0) {
-    return (
-      <div className="bg-surface border border-sand-dark/10 p-6 shadow-sm">
-        <h4 className="font-label-caps text-label-caps text-sand-dark mb-2">DEPARTURES · {iata}</h4>
-        <p className="text-sm text-secondary leading-relaxed">
-          Live departures unavailable right now. Check FlightAware for the current board.
-        </p>
+export default function DepartureBoard({ iata }: { iata: string }) {
+  const [state, setState] = useState<State>({ step: 'closed' })
+
+  const load = async () => {
+    setState({ step: 'loading' })
+    try {
+      const res = await fetch(`/api/airports?iata=${iata}`)
+      if (!res.ok) throw new Error(String(res.status))
+      setState({ step: 'open', departures: await res.json() })
+    } catch {
+      setState({ step: 'failed' })
+    }
+  }
+
+  if (state.step === 'open' && state.departures.length > 0) {
+    return <Board iata={iata} rows={state.departures.slice(0, 10)} />
+  }
+
+  return (
+    <div className="bg-surface border border-sand-dark/10 p-6 shadow-sm">
+      <h4 className="font-label-caps text-label-caps text-sand-dark mb-2">DEPARTURES · {iata}</h4>
+      <p className="text-sm text-secondary leading-relaxed" role="status">
+        {state.step === 'failed' && 'Live departures are down right now. FlightAware has the current board.'}
+        {state.step === 'open' && 'No departures found in the next 8 hours.'}
+        {(state.step === 'closed' || state.step === 'loading') && `See the next flights leaving ${iata}, with gates and delays.`}
+      </p>
+      {(state.step === 'closed' || state.step === 'loading') && (
+        <button
+          type="button"
+          onClick={load}
+          disabled={state.step === 'loading'}
+          className="w-full mt-4 border border-primary/20 text-primary py-3 font-label-caps text-label-caps hover:bg-champagne-glint transition-all disabled:opacity-60"
+        >
+          {state.step === 'loading' ? 'LOADING…' : 'SHOW LIVE DEPARTURES'}
+        </button>
+      )}
+      {(state.step === 'failed' || state.step === 'open') && (
         <a
           href={`https://www.flightaware.com/live/airport/${iata}`}
           target="_blank"
@@ -32,12 +70,12 @@ export default function DepartureBoard({ iata, departures }: Props) {
           Open FlightAware
           <span className="material-symbols-outlined" style={{ fontSize: '14px' }}>open_in_new</span>
         </a>
-      </div>
-    )
-  }
+      )}
+    </div>
+  )
+}
 
-  const rows = departures.slice(0, 10)
-
+function Board({ iata, rows }: { iata: string; rows: FlightStatus[] }) {
   return (
     <div className="bg-surface border border-sand-dark/10 shadow-sm">
       <div className="flex items-center justify-between p-4 border-b border-outline-variant/20">
@@ -46,16 +84,19 @@ export default function DepartureBoard({ iata, departures }: Props) {
       </div>
       <ul className="divide-y divide-outline-variant/10">
         {rows.map((f, i) => {
-          const status = normalizeStatus(f)
+          const status = flightStatusLabel(f.status, f.departure.delay)
+          const scheduled = flightClock(f.departure.scheduledTime)
+          const revised = f.departure.estimatedTime ? flightClock(f.departure.estimatedTime) : scheduled
+          const struck = status.tone === 'delay' || status.tone === 'cancel'
           return (
             <li key={`${f.flightNumber}-${i}`} className="p-3 flex items-center gap-3">
               <div className="w-14 shrink-0 text-center">
-                <p className={`text-sm font-bold ${status.tone === 'delay' || status.tone === 'cancel' ? 'text-secondary line-through' : 'text-primary'}`}>
-                  {formatHm(f.departure.scheduledTime)}
+                <p className={`text-sm font-bold ${struck ? 'text-secondary line-through' : 'text-primary'}`}>
+                  {scheduled}
                 </p>
-                {f.departure.estimatedTime && f.departure.estimatedTime !== f.departure.scheduledTime && (
+                {revised !== scheduled && (
                   <p className={`text-[10px] font-bold ${status.tone === 'delay' ? 'text-amber-700' : 'text-primary'}`}>
-                    → {formatHm(f.departure.estimatedTime)}
+                    → {revised}
                   </p>
                 )}
               </div>
@@ -73,7 +114,7 @@ export default function DepartureBoard({ iata, departures }: Props) {
                   {f.departure.gate && ` · Gate ${f.departure.gate}`}
                 </p>
               </div>
-              <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-1 shrink-0 rounded ${status.className}`}>
+              <span className={`text-[10px] font-bold uppercase tracking-wide px-2 py-1 shrink-0 rounded ${TONES[status.tone]}`}>
                 {status.label}
               </span>
             </li>
@@ -92,47 +133,4 @@ export default function DepartureBoard({ iata, departures }: Props) {
       </div>
     </div>
   )
-}
-
-function formatHm(iso: string | null | undefined): string {
-  if (!iso) return '—'
-  try {
-    // AeroDataBox returns local times as "YYYY-MM-DD HH:MM" (no timezone).
-    // JS's Date parses this as UTC on some engines and local on others,
-    // so we grab the HH:MM substring directly when it's in that format.
-    const m = iso.match(/(\d{2}):(\d{2})/)
-    if (m) return `${m[1]}:${m[2]}`
-    const d = new Date(iso)
-    if (isNaN(d.getTime())) return '—'
-    return d.toLocaleTimeString('en-CA', { hour: '2-digit', minute: '2-digit', hour12: false })
-  } catch {
-    return '—'
-  }
-}
-
-/**
- * Normalise the AeroDataBox status string plus delay info into a clean
- * on-screen label + tone + tailwind class. AeroDataBox emits statuses like
- * "Expected", "Boarding", "Departed", "Delayed", "Cancelled", "Arrived",
- * "Scheduled" — we collapse these into six presentational buckets.
- */
-function normalizeStatus(f: FlightStatus): { label: string; className: string; tone: 'ontime' | 'delay' | 'board' | 'depart' | 'cancel' | 'sched' } {
-  const raw = (f.status ?? '').toLowerCase().trim()
-  const delayMin = typeof f.departure.delay === 'number' ? f.departure.delay : 0
-  const hasRevised = !!(f.departure.estimatedTime && f.departure.estimatedTime !== f.departure.scheduledTime)
-
-  if (/cancel/.test(raw))     return { label: 'Cancelled',          className: 'bg-red-100 text-red-700',       tone: 'cancel' }
-  if (/divert/.test(raw))     return { label: 'Diverted',           className: 'bg-red-100 text-red-700',       tone: 'cancel' }
-  if (/depart|airborne|en ?route/.test(raw)) return { label: 'Departed', className: 'bg-slate-200 text-slate-700', tone: 'depart' }
-  if (/board/.test(raw))      return { label: 'Boarding',           className: 'bg-blue-100 text-blue-800',     tone: 'board' }
-  if (/delay/.test(raw) || delayMin >= 15) {
-    const mins = delayMin > 0 ? delayMin : null
-    return { label: mins ? `Delayed ${mins}m` : 'Delayed', className: 'bg-amber-100 text-amber-800', tone: 'delay' }
-  }
-  if (/gate.*change/.test(raw)) return { label: 'Gate Change',      className: 'bg-amber-50 text-amber-700',    tone: 'delay' }
-  if (/expected|active/.test(raw)) return { label: 'On Time',       className: 'bg-emerald-100 text-emerald-800', tone: 'ontime' }
-  if (hasRevised)             return { label: 'Rescheduled',        className: 'bg-amber-50 text-amber-700',    tone: 'delay' }
-  if (/scheduled/.test(raw))  return { label: 'Scheduled',          className: 'bg-slate-100 text-slate-600',   tone: 'sched' }
-  // Fallback — capitalise the source value so we never invent a status
-  return { label: (f.status ?? 'Scheduled').replace(/\b\w/g, c => c.toUpperCase()), className: 'bg-slate-100 text-slate-600', tone: 'sched' }
 }

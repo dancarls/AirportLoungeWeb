@@ -56,7 +56,7 @@ export default async function FlightsPage() {
       </div>
 
       <p className="text-xs text-gray-400 text-center mt-8">
-        Flight data powered by AeroDataBox via RapidAPI. Updates every 60 seconds.
+        Flight data powered by AeroDataBox via RapidAPI. Updates every 5 minutes.
       </p>
     </div>
   )

@@ -2,23 +2,19 @@
 
 import { useState } from 'react'
 import { Search, Plane, Clock, AlertCircle, CheckCircle, XCircle } from 'lucide-react'
+import { flightClock, flightStatusLabel, type FlightTone } from '@/lib/flight-status-label'
 import type { FlightStatus } from '@/lib/types'
-import { format, parseISO } from 'date-fns'
 
-const STATUS_STYLES: Record<string, { icon: React.ComponentType<{className?:string}>, colour: string, label: string }> = {
-  Scheduled:  { icon: Clock,         colour: 'text-blue-600 bg-blue-50',   label: 'Scheduled' },
-  Active:     { icon: Plane,         colour: 'text-green-600 bg-green-50',  label: 'In flight' },
-  Landed:     { icon: CheckCircle,   colour: 'text-green-600 bg-green-50',  label: 'Landed' },
-  Cancelled:  { icon: XCircle,       colour: 'text-red-600 bg-red-50',      label: 'Cancelled' },
-  Delayed:    { icon: AlertCircle,   colour: 'text-amber-600 bg-amber-50',  label: 'Delayed' },
-  Diverted:   { icon: AlertCircle,   colour: 'text-orange-600 bg-orange-50',label: 'Diverted' },
-  Unknown:    { icon: Clock,         colour: 'text-gray-600 bg-gray-50',    label: 'Unknown' },
+const TONES: Record<FlightTone, { icon: React.ComponentType<{ className?: string }>; colour: string }> = {
+  ontime: { icon: CheckCircle, colour: 'text-green-600 bg-green-50' },
+  delay:  { icon: AlertCircle, colour: 'text-amber-600 bg-amber-50' },
+  board:  { icon: Clock,       colour: 'text-blue-600 bg-blue-50' },
+  depart: { icon: Plane,       colour: 'text-green-600 bg-green-50' },
+  cancel: { icon: XCircle,     colour: 'text-red-600 bg-red-50' },
+  sched:  { icon: Clock,       colour: 'text-blue-600 bg-blue-50' },
 }
 
-function formatTime(iso: string | null): string {
-  if (!iso) return '—'
-  try { return format(parseISO(iso), 'HH:mm') } catch { return iso }
-}
+const SERVICE_DOWN = "Live flight data is down right now, so we couldn't look this flight up. Please check your airline's site."
 
 interface Props {
   initialFlightNumber?: string
@@ -37,19 +33,18 @@ export default function FlightStatusWidget({ initialFlightNumber = '' }: Props) 
     setFlight(null)
     try {
       const res = await fetch(`/api/flights?flight=${encodeURIComponent(query.trim().toUpperCase())}`)
-      if (!res.ok) { setError('Flight not found. Check the flight number and try again.'); return }
-      const data = await res.json()
-      if (!data) { setError('No data available for this flight.'); return }
-      setFlight(data)
+      if (res.status === 404) { setError('Flight not found. Check the flight number and try again.'); return }
+      if (!res.ok) { setError(SERVICE_DOWN); return }
+      setFlight(await res.json())
     } catch {
-      setError('Unable to fetch flight data. Please try again.')
+      setError(SERVICE_DOWN)
     } finally {
       setLoading(false)
     }
   }
 
-  const status = flight ? (STATUS_STYLES[flight.status] ?? STATUS_STYLES.Unknown) : null
-  const StatusIcon = status?.icon
+  const status = flight ? flightStatusLabel(flight.status, flight.departure.delay) : null
+  const StatusIcon = status ? TONES[status.tone].icon : null
 
   return (
     <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-6 space-y-4">
@@ -86,7 +81,7 @@ export default function FlightStatusWidget({ initialFlightNumber = '' }: Props) 
               <p className="text-2xl font-bold text-gray-900">{flight.flightNumber}</p>
               <p className="text-sm text-gray-500">{flight.airline}</p>
             </div>
-            <span className={`badge text-sm font-medium px-3 py-1.5 ${status.colour}`}>
+            <span className={`badge text-sm font-medium px-3 py-1.5 ${TONES[status.tone].colour}`}>
               <StatusIcon className="w-4 h-4" /> {status.label}
             </span>
           </div>
@@ -97,9 +92,9 @@ export default function FlightStatusWidget({ initialFlightNumber = '' }: Props) 
               <p className="text-2xl font-bold text-gray-900">{flight.departure.iata}</p>
               <p className="text-xs text-gray-500 mb-2 truncate">{flight.departure.airport}</p>
               <p className="text-lg font-semibold">
-                {formatTime(flight.departure.actualTime ?? flight.departure.estimatedTime ?? flight.departure.scheduledTime)}
+                {flightClock(flight.departure.actualTime ?? flight.departure.estimatedTime ?? flight.departure.scheduledTime)}
               </p>
-              {flight.departure.delay && flight.departure.delay > 0 && (
+              {flight.departure.delay !== null && flight.departure.delay > 0 && (
                 <p className="text-xs text-amber-600">+{flight.departure.delay}m delay</p>
               )}
               {flight.departure.gate && <p className="text-xs text-gray-400">Gate {flight.departure.gate}</p>}
@@ -112,9 +107,9 @@ export default function FlightStatusWidget({ initialFlightNumber = '' }: Props) 
               <p className="text-2xl font-bold text-gray-900">{flight.arrival.iata}</p>
               <p className="text-xs text-gray-500 mb-2 truncate">{flight.arrival.airport}</p>
               <p className="text-lg font-semibold">
-                {formatTime(flight.arrival.actualTime ?? flight.arrival.estimatedTime ?? flight.arrival.scheduledTime)}
+                {flightClock(flight.arrival.actualTime ?? flight.arrival.estimatedTime ?? flight.arrival.scheduledTime)}
               </p>
-              {flight.arrival.delay && flight.arrival.delay > 0 && (
+              {flight.arrival.delay !== null && flight.arrival.delay > 0 && (
                 <p className="text-xs text-amber-600">+{flight.arrival.delay}m delay</p>
               )}
               {flight.arrival.gate && <p className="text-xs text-gray-400">Gate {flight.arrival.gate}</p>}

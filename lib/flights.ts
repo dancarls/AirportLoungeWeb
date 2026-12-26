@@ -1,105 +1,161 @@
-import type { FlightStatus } from './types'
+import type { FlightEndpoint, FlightStatus } from './types'
 
-const BASE = 'https://aerodatabox.p.rapidapi.com'
-const HEADERS = {
-  'x-rapidapi-host': 'aerodatabox.p.rapidapi.com',
-  'x-rapidapi-key': process.env.AERODATABOX_API_KEY!,
-}
+const HOST = 'aerodatabox.p.rapidapi.com'
 
-export async function getFlightStatus(flightNumber: string): Promise<FlightStatus | null> {
-  const today = new Date().toISOString().split('T')[0]
-  const url = `${BASE}/flights/number/${encodeURIComponent(flightNumber)}/${today}`
+// How long one answer is reused for every visitor. Each lookup costs 2 of the
+// plan's monthly API units, so these are the main control on what we spend.
+const STATUS_REVALIDATE = 300
+const DEPARTURES_REVALIDATE = 900
 
-  const res = await fetch(url, { headers: HEADERS, next: { revalidate: 60 } })
-  if (!res.ok) return null
+const DEPARTURES_WINDOW_MINUTES = 480
+const DEPARTURES_LIMIT = 20
 
-  const data = await res.json()
-  const flight = Array.isArray(data) ? data[0] : data
-  if (!flight) return null
-
-  return {
-    flightNumber: flight.number ?? flightNumber,
-    airline: flight.airline?.name ?? '',
-    status: flight.status ?? 'Unknown',
-    departure: {
-      airport: flight.departure?.airport?.name ?? '',
-      iata: flight.departure?.airport?.iata ?? '',
-      scheduledTime: flight.departure?.scheduledTime?.local ?? '',
-      actualTime: flight.departure?.actualTime?.local ?? null,
-      estimatedTime: flight.departure?.revisedTime?.local ?? null,
-      gate: flight.departure?.gate ?? null,
-      terminal: flight.departure?.terminal ?? null,
-      delay: flight.departure?.delay ?? null,
-    },
-    arrival: {
-      airport: flight.arrival?.airport?.name ?? '',
-      iata: flight.arrival?.airport?.iata ?? '',
-      scheduledTime: flight.arrival?.scheduledTime?.local ?? '',
-      actualTime: flight.arrival?.actualTime?.local ?? null,
-      estimatedTime: flight.arrival?.revisedTime?.local ?? null,
-      gate: flight.arrival?.gate ?? null,
-      terminal: flight.arrival?.terminal ?? null,
-      delay: flight.arrival?.delay ?? null,
-    },
-    aircraft: flight.aircraft?.model ?? null,
+/**
+ * The flight data service could not answer: monthly allowance used up, key
+ * rejected, or service down. Kept apart from "no such flight" so the site
+ * never tells a visitor their flight does not exist when we could not look.
+ */
+export class FlightServiceError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.name = 'FlightServiceError'
+    this.status = status
   }
 }
 
-export async function getAirportDepartures(iataCode: string): Promise<FlightStatus[]> {
-  // 8-hour lookahead. AeroDataBox's Basic tier limits us to a 12-hour window
-  // per request; 8 hours is comfortably below that and reliably produces
-  // 10+ rows even at a slow airport (YEG, YOW, YQR) or the small-hours lull.
-  // Previously we requested 2 hours and users saw as few as 1 flight.
-  const now = new Date()
-  const from = now.toISOString().replace('T', ' ').substring(0, 16)
-  const to = new Date(now.getTime() + 8 * 60 * 60 * 1000)
-    .toISOString().replace('T', ' ').substring(0, 16)
+/** "ac 123" -> "AC123". Null when it cannot be a flight number. */
+export function normaliseFlightNumber(input: string): string | null {
+  const compact = input.toUpperCase().replace(/[\s-]/g, '')
+  // Two-character airline code (at least one letter) or three letters, then 1-4 digits.
+  return /^(?:[A-Z][A-Z0-9]|[0-9][A-Z]|[A-Z]{3})\d{1,4}[A-Z]?$/.test(compact) ? compact : null
+}
 
-  // withLeg=true is required for arrival airport / destination info on each
-  // departure — without it, `arrival.airport` and `arrival.iata` come back
-  // empty and the DepartureBoard falls back to "Destination TBA".
-  const url = `${BASE}/flights/airports/iata/${iataCode}/${encodeURIComponent(from)}/${encodeURIComponent(to)}?direction=Departure&withLeg=true&withCancelled=true&withCodeshared=false&withCargo=false&withPrivate=false`
+/** Returns null when the service answers that it has nothing for this request. */
+async function request(path: string, revalidate: number): Promise<unknown> {
+  const key = process.env.AERODATABOX_API_KEY
+  if (!key) throw reportFailure(0, 'AERODATABOX_API_KEY is not set')
 
-  const res = await fetch(url, { headers: HEADERS, next: { revalidate: 120 } })
-  if (!res.ok) return []
+  let res: Response
+  try {
+    res = await fetch(`https://${HOST}${path}`, {
+      headers: { 'x-rapidapi-host': HOST, 'x-rapidapi-key': key },
+      next: { revalidate },
+    } as RequestInit)
+  } catch (err) {
+    throw reportFailure(0, err instanceof Error ? err.message : 'network error')
+  }
 
-  const data = await res.json()
-  const departures = data.departures ?? []
+  // 204: no data. 400: the service rejects the number or airport code.
+  if (res.status === 204 || res.status === 400 || res.status === 404) return null
+  if (!res.ok) throw reportFailure(res.status, await res.text().catch(() => ''))
+  return res.json()
+}
 
-  return departures.slice(0, 20).map((f: Record<string, unknown>) => {
-    const dep = f.departure as Record<string, unknown> ?? {}
-    const arr = f.arrival as Record<string, unknown> ?? {}
-    const airline = f.airline as Record<string, unknown> ?? {}
-    const depSched = dep.scheduledTime as Record<string, unknown> ?? {}
-    const depActual = dep.actualTime as Record<string, unknown> ?? {}
-    const depRevised = dep.revisedTime as Record<string, unknown> ?? {}
-    const arrSched = arr.scheduledTime as Record<string, unknown> ?? {}
-    const arrAirport = arr.airport as Record<string, unknown> ?? {}
-    return {
-      flightNumber: String(f.number ?? ''),
-      airline: String(airline.name ?? ''),
-      status: String(f.status ?? 'Scheduled'),
-      departure: {
-        airport: iataCode,
-        iata: iataCode,
-        scheduledTime: String(depSched.local ?? ''),
-        actualTime: (depActual.local as string) ?? null,
-        estimatedTime: (depRevised.local as string) ?? null,
-        gate: (dep.gate as string) ?? null,
-        terminal: (dep.terminal as string) ?? null,
-        delay: (dep.delay as number) ?? null,
-      },
-      arrival: {
-        airport: String(arrAirport.name ?? ''),
-        iata: String(arrAirport.iata ?? ''),
-        scheduledTime: String(arrSched.local ?? ''),
-        actualTime: null,
-        estimatedTime: null,
-        gate: null,
-        terminal: null,
-        delay: null,
-      },
-      aircraft: null,
-    }
+function reportFailure(status: number, detail: string): FlightServiceError {
+  const message = `AeroDataBox ${status || 'unreachable'}: ${detail.replace(/\s+/g, ' ').slice(0, 300)}`
+  console.error(`[flights] ${message}`)
+  return new FlightServiceError(status, message)
+}
+
+interface ApiTime { utc?: string; local?: string }
+interface ApiMovement {
+  airport?: { name?: string; iata?: string | null }
+  scheduledTime?: ApiTime
+  revisedTime?: ApiTime
+  runwayTime?: ApiTime
+  terminal?: string | null
+  gate?: string | null
+}
+interface ApiFlight {
+  number?: string
+  status?: string
+  airline?: { name?: string }
+  aircraft?: { model?: string | null }
+  departure?: ApiMovement
+  arrival?: ApiMovement
+}
+
+/** The service writes "2026-12-04 15:21Z"; make it parseable everywhere. */
+function utcMs(time: ApiTime | undefined): number | null {
+  if (!time?.utc) return null
+  const ms = Date.parse(time.utc.replace(' ', 'T'))
+  return Number.isNaN(ms) ? null : ms
+}
+
+function toEndpoint(m: ApiMovement | undefined, fallbackIata = ''): FlightEndpoint {
+  const scheduled = utcMs(m?.scheduledTime)
+  const revised = utcMs(m?.revisedTime)
+  const delay = scheduled !== null && revised !== null ? Math.round((revised - scheduled) / 60_000) : null
+  return {
+    airport: m?.airport?.name ?? fallbackIata,
+    iata: m?.airport?.iata ?? fallbackIata,
+    scheduledTime: m?.scheduledTime?.local ?? '',
+    actualTime: m?.runwayTime?.local ?? null,
+    estimatedTime: m?.revisedTime?.local ?? null,
+    gate: m?.gate ?? null,
+    terminal: m?.terminal ?? null,
+    delay,
+  }
+}
+
+function toFlightStatus(f: ApiFlight, fallbackNumber: string, departureIata = ''): FlightStatus {
+  return {
+    flightNumber: f.number ?? fallbackNumber,
+    airline: f.airline?.name ?? '',
+    status: f.status ?? 'Unknown',
+    departure: toEndpoint(f.departure, departureIata),
+    arrival: toEndpoint(f.arrival),
+    aircraft: f.aircraft?.model ?? null,
+  }
+}
+
+export async function getFlightStatus(input: string, now = Date.now()): Promise<FlightStatus | null> {
+  const number = normaliseFlightNumber(input)
+  if (!number) return null
+
+  // No date: the service returns the flights nearest to now. A date would have
+  // to be the airport's own, and ours is UTC, which is tomorrow in Canada
+  // every evening.
+  const data = await request(`/flights/number/${number}`, STATUS_REVALIDATE)
+  const flights = (Array.isArray(data) ? data : data ? [data] : []) as ApiFlight[]
+  if (flights.length === 0) return null
+
+  // A number can cover several legs or days. Show the departure closest to now.
+  const distance = (f: ApiFlight) => {
+    const ms = utcMs(f.departure?.scheduledTime)
+    return ms === null ? Infinity : Math.abs(ms - now)
+  }
+  const nearest = flights.reduce((best, f) => (distance(f) < distance(best) ? f : best))
+  return toFlightStatus(nearest, number)
+}
+
+export async function getAirportDepartures(iataCode: string, now = Date.now()): Promise<FlightStatus[]> {
+  const iata = iataCode.toUpperCase()
+  if (!/^[A-Z]{3}$/.test(iata)) return []
+
+  // Minutes from now at the airport, so no time zone is involved, and the
+  // address stays the same from one visitor to the next, so the answer can be
+  // reused. withLeg=true is what fills in the destination.
+  const query = new URLSearchParams({
+    offsetMinutes: '0',
+    durationMinutes: String(DEPARTURES_WINDOW_MINUTES),
+    direction: 'Departure',
+    withLeg: 'true',
+    withCancelled: 'true',
+    withCodeshared: 'false',
+    withCargo: 'false',
+    withPrivate: 'false',
   })
+  const data = await request(`/flights/airports/iata/${iata}?${query}`, DEPARTURES_REVALIDATE)
+  const departures = ((data as { departures?: ApiFlight[] } | null)?.departures ?? [])
+
+  // A reused answer can be a few minutes old: drop flights that have left.
+  return departures
+    .filter(f => {
+      const leaves = utcMs(f.departure?.revisedTime) ?? utcMs(f.departure?.scheduledTime)
+      return leaves === null || leaves >= now
+    })
+    .slice(0, DEPARTURES_LIMIT)
+    .map(f => toFlightStatus(f, '', iata))
 }
