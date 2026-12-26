@@ -88,7 +88,7 @@ const faqSchema = {
       acceptedAnswer: {
         '@type': 'Answer',
         text:
-          'Non — Plaza Premium First à YVR n\'accepte PAS Priority Pass. L\'entrée directe coûte 110 $ CAD pour un séjour de 2 heures, ou vous pouvez surclasser depuis le Plaza Premium International voisin pour 30 $. L\'Amex Platine donne accès via son avantage de carte direct.',
+          'Non — Plaza Premium First à YVR n\'accepte PAS Priority Pass. L\'entrée directe commence à 127 $ CAD pour un séjour de 2 heures, ou vous pouvez surclasser depuis le Plaza Premium International voisin pour 30 $. L\'Amex Platine donne accès via son avantage de carte direct.',
       },
     },
   ],
@@ -205,7 +205,7 @@ export default async function YvrAirportHubFr() {
                         <span className="block text-xs text-amber-700 mt-0.5">Priority Pass NON accepté</span>
                       </td>
                       <td className="p-3 border-b border-sand-dark/10 text-secondary">Internationale (niveau premium)</td>
-                      <td className="p-3 border-b border-sand-dark/10 text-secondary">110 $ CAD directe (2 h), 30 $ surclassement, Amex Platine</td>
+                      <td className="p-3 border-b border-sand-dark/10 text-secondary">Dès 127 $ CAD directe (2 h), 30 $ surclassement, Amex Platine</td>
                     </tr>
                     <tr>
                       <td className="p-3 border-b border-sand-dark/10"><strong className="text-primary">Plaza Premium Pier E US</strong></td>
@@ -326,7 +326,7 @@ export default async function YvrAirportHubFr() {
                     <span className="material-symbols-outlined text-sand-dark shrink-0 group-open:rotate-180 transition-transform" style={{ fontSize: '20px' }}>expand_more</span>
                   </summary>
                   <div className="px-5 pb-5 text-on-surface-variant text-sm leading-relaxed border-t border-outline-variant/20 pt-4">
-                    Non — Plaza Premium First à YVR n'accepte PAS Priority Pass. L'entrée directe coûte 110 $ CAD pour un séjour de 2 heures, ou vous pouvez surclasser depuis le Plaza Premium International voisin pour 30 $. L'<a href={affiliate('finlywealth-amex-platinum')} target="_blank" rel={AFFILIATE_REL} className="underline">Amex Platine</a> donne accès via son avantage de carte direct.
+                    Non — Plaza Premium First à YVR n'accepte PAS Priority Pass. L'entrée directe commence à 127 $ CAD pour un séjour de 2 heures, ou vous pouvez surclasser depuis le Plaza Premium International voisin pour 30 $. L'<a href={affiliate('finlywealth-amex-platinum')} target="_blank" rel={AFFILIATE_REL} className="underline">Amex Platine</a> donne accès via son avantage de carte direct.
                   </div>
                 </details>
               </div>

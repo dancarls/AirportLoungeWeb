@@ -19,7 +19,7 @@ test('the YUL day-pass article matches the lounge pages', () => {
   const article = sliceBetween(blog, "slug: 'yul-airport-lounge-day-pass'", "slug: 'yyz-airport-lounge-day-pass'")
   assert.match(article, /iata: 'YUL'/)
   assert.match(article, /Opened August 2025/)
-  assert.match(article, /\$70 CAD/)
+  assert.match(article, /from \$60 CAD/)
   assert.match(article, /8 free visits/)
   assert.match(article, /12 free visits/)
   assert.match(article, /Odyssey Gold Visa is 50% off/)

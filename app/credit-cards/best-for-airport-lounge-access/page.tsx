@@ -111,7 +111,7 @@ const FAQS = [
   },
   {
     q: 'Which is cheaper — a lounge credit card or paying per visit?',
-    a: 'Break-even math: at ~$45–$75 CAD per walk-in day pass and roughly $35 USD per Priority Pass guest fee, the $599 Aeroplan Reserve pays for itself in 8–10 lounge visits per year with a companion. The Scotia Passport at $150 breaks even in as few as 3 visits per year for its 6 complimentary DragonPass entries, making it the most cost-effective card for occasional lounge users.',
+    a: 'Break-even math: at ~$53–$75 CAD per walk-in day pass and roughly $35 USD per Priority Pass guest fee, the $599 Aeroplan Reserve pays for itself in 8–10 lounge visits per year with a companion. The Scotia Passport at $150 breaks even in as few as 3 visits per year for its 6 complimentary DragonPass entries, making it the most cost-effective card for occasional lounge users.',
   },
   {
     q: 'Are Amex Centurion Lounges accessible in Canada with an Amex Platinum?',
@@ -387,7 +387,7 @@ export default function BestCreditCardsForLoungeAccessPage() {
           <section>
             <h2 className="font-headline-md text-headline-md text-primary mb-6">Break-even math: which fee is worth it?</h2>
             <p className="text-on-surface-variant leading-relaxed mb-4">
-              A walk-in day pass at a Canadian airport lounge typically costs $45–$75 CAD. Priority Pass guest fees run approximately $35 USD each. Applying that to each card:
+              A walk-in day pass at a Canadian airport lounge typically costs $53–$75 CAD. Priority Pass guest fees run approximately $35 USD each. Applying that to each card:
             </p>
             <ul className="space-y-3 text-on-surface-variant leading-relaxed">
               <li><strong>Scotia Passport ($150):</strong> Breaks even in <strong>3 lounge visits per year</strong>. The cheapest way into a Canadian airport lounge for anyone who travels 3+ times annually.</li>

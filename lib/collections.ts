@@ -129,7 +129,7 @@ export const COLLECTIONS: Collection[] = [
     faqs: [
       {
         question: 'How much does an airport lounge day pass cost in Canada?',
-        answer: 'Walk-in day passes at Canadian airport lounges typically cost $45–$75 CAD. Plaza Premium day passes generally run $45–$59 CAD depending on airport and duration. WestJet Elevation Lounge day passes are $59 CAD + GST with a WestJet boarding pass or $65 CAD + GST with any other airline. Air Canada Maple Leaf Lounges do not sell walk-in day passes at any location.',
+        answer: 'Walk-in day passes at Canadian airport lounges typically cost $53–$75 CAD. Plaza Premium day passes start at $68 to $73 CAD for 2 hours, tax included, depending on the airport. WestJet Elevation Lounge day passes are $59 CAD + GST with a WestJet boarding pass or $65 CAD + GST with any other airline. Air Canada Maple Leaf Lounges do not sell walk-in day passes at any location.',
       },
       {
         question: 'Can I buy an airport lounge day pass online before I fly?',

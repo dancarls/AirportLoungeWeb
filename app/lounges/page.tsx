@@ -81,7 +81,7 @@ export default async function LoungesPage() {
         name: 'Can I get into a Canadian airport lounge without a membership?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Most Plaza Premium, Aspire, and independent lounges in Canada sell a walk-up day pass (typically CAD $45–$75) when space allows. Air Canada Maple Leaf Lounges do not sell walk-up passes — access requires eligible airline status, ticket class, or a supporting credit card. Use the "Day pass" filter to see every lounge with walk-in availability.',
+          text: 'Yes. Most Plaza Premium, Aspire, and independent lounges in Canada sell a walk-up day pass (typically CAD $53–$75) when space allows. Air Canada Maple Leaf Lounges do not sell walk-up passes — access requires eligible airline status, ticket class, or a supporting credit card. Use the "Day pass" filter to see every lounge with walk-in availability.',
         },
       },
       {

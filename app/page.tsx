@@ -175,7 +175,7 @@ export default async function HomePage() {
         name: 'How do I get into an airport lounge in Canada?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'There are five common paths: (1) fly business or first class on an eligible airline; (2) hold elite status with Aeroplan / Star Alliance / oneworld / SkyTeam; (3) hold a lounge membership like Priority Pass, DragonPass, or Air Canada Maple Leaf Club; (4) use a credit card that includes lounge access (Amex Platinum, Aeroplan Reserve, TD Aeroplan Visa Infinite Privilege, RBC Avion Visa Infinite Privilege, HSBC World Elite Mastercard); or (5) buy a walk-up day pass at Plaza Premium, Aspire, or independent lounges — typically CAD $45–$75.',
+          text: 'There are five common paths: (1) fly business or first class on an eligible airline; (2) hold elite status with Aeroplan / Star Alliance / oneworld / SkyTeam; (3) hold a lounge membership like Priority Pass, DragonPass, or Air Canada Maple Leaf Club; (4) use a credit card that includes lounge access (Amex Platinum, Aeroplan Reserve, TD Aeroplan Visa Infinite Privilege, RBC Avion Visa Infinite Privilege, HSBC World Elite Mastercard); or (5) buy a walk-up day pass at Plaza Premium, Aspire, or independent lounges — typically CAD $53–$75.',
         },
       },
       {

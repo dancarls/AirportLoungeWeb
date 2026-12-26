@@ -190,7 +190,7 @@ export default async function AirportsPage({ searchParams }: Props) {
         name: 'Can I buy a day pass to a Canadian airport lounge?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. Most independent lounges in Canada — including Plaza Premium, Aspire, and Desjardins Odyssey — sell walk-in day passes. Prices typically range from $45 to $85 CAD per visit. Some lounges offer reduced rates if you book online in advance.',
+          text: 'Yes. Most independent lounges in Canada — including Plaza Premium, Aspire, and Desjardins Odyssey — sell walk-in day passes. Prices typically range from $53 to $75 CAD per visit. Some lounges offer reduced rates if you book online in advance.',
         },
       },
     ],
@@ -424,7 +424,7 @@ export default async function AirportsPage({ searchParams }: Props) {
               {
                 icon: 'sell',
                 title: 'Day Pass',
-                desc: 'Walk-in day passes are available at most independent lounges. Prices range from $45–$85 CAD. Check individual lounge pages for current rates.',
+                desc: 'Walk-in day passes are available at most independent lounges. Prices range from $53–$75 CAD. Check individual lounge pages for current rates.',
               },
             ].map(item => (
               <div

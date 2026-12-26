@@ -39,9 +39,9 @@ const yulLoungeAccessContentFr = `
 <p>Mise en garde actuelle : un salon temporaire a ouvert le 1er août 2026 (même emplacement près de la porte 53) avec une limite de séjour de 2 heures. Le salon rénové est attendu en 2027. Les clients de la Banque Privée 1859 Banque Nationale bénéficient d'une limite de 3 heures.</p>
 
 <ul>
-  <li><strong>Frais annuels :</strong> 150 $ (standard 150 $ ; souvent en promotion à 0 $ la première année)</li>
+  <li><strong>Frais annuels :</strong> 150 $</li>
   <li><strong>Revenu minimum :</strong> 80 000 $ personnel / 150 000 $ ménage</li>
-  <li><strong>Accès au salon :</strong> Salon Banque Nationale illimité à YUL ; inclut également une adhésion DragonPass avec 4 visites par année</li>
+  <li><strong>Accès au salon :</strong> Salon Banque Nationale illimité à YUL ; inclut également une adhésion DragonPass, avec des visites à 32 $ US chacune</li>
   <li><strong>À qui elle convient :</strong> voyageurs internationaux basés à Montréal ; résidents du Québec ; toute personne ayant une relation bancaire avec la Banque Nationale</li>
 </ul>
 
@@ -70,7 +70,7 @@ const yulLoungeAccessContentFr = `
 
 <h3>6. Visa Infinite Passeport Scotiabank — 150 $</h3>
 
-<p>Le choix économique. Six visites DragonPass par année, aucun frais de transaction étrangère, et souvent la première année offerte. À YUL, elle couvre les deux salons Aspire et le Salon Odyssée Desjardins transfrontalier.</p>
+<p>Le choix économique. Six visites DragonPass par année et aucun frais de transaction étrangère. À YUL, elle couvre les deux salons Aspire et le Salon Odyssée Desjardins transfrontalier.</p>
 
 <h2>Choisir la bonne carte selon votre situation</h2>
 
@@ -83,7 +83,7 @@ const yulLoungeAccessContentFr = `
     <tr><td>Voyageur fréquent sur plusieurs compagnies aériennes et aéroports</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platine</a></td><td>Couvre les deux salons Aspire + Odyssée Desjardins + salon Air France + couverture mondiale. Attention au plafond de 2027.</td></tr>
     <tr><td>Fidèle à Air Canada (Aéroplan 50K+ ou Classe Affaires)</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aéroplan Réserve</a></td><td>Seule carte qui ouvre le Salon Feuille d'érable ET combine Priority Pass.</td></tr>
     <tr><td>Voyageur occasionnel (2-4 voyages/année), veut Priority Pass</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Platine American Express Scotiabank</a></td><td>399 $ avec 10 visites Priority Pass incluses.</td></tr>
-    <tr><td>Vous voulez simplement la carte la moins chère avec un accès au salon</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Visa Infinite Passeport Scotiabank</a></td><td>150 $ (souvent 0 $ la première année). 6 visites DragonPass couvrent les deux Aspire de YUL et le salon transfrontalier.</td></tr>
+    <tr><td>Vous voulez simplement la carte la moins chère avec un accès au salon</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Visa Infinite Passeport Scotiabank</a></td><td>150 $. 6 visites DragonPass couvrent les deux Aspire de YUL et le salon transfrontalier.</td></tr>
   </tbody>
 </table>
 
@@ -99,7 +99,7 @@ const yulLoungeAccessContentFr = `
 <p>L'acceptation de Priority Pass au Salon Banque Nationale temporaire (ouvert le 1er août 2026) n'est pas confirmée dans les avis de l'opérateur en date du 13 octobre 2026. À vérifier dans l'application Priority Pass avant de vous y rendre.</p>
 
 <h3>Puis-je entrer dans un salon à YUL sans carte de crédit ?</h3>
-<p>Oui, aux salons Aspire (International et Domestique) et au Salon Odyssée Desjardins. Les laissez-passer d'un jour à l'entrée se situent entre environ 55 $ et 75 $ CAD pour un séjour de 3 heures.</p>
+<p>Oui, aux salons Aspire (International et Domestique) et au Salon Odyssée Desjardins. Le Salon Aspire Amex commence à 60 $ CAD en ligne, taxes comprises, et Desjardins affiche 42 $ CAD plus taxes.</p>
 
 <h2>Sources</h2>
 <ul>

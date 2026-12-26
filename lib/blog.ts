@@ -140,8 +140,8 @@ const sleepPodsContent = `
 <ul>
   <li><strong>Format:</strong> Spa-style private rest suites + reclining seat area</li>
   <li><strong>Time limit:</strong> Standard entry is a two-hour visit; extensions possible if quiet</li>
-  <li><strong>Access:</strong> Direct purchase at $110 CAD for a two-hour stay, or a $30 CAD upgrade from the standard Plaza Premium International next door. <strong>Priority Pass is not accepted at the First tier</strong> — the standard PPL next door is Priority Pass-eligible, and you pay the $30 upgrade to cross over.</li>
-  <li><strong>Extra cost:</strong> $30 upgrade minimum on top of any card benefit at the standard lounge; $110 direct otherwise</li>
+  <li><strong>Access:</strong> Direct purchase from $127 CAD, tax included, for a two-hour stay, or a $30 CAD upgrade from the standard Plaza Premium International next door. <strong>Priority Pass is not accepted at the First tier</strong> — the standard PPL next door is Priority Pass-eligible, and you pay the $30 upgrade to cross over.</li>
+  <li><strong>Extra cost:</strong> $30 upgrade minimum on top of any card benefit at the standard lounge; from $127 direct otherwise</li>
   <li><strong>Operating hours:</strong> Check the Plaza Premium page for current times — typically aligned with international departure banks</li>
 </ul>
 
@@ -191,7 +191,7 @@ const sleepPodsContent = `
     <tr><td>Overnight transpacific layover</td><td>Plaza Premium International YVR (24-hour)</td><td>The only lounge in Canada open all night; shower suites available</td></tr>
     <tr><td>Red-eye from YWG</td><td>Plaza Premium Winnipeg</td><td>Only rest facility inside YWG's secure area</td></tr>
     <tr><td>Flying Cathay Pacific business class</td><td>Cathay Pacific Lounge YVR</td><td>Purpose-built Solus Chair reclining pods; only ticket-only lounge with true pods</td></tr>
-    <tr><td>Willing to spend $30–$110 for premium rest</td><td>Plaza Premium First YVR</td><td>Private spa-style rest suites + Aesop showers; the closest to a real sleep pod for cardholders</td></tr>
+    <tr><td>Willing to spend $30–$127 for premium rest</td><td>Plaza Premium First YVR</td><td>Private spa-style rest suites + Aesop showers; the closest to a real sleep pod for cardholders</td></tr>
     <tr><td>Flying Air Canada Signature Class international</td><td>AC Signature Suite YYZ</td><td>Private booth seating; not accessible on any card, must be on the ticket</td></tr>
     <tr><td>Any of the above with Priority Pass</td><td>Plaza Premium International YVR (24-hour) or Plaza Premium YWG</td><td>The only two Priority Pass-eligible lounges on this list</td></tr>
   </tbody>
@@ -261,7 +261,7 @@ const sleepPodsContent = `
 <h2>Sources</h2>
 <ul>
   <li>Cathay Pacific Airways — Vancouver lounge page (Solus Chair area, hours, access rules).</li>
-  <li>Plaza Premium Group — YVR First lounge ($110 direct, $30 upgrade, Priority Pass not accepted); YVR International 24-hour lounge; YWG lounge (hours, amenities, access).</li>
+  <li>Plaza Premium Group — YVR First lounge (from $127 direct, $30 upgrade, Priority Pass not accepted); YVR International 24-hour lounge; YWG lounge (hours, amenities, access).</li>
   <li>Air Canada — Signature Suite YYZ eligibility, Air Canada Signature Class benefits.</li>
   <li>Priority Pass — Canadian directory (which Plaza Premium locations are eligible).</li>
   <li>AirportLounges.ca — <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a>, <a href="/blog/amex-platinum-airport-lounge-access-canada">Amex Platinum airport lounge access in Canada</a>, <a href="/blog/canadian-airport-lounges-shower-access">Canadian airport lounges with shower access</a>, <a href="/blog/priority-pass-vs-dragonpass-canada">Priority Pass vs DragonPass in Canada</a>, <a href="/blog/centurion-lounge-canada">Centurion Lounge Canada</a>.</li>
@@ -399,7 +399,7 @@ const priorityPassContent = `
 
 <h3>Break-even: membership vs walk-in vs credit card</h3>
 
-<p>Three comparisons decide it. First, Standard against Prestige: at US$99 plus US$35 a visit, Standard is cheaper below roughly eleven visits a year and dearer above it. Second, membership against walk-in — Plaza Premium lounges in Canada sell walk-in entry at roughly C$60 to C$65 for two hours. Toronto Pearson sells discounted pre-booked passes on its own site. A traveller who visits three times a year is under C$200 and needs no membership at all. Third, membership against a card. Prestige costs US$469 for unlimited solo visits. The Amex Platinum costs $799 but returns about $400 in credits most people use, so its net cost is near $399. It also adds Centurion, Plaza Premium and Aspire access, and one guest through 2026. The Scotiabank Platinum Amex sits between them at $399 for ten visits.</p>
+<p>Three comparisons decide it. First, Standard against Prestige: at US$99 plus US$35 a visit, Standard is cheaper below roughly eleven visits a year and dearer above it. Second, membership against walk-in — Plaza Premium lounges in Canada sell walk-in entry from C$68 to C$73 for two hours, tax included. Toronto Pearson sells discounted pre-booked passes on its own site. A traveller who visits three times a year spends about C$205 to C$220 and needs no membership at all. Third, membership against a card. Prestige costs US$469 for unlimited solo visits. The Amex Platinum costs $799 but returns about $400 in credits most people use, so its net cost is near $399. It also adds Centurion, Plaza Premium and Aspire access, and one guest through 2026. The Scotiabank Platinum Amex sits between them at $399 for ten visits.</p>
 
 <h2>Every Priority Pass lounge in Canada: quick reference</h2>
 
@@ -450,7 +450,7 @@ const priorityPassContent = `
   <li><strong>International:</strong> Plaza Premium on Level 4 of Pier D between Gates D67 and D68, and the SkyTeam Lounge. The SkyTeam Lounge accepts Priority Pass, DragonPass, LoungeKey and Diners Club, and is international-only. Reviewers rate it among the best Priority Pass lounges anywhere.</li>
   <li><strong>US:</strong> Plaza Premium on Level 3 near Gate E88.</li>
   <li>Priority Pass entry is limited to two hours at the Pier D and Pier E lounges; Amex card entry allows three.</li>
-  <li><strong>Plaza Premium First</strong> in international departures <strong>does not accept Priority Pass at all</strong>. Entry is $110 for two hours, or a $30 upgrade from the standard lounge.</li>
+  <li><strong>Plaza Premium First</strong> in international departures <strong>does not accept Priority Pass at all</strong>. Entry starts at $127 for two hours, or a $30 upgrade from the standard lounge.</li>
 </ul>
 
 <h3>Calgary (YYC)</h3>
@@ -917,7 +917,7 @@ const showerAccessContent = `
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; vertical-align:top;">YVR</td>
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; vertical-align:top;">Plaza Premium First (Gate D67–68, International)</td>
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; vertical-align:top;">Spa-like suites, included in PPF entry. Adjacent PPL shower = +$25 CAD</td>
-      <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; vertical-align:top;">PPF from $110 CAD. PP covers PPL entry; shower = +$25 CAD extra</td>
+      <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; vertical-align:top;">PPF from $127 CAD. PP covers PPL entry; shower = +$25 CAD extra</td>
       <td style="padding:9px 10px; border-bottom:1px solid #e0e0e0; text-align:center; vertical-align:top;">PP with surcharge</td>
     </tr>
     <tr style="background:#ffffff;">
@@ -1030,7 +1030,7 @@ const showerAccessContent = `
 
 <h3>#2 — Plaza Premium First, Vancouver (YVR) — Spa-Like, Worth the Upcharge</h3>
 
-<p><em>Access: Plaza Premium First (PPF) from $110 CAD per person for 2-hour access, bookable at plazapremiumgroup.com. Priority Pass covers entry to the adjacent standard Plaza Premium Lounge (PPL); shower at PPL costs +$25 CAD on top.</em></p>
+<p><em>Access: Plaza Premium First (PPF) from $127 CAD per person, tax included, for 2-hour access, bookable at plazapremiumgroup.com. Priority Pass covers entry to the adjacent standard Plaza Premium Lounge (PPL); shower at PPL costs +$25 CAD on top.</em></p>
 
 <p>Plaza Premium First opened at YVR Gate D67–D68 in December 2024 and is the most premium independent lounge in Canada. At just under 1,000 square metres, it is the largest and most architecturally considered lounge space at any Canadian airport — and the shower suites reflect that. PPF describes the shower facilities as spa-like and includes them as a complimentary part of the entry package.</p>
 
@@ -1269,7 +1269,7 @@ ${yvrDomesticClosureAddendum}
 <p>It depends on the lounge and time of day. Early morning before 7 AM is consistently low-wait at all reviewed locations. Mid-morning at the WestJet Elevation YYC and the AC MLL YYZ International can involve a 90-minute wait. At the SkyTeam Lounge at YVR, the peak window of 10 AM to 2 PM sees the highest shower demand. Arriving early and registering at the desk immediately is the most reliable strategy across all locations.</p>
 
 <h3>Is the Plaza Premium shower at YVR free for Priority Pass members?</h3>
-<p>Partially. Priority Pass covers lounge entry at standard Plaza Premium locations at YVR at no charge. However, the shower is an additional $25 CAD on top of that free entry at Plaza Premium Pier B. Plaza Premium First (PPF) at Gate D67–D68 is the premium-tier lounge where showers are included — but PPF requires a separate entry fee from approximately $110 CAD, which Priority Pass does not cover.</p>
+<p>Partially. Priority Pass covers lounge entry at standard Plaza Premium locations at YVR at no charge. However, the shower is an additional $25 CAD on top of that free entry at Plaza Premium Pier B. Plaza Premium First (PPF) at Gate D67–D68 is the premium-tier lounge where showers are included — but PPF requires a separate entry fee from $127 CAD, which Priority Pass does not cover.</p>
 
 <h3>Can I shower at an airport lounge if I am only flying domestically in Canada?</h3>
 <p>Yes, at certain locations. WestJet Elevation YYC, Plaza Premium Pier B at YVR (with shower surcharge), the AC Maple Leaf Lounge domestics at YYZ and YVR, and multiple Plaza Premium locations at YYZ all serve domestic passengers and have shower access. The SkyTeam Lounge and the Air France Lounge at YUL are international-only and not available for domestic or US transborder flights.</p>
@@ -1287,8 +1287,8 @@ const guestFeesContent = `
 <ul>
   <li><strong>Corrected:</strong> the Amex Aeroplan Reserve does not include a Priority Pass guest. Its membership fee is waived, but every visit — for the cardholder and any guest — is charged at the prevailing rate. Its guest benefit is Maple Leaf Lounge only.</li>
   <li><strong>Corrected:</strong> Priority Pass coverage at YUL's Desjardins Odyssey lounges varies by location; the transborder location appears in Priority Pass's own directory.</li>
-  <li><strong>Corrected:</strong> Plaza Premium First at YVR does not accept Priority Pass at all. Entry is $110 for two hours, or a $30 upgrade from the standard lounge.</li>
-  <li><strong>Corrected:</strong> Maple Leaf Lounge access can be pre-purchased on some fares, from $25 on Latitude, at booking or 24 hours ahead.</li>
+  <li><strong>Corrected:</strong> Plaza Premium First at YVR does not accept Priority Pass at all. Entry starts at $127 for two hours, or a $30 upgrade from the standard lounge.</li>
+  <li><strong>Corrected:</strong> Maple Leaf Lounge access can be pre-purchased on some fares, from $49 on Latitude, at booking or at least 24 hours ahead.</li>
   <li><strong>Added:</strong> the January 1, 2027 Amex Platinum cap, the July 8, 2026 Centurion one-guest rule, the National Bank World Elite Mastercard, Desjardins Odyssey card rules, a children section, guest capacity limits, and current Priority Pass tier pricing.</li>
   <li><strong>Removed:</strong> the Chase Sapphire Reserve rows. It is a US-issued card most Canadians cannot apply for.</li>
 </ul>
@@ -1308,7 +1308,7 @@ const guestFeesContent = `
     <tr><td>Priority Pass Select via Amex Platinum</td><td>1 through Dec 31, 2026</td><td>US$35 / person</td><td>Under 2 usually not counted</td><td>From 2027 a guest uses one of 6 visits</td></tr>
     <tr><td>Priority Pass via Amex Aeroplan Reserve</td><td>No</td><td>Prevailing rate (about US$32–35), cardholder too</td><td>Set by lounge</td><td>Membership fee waived; every visit billed</td></tr>
     <tr><td>DragonPass via Visa Airport Companion or Mastercard Travel Pass</td><td>Guest uses a pool visit</td><td>US$32 / person after the pool</td><td>Set by lounge</td><td>Pool is 4, 6 or 10 visits depending on card</td></tr>
-    <tr><td>Plaza Premium (walk-in)</td><td>n/a</td><td>About $60–81 CAD for 2 hours by airport</td><td>Under 2 free at most</td><td>Plaza Premium First YVR: $110 direct, Priority Pass not accepted</td></tr>
+    <tr><td>Plaza Premium (walk-in)</td><td>n/a</td><td>From $68–73 CAD for 2 hours by airport, tax included</td><td>Under 2 free at most</td><td>Plaza Premium First YVR: from $127 direct, Priority Pass not accepted</td></tr>
     <tr><td>Air Canada Maple Leaf Lounge</td><td>1 with status, Maple Leaf Club or a premium Aeroplan card</td><td>$59 in the lounge's local currency</td><td>50K+ status: up to 5 dependents under 25</td><td>Same-day Air Canada or Star Alliance departure required</td></tr>
     <tr><td>WestJet Elevation Lounge (YYC)</td><td>No standard allowance</td><td>$59 + GST on WestJet; $65 + GST other airlines</td><td>$30 / $33 + GST ages 2–17; under 2 free</td><td>Card guest allowances not confirmed by WestJet</td></tr>
     <tr><td>Desjardins Odyssey Lounges (YUL)</td><td>8 passes / year on World Elite, usable for companions</td><td>$42–44 + tax adult walk-in; 50% off with a Desjardins card</td><td>Under 3 free; $26 child rate</td><td>Zone-restricted; flight delay uses another pass</td></tr>
@@ -1366,7 +1366,7 @@ const guestFeesContent = `
 
 <p>One guest is included with Aeroplan 50K status and above, Star Alliance Gold, Maple Leaf Club membership and the three premium Aeroplan credit cards. Extra guests pay $59 in the lounge's local currency (CAD in Canada, USD in the US, EUR and GBP abroad) plus local taxes. You and your guests need a same-day departing flight on Air Canada or a Star Alliance airline. Paid guests can only be brought into Air Canada's own lounges. Business-class passengers get no guest unless they pay the $59.</p>
 
-<p>You can also buy your own access ahead of time on some fares. Air Canada's booking flow shows the Maple Leaf Lounge travel option at $25 on Latitude and $50 on Flex. Other published schedules run $49 (Latitude and Premium Economy), $59 (Comfort) and $79 (Flex). Prices vary by channel and have moved. Take the range as <strong>$25 to $79</strong>, bought at booking or at least 24 hours before departure. It is not sold at the door.</p>
+<p>You can also buy your own access ahead of time on some fares. Air Canada lists the Maple Leaf Lounge travel option at $49 on Latitude and Premium Economy fares, $59 on Comfort and $79 on Flex. It is bought at booking or at least 24 hours before departure. It is not sold at the door.</p>
 
 <p>Two lesser-known routes: Maple Leaf Club members have a legacy guest schedule of $20 before 11 a.m. and $30 after, with dependent children under 12 included. Status holders get one-time guest passes each year: two at 25K (via a Select Benefit) and 35K, three at 50K and 75K, four at Super Elite. TD and CIBC Aeroplan cards also issue a One-Time Guest Pass for every $10,000 spent — it works at Canadian and US Maple Leaf Lounges, but not in international departure zones or Signature Suites.</p>
 
@@ -1398,9 +1398,9 @@ const guestFeesContent = `
 
 <p>Timing can also block a guest you have paid for. The Air France Lounge at YUL is reserved for Air France and KLM customers every day from 3:30 to 6:30 p.m. Those customers have priority at all other times. Arrive in that window with a paying companion and neither of you gets in.</p>
 
-<h2>Plaza Premium First at YVR: the $110 exception</h2>
+<h2>Plaza Premium First at YVR: the $127 exception</h2>
 
-<p>Vancouver's Plaza Premium First section is not an upcharge lounge for Priority Pass members — Priority Pass is not accepted there at all. The change is indefinite and was made to control crowding. There are two ways in: pay $110 for a two-hour visit directly, or enter the standard Plaza Premium Lounge next door on a card benefit and pay a $30 upgrade. No card, membership or premium-cabin ticket gets you in without one of those payments. The standard lounge still takes Amex Platinum and Business Platinum, Amex Gold Rewards (four visits a year), DragonPass through Visa Airport Companion and Mastercard Travel Pass, premium cabin tickets, or a walk-in fee from $69. Plaza Premium's US-departures and domestic lounges at YVR still accept Priority Pass. WestJet passengers get 20% off the standard walk-in price with a boarding pass.</p>
+<p>Vancouver's Plaza Premium First section is not an upcharge lounge for Priority Pass members — Priority Pass is not accepted there at all. The change is indefinite and was made to control crowding. There are two ways in: pay from $127 for a two-hour visit directly, or enter the standard Plaza Premium Lounge next door on a card benefit and pay a $30 upgrade. No card, membership or premium-cabin ticket gets you in without one of those payments. The standard lounge still takes Amex Platinum and Business Platinum, Amex Gold Rewards (four visits a year), DragonPass through Visa Airport Companion and Mastercard Travel Pass, premium cabin tickets, or a walk-in fee from $68. Plaza Premium's US-departures and domestic lounges at YVR still accept Priority Pass. WestJet passengers get 20% off the standard walk-in price with a boarding pass.</p>
 
 <h2>What changes on January 1, 2027 for Amex Platinum holders</h2>
 
@@ -1485,7 +1485,7 @@ const guestFeesContent = `
   <li>WestJet — Elevation Lounge and Airport lounges.</li>
   <li>Desjardins — Odyssey Lounges access rules and Desjardins Odyssey Lounge at YUL; Milesopedia — Desjardins Odyssey Lounge, transborder; Rewards Canada — Salon Odyssée Desjardins Plaza Premium Lounge opens.</li>
   <li>National Bank — World Elite Mastercard and National Bank Lounge; Ratehub — National Bank World Elite review; Milesopedia — National Bank World Elite Mastercard.</li>
-  <li>Frugal Flyer — Plaza Premium First YVR review (Priority Pass not accepted, $110 / $30); Plaza Premium — Montréal lounges; Rewards Canada — Lounge access guide (Plaza Premium walk-in ranges).</li>
+  <li>Frugal Flyer — Plaza Premium First YVR review (Priority Pass not accepted, $30 upgrade); Plaza Premium — YVR booking page (from $127); Plaza Premium — Montréal lounges; Rewards Canada — Lounge access guide (Plaza Premium walk-in ranges).</li>
   <li>AirportLounges.ca — Priority Pass lounges in Canada, Montréal airport lounges, Canadian lounges with showers, Best lounges for remote work.</li>
 </ul>
 
@@ -1633,7 +1633,7 @@ const amexPlatinumContent = `
 
 <h2>Is Amex Platinum worth $799 for lounge access?</h2>
 
-<p>Start with the net cost. Most people find the $200 travel credit and the $200 dining credit easy to use. That brings the card down to $399. The NEXUS credit, hotel status and insurance are worth something too, but only you know how much. Then price a lounge entry: walk-in rates at Canadian independent lounges run roughly $45 to $85 per person. Plaza Premium walk-ins at Pearson and Vancouver are usually higher. $50 per entry is a fair, conservative number.</p>
+<p>Start with the net cost. Most people find the $200 travel credit and the $200 dining credit easy to use. That brings the card down to $399. The NEXUS credit, hotel status and insurance are worth something too, but only you know how much. Then price a lounge entry: walk-in rates at Canadian independent lounges run roughly $53 to $75 per person. Plaza Premium walk-ins at Pearson and Vancouver are usually higher. $50 per entry is a fair, conservative number.</p>
 
 <table>
   <thead>
@@ -1673,7 +1673,7 @@ const amexPlatinumContent = `
     <tr><td>BMO eclipse Visa Infinite Privilege</td><td>$599</td><td>6 DragonPass visits; $200 annual lifestyle credit</td><td>BMO clients who want a flat credit</td></tr>
     <tr><td>CIBC Aventura Visa Infinite Privilege</td><td>$499</td><td>6 DragonPass visits</td><td>Higher-income CIBC clients ($150k personal / $200k household)</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/rbc-avion-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">RBC Avion Visa Infinite Privilege</a></td><td>$399</td><td>6 DragonPass visits</td><td>RBC clients who fly a few times a year</td></tr>
-    <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a></td><td>$150 (first year sometimes waived)</td><td>6 DragonPass visits; no foreign transaction fee</td><td>Occasional travellers who want no FX fee</td></tr>
+    <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a></td><td>$150</td><td>6 DragonPass visits; no foreign transaction fee</td><td>Occasional travellers who want no FX fee</td></tr>
     <tr><td>National Bank World Elite Mastercard</td><td>$150</td><td>Unlimited National Bank Lounge at Montreal (international departures only) + DragonPass</td><td>Montreal-based international flyers</td></tr>
   </tbody>
 </table>
@@ -2186,7 +2186,7 @@ const yyzLoungeAccessContent = `
     <tr><td><strong>Air Canada Maple Leaf Lounge International</strong></td><td>International (Pier F)</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">TD Aeroplan VIP</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">CIBC Aeroplan VIP</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aeroplan Reserve</a></td><td>Aeroplan 50K+/Super Elite, Star Alliance Gold, Maple Leaf Club. Not Priority Pass eligible.</td></tr>
     <tr><td><strong>Air Canada Maple Leaf Lounge Domestic</strong></td><td>Domestic</td><td>Same Aeroplan cards + the AC Café option</td><td>Not Priority Pass eligible</td></tr>
     <tr><td><strong>Air Canada Maple Leaf Lounge Transborder</strong></td><td>US Transborder (Pier F, past US customs)</td><td>Same Aeroplan cards</td><td>Not Priority Pass eligible. Once you clear US customs you cannot return.</td></tr>
-    <tr><td><strong>Plaza Premium Lounge T1 Domestic</strong></td><td>Domestic</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> (direct), Business Platinum</td><td>Priority Pass, DragonPass, walk-in day pass (~$59 CAD for 2 hours)</td></tr>
+    <tr><td><strong>Plaza Premium Lounge T1 Domestic</strong></td><td>Domestic</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> (direct), Business Platinum</td><td>Priority Pass, DragonPass, walk-in day pass (from $73 CAD for 2 hours)</td></tr>
     <tr><td><strong>Plaza Premium Lounge T1 Transborder</strong></td><td>US Transborder</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> (direct)</td><td>Priority Pass, DragonPass, walk-in</td></tr>
     <tr><td><strong>Plaza Premium Lounge T1 International</strong></td><td>International (Gate E77)</td><td colspan="2"><strong>CLOSED</strong> for full rebuild as of December 27, 2025 — no reopening date announced. T1 international currently has NO Priority Pass lounge.</td></tr>
     <tr><td><strong>Air Canada Café T1</strong></td><td>Domestic</td><td>Same Aeroplan cards as Maple Leaf Lounge; grab-and-go format</td><td>Not Priority Pass eligible</td></tr>
@@ -2242,7 +2242,7 @@ const yyzLoungeAccessContent = `
 
 <h3>6. Scotiabank Passport Visa Infinite — $150</h3>
 
-<p>Six DragonPass visits per year, often first-year waived, no foreign transaction fee. Covers the same Plaza Premium YYZ lounges as Priority Pass, with a smaller visit pool. Best entry-level card for YYZ flyers.</p>
+<p>Six DragonPass visits per year, no foreign transaction fee. Covers the same Plaza Premium YYZ lounges as Priority Pass, with a smaller visit pool. Best entry-level card for YYZ flyers.</p>
 
 <h3>7. BMO eclipse Visa Infinite Privilege — $599</h3>
 
@@ -2351,7 +2351,7 @@ const priorityPassVsDragonPassContent = `
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">CIBC Aeroplan VIP</a></td><td>DragonPass (VAC)</td><td>6/year per enrolled cardholder</td><td>US$32/person</td><td>Guest uses a visit</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">TD Aeroplan VIP</a></td><td>DragonPass (VAC)</td><td>6/year</td><td>US$32/person</td><td>Guest uses a visit</td></tr>
     <tr><td><a href="https://www.finlywealth.com/credit-cards/reviews/rbc-avion-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">RBC Avion VIP</a></td><td>DragonPass (VAC)</td><td>6/year</td><td>US$32/person</td><td>Guest uses a visit</td></tr>
-    <tr><td>National Bank World Elite Mastercard</td><td>DragonPass (MTP) + National Bank Lounge</td><td>4 DragonPass + unlimited National Bank Lounge YUL</td><td>US$32/person DragonPass; $63.24 non-cardholder NBC</td><td>+1 guest + 2 kids at National Bank Lounge</td></tr>
+    <tr><td>National Bank World Elite Mastercard</td><td>DragonPass (MTP) + National Bank Lounge</td><td>DragonPass visits at US$32 each + unlimited National Bank Lounge YUL</td><td>US$32/person DragonPass; $63.24 non-cardholder NBC</td><td>+1 guest + 2 kids at National Bank Lounge</td></tr>
     <tr><td>Rogers Red World Elite Mastercard</td><td>DragonPass (MTP)</td><td>0 — US$32/person per visit</td><td>US$32/person</td><td>Billed per guest</td></tr>
   </tbody>
 </table>
@@ -2383,7 +2383,7 @@ const priorityPassVsDragonPassContent = `
     <tr><td>Solo flyer, 6–10 visits/year</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum Amex</a> 10 visits</td><td>CIBC Aeroplan VIP 6 visits + unlimited MLL</td></tr>
     <tr><td>Occasional flyer, 2–5 visits/year</td><td>Scotiabank Platinum Amex (overshoot buys headroom)</td><td>Scotia Passport VI 6 visits ($150, often $0 Yr 1)</td></tr>
     <tr><td>Traveller with a frequent-flying partner</td><td>Amex Platinum through 2026 (1 guest included); gets worse in 2027</td><td>DragonPass guest always uses a visit — plan for 2x consumption</td></tr>
-    <tr><td>Low-fee requirement</td><td>No sub-$300 Priority Pass card in Canada</td><td>Scotia Passport VI at $150 (often first-year waived)</td></tr>
+    <tr><td>Low-fee requirement</td><td>No sub-$300 Priority Pass card in Canada</td><td>Scotia Passport VI at $150</td></tr>
     <tr><td>Air Canada loyalist + wants independent lounge access</td><td>Amex Aeroplan Reserve (membership, visits billed)</td><td>CIBC Aeroplan VIP or TD Aeroplan VIP — unlimited MLL + 6 DragonPass</td></tr>
   </tbody>
 </table>
@@ -2408,7 +2408,7 @@ const priorityPassVsDragonPassContent = `
 <p>Every Visa Infinite Privilege premium card: Scotia Passport Visa Infinite +, <a href="https://www.finlywealth.com/credit-cards/reviews/cibc-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">CIBC Aeroplan VIP</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/td-aeroplan-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">TD Aeroplan VIP</a>, <a href="https://www.finlywealth.com/credit-cards/reviews/rbc-avion-visa-infinite-privilege" target="_blank" rel="sponsored nofollow noopener">RBC Avion VIP</a>, CIBC Aventura VIP, BMO eclipse VIP. Also most premium Mastercards: National Bank World Elite, Rogers Red World Elite, select other premium Mastercards. Visa branded this program "Visa Airport Companion"; Mastercard branded it "Mastercard Travel Pass".</p>
 
 <h3>Is Priority Pass or DragonPass better for Canadian travel?</h3>
-<p>Depends on volume. For 15+ visits/year: Priority Pass on the Amex Platinum wins (unlimited through 2026). For 6–10 visits: either works — Scotiabank Platinum Amex gives 10 Priority Pass; CIBC/TD Aeroplan VIP give 6 DragonPass + unlimited Maple Leaf Lounge. For 2–5 visits: DragonPass wins on fee — Scotia Passport Visa Infinite at $150 (often first year waived) covers typical use.</p>
+<p>Depends on volume. For 15+ visits/year: Priority Pass on the Amex Platinum wins (unlimited through 2026). For 6–10 visits: either works — Scotiabank Platinum Amex gives 10 Priority Pass; CIBC/TD Aeroplan VIP give 6 DragonPass + unlimited Maple Leaf Lounge. For 2–5 visits: DragonPass wins on fee — Scotia Passport Visa Infinite at $150 covers typical use.</p>
 
 <h3>Can I use both Priority Pass and DragonPass?</h3>
 <p>Yes — if you hold both an eligible Amex card and an eligible Visa or Mastercard, you can enrol in Priority Pass through the Amex card and enjoy DragonPass through the Visa/Mastercard. At check-in, present whichever card's digital pass is appropriate to the lounge; most lounges accept both and you can effectively stack the visit allotments.</p>
@@ -2541,7 +2541,7 @@ const centurionLoungeCanadaContent = `
 <p>Yes — when you fly through a US airport that has one, or through select international Centurion locations (London Heathrow, Hong Kong, Melbourne, Sydney, Mexico City, Mumbai, Delhi, Buenos Aires, São Paulo). You and one guest on the same flight get in. There are no Centurion Lounges in Canada, so this benefit does not apply to Canadian departures.</p>
 
 <h3>What's the best Amex lounge in Canada if there's no Centurion?</h3>
-<p>The Plaza Premium T3 Landmark at Toronto Pearson (Gate C32) is consistently the strongest-reviewed independent lounge in Canada, and the <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> gets you direct entry. The Plaza Premium First at Vancouver (YVR) is a premium-tier Plaza Premium lounge — $110 direct entry, $30 upgrade from the standard Plaza Premium International next door, Priority Pass NOT accepted. The AF-KLM Lounge at Montreal (outside its 3:30-6:30 p.m. restricted window) is also strong.</p>
+<p>The Plaza Premium T3 Landmark at Toronto Pearson (Gate C32) is consistently the strongest-reviewed independent lounge in Canada, and the <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> gets you direct entry. The Plaza Premium First at Vancouver (YVR) is a premium-tier Plaza Premium lounge — from $127 direct entry, $30 upgrade from the standard Plaza Premium International next door, Priority Pass NOT accepted. The AF-KLM Lounge at Montreal (outside its 3:30-6:30 p.m. restricted window) is also strong.</p>
 
 <h3>Can I buy a one-day pass to a Centurion Lounge?</h3>
 <p>No. Centurion Lounges don't sell walk-in day passes. You need either an Amex Platinum / Business Platinum / Centurion Black Card, or an invitation from a cardholder, plus a same-day boarding pass within 3 hours of departure. The simplest path for an occasional traveller: apply for the Amex Platinum before a US trip, use the welcome offer, and ensure you clear the US airport Centurion is in.</p>
@@ -2798,7 +2798,7 @@ const yulLoungeAccessContent = `
 <ul>
   <li><strong>Annual fee:</strong> $150 (standard $150; often promoted at $0 first year)</li>
   <li><strong>Minimum income:</strong> $80,000 personal / $150,000 household</li>
-  <li><strong>Lounge access:</strong> Unlimited National Bank Lounge at YUL; also includes a DragonPass membership with 4 visits a year</li>
+  <li><strong>Lounge access:</strong> Unlimited National Bank Lounge at YUL; also includes a DragonPass membership, with visits at US$32 each</li>
   <li><strong>Who it suits:</strong> Montreal-based international flyers; Quebec residents; anyone with a National Bank banking relationship</li>
 </ul>
 
@@ -2848,7 +2848,7 @@ const yulLoungeAccessContent = `
 
 <h3>6. Scotiabank Passport Visa Infinite — $150</h3>
 
-<p>The budget choice. Six DragonPass visits per year, zero foreign transaction fee, and often first-year waived. At YUL it covers the two Aspire lounges and the Desjardins Odyssey transborder lounge, but each visit uses one of the six pool entries. Not for frequent travellers; strong for 2–4 trips a year as a secondary card.</p>
+<p>The budget choice. Six DragonPass visits per year, and zero foreign transaction fee. At YUL it covers the two Aspire lounges and the Desjardins Odyssey transborder lounge, but each visit uses one of the six pool entries. Not for frequent travellers; strong for 2–4 trips a year as a secondary card.</p>
 
 <ul>
   <li><strong>Annual fee:</strong> $150 (often $0 first year)</li>
@@ -2868,7 +2868,7 @@ const yulLoungeAccessContent = `
     <tr><td>Air Canada loyalist (Aeroplan 50K+ or Business class)</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-aeroplan-reserve" target="_blank" rel="sponsored nofollow noopener">Amex Aeroplan Reserve</a></td><td>Only card that opens the Maple Leaf Lounge AND bundles Priority Pass. Also 3 points per $1 on Air Canada.</td></tr>
     <tr><td>Occasional traveller (2–4 trips/year), wants Priority Pass</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum American Express</a></td><td>$399 with 10 included Priority Pass visits. No foreign transaction fee.</td></tr>
     <tr><td>US transborder flyer from YUL</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> or <a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Platinum Amex</a></td><td>Both open Desjardins Odyssey (Gate 81) and the Aspire US-side alternative. Amex Platinum also includes Centurion access when connecting through US hubs.</td></tr>
-    <tr><td>Just want the cheapest card with ANY lounge access</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a></td><td>$150 (often $0 first year). 6 DragonPass visits cover both YUL Aspires and the transborder lounge.</td></tr>
+    <tr><td>Just want the cheapest card with ANY lounge access</td><td><a href="https://www.finlywealth.com/credit-cards/reviews/scotia-passport-visa-infinite" target="_blank" rel="sponsored nofollow noopener">Scotiabank Passport Visa Infinite</a></td><td>$150. 6 DragonPass visits cover both YUL Aspires and the transborder lounge.</td></tr>
   </tbody>
 </table>
 
@@ -2905,7 +2905,7 @@ const yulLoungeAccessContent = `
 <p>Seven distinct lounge spaces across three zones: the National Bank Lounge (international, temporary space), the Aspire International Lounge (international), the Aspire American Express Lounge (domestic, opened August 2025), the Air France–KLM Lounge by Plaza Premium (international), the Desjardins Odyssey Plaza Premium Lounge (US transborder), the Air Canada Maple Leaf Lounge (one in each zone), and the two Air Canada Cafés (Gate A2 domestic since March 2025, Gates 73–74 transborder since March 2026).</p>
 
 <h3>Can I get into an airport lounge at YUL without a credit card?</h3>
-<p>Yes, but it is pricey. Walk-in day passes are available at the Aspire lounges (both International and Domestic) and at the Desjardins Odyssey transborder lounge. Current rates run roughly C$55 to C$75 for a 3-hour stay. The National Bank Lounge in its temporary state publishes a pay-per-visit rate for non-cardholder Mastercard holders: $63.24 per adult, $40.24 per child (ages 2–12), with a 25% National Bank discount. The Air France–KLM lounge and the Air Canada Maple Leaf Lounges do not sell walk-in passes.</p>
+<p>Yes, but it is pricey. Walk-in day passes are available at the Aspire lounges (both International and Domestic) and at the Desjardins Odyssey transborder lounge. Rates start at C$60 at the Aspire Amex Lounge booked online, and Desjardins lists C$42 plus tax. The National Bank Lounge in its temporary state publishes a pay-per-visit rate for non-cardholder Mastercard holders: $63.24 per adult, $40.24 per child (ages 2–12), with a 25% National Bank discount. The Air France–KLM lounge and the Air Canada Maple Leaf Lounges do not sell walk-in passes.</p>
 
 <h3>Is the Amex Platinum worth $799 just for lounge access at YUL?</h3>
 <p>Only if you use it everywhere else. The <a href="https://www.finlywealth.com/credit-cards/reviews/amex-platinum" target="_blank" rel="sponsored nofollow noopener">Amex Platinum</a> at $799 drops to about $399 net after the $200 travel and $200 dining credits — roughly 8 lounge entries a year at a $50-ish walk-in rate. If YUL is your only airport and you fly 2–4 international trips a year, the <a href="https://www.finlywealth.com/credit-cards/reviews/national-bank-world-elite-mastercard" target="_blank" rel="sponsored nofollow noopener">National Bank World Elite</a> at $150 is a stronger value because every Montreal departure uses the one lounge the Amex Platinum does not open.</p>
@@ -2974,10 +2974,10 @@ const yvrDomesticClosureContent = `
     <tr><td>Air Canada Maple Leaf Lounge — International (Gate D52)</td><td>Open</td><td>International Air Canada departures</td></tr>
     <tr><td>Air Canada Maple Leaf Lounge — US Transborder (Gates E85–E86)</td><td>Open</td><td>US-bound Air Canada departures</td></tr>
     <tr><td>YVR Signature Suite</td><td>Open</td><td>Air Canada Signature Class international</td></tr>
-    <tr><td>Plaza Premium Domestic (Gate B15)</td><td>Open</td><td>Priority Pass, DragonPass, walk-in from ~$60 CAD</td></tr>
+    <tr><td>Plaza Premium Domestic (Gate B15)</td><td>Open</td><td>Priority Pass, DragonPass, walk-in from $68 CAD</td></tr>
     <tr><td>Plaza Premium Domestic Pier C outpost (Gate C29)</td><td>Open</td><td>Priority Pass, DragonPass, short stays</td></tr>
     <tr><td>Plaza Premium International (Pier D)</td><td>Open</td><td>Priority Pass, DragonPass, 24-hour</td></tr>
-    <tr><td>Plaza Premium First (Pier D)</td><td>Open</td><td>Direct $110 or $30 upgrade; Priority Pass NOT accepted</td></tr>
+    <tr><td>Plaza Premium First (Pier D)</td><td>Open</td><td>Direct from $127 or $30 upgrade; Priority Pass NOT accepted</td></tr>
     <tr><td>Plaza Premium US Departures (Gate E88)</td><td>Open</td><td>Priority Pass, DragonPass, US-bound only</td></tr>
     <tr><td>SkyTeam Lounge (Pier D)</td><td>Open</td><td>SkyTeam Elite Plus, Priority Pass, international only</td></tr>
     <tr><td>Cathay Pacific Lounge (Pier D)</td><td>Open</td><td>Cathay/oneworld Sapphire+, international only</td></tr>
@@ -3038,7 +3038,7 @@ const yvrDomesticClosureContent = `
 <p>If you need a seat, a shower, or a proper meal before a YVR domestic departure, there are workable options outside Air Canada's own network — but they cost money or a card.</p>
 
 <ul>
-  <li><strong>Plaza Premium at Pier B / Gate B15</strong> — Full-size Priority Pass lounge in the Domestic Terminal. Walk-in from about $60 CAD, free with Priority Pass (Amex Platinum, Business Platinum, Scotiabank Platinum Amex, standalone PP membership) or DragonPass. Showers available with a $25 CAD surcharge. 05:00–22:00 daily.</li>
+  <li><strong>Plaza Premium at Pier B / Gate B15</strong> — Full-size Priority Pass lounge in the Domestic Terminal. Walk-in from $68 CAD, free with Priority Pass (Amex Platinum, Business Platinum, Scotiabank Platinum Amex, standalone PP membership) or DragonPass. Showers available with a $25 CAD surcharge. 05:00–22:00 daily.</li>
   <li><strong>Plaza Premium Pier C outpost / Gate C29</strong> — Smaller Priority Pass space in the same concourse as the closed MLL. Same card acceptance; shower-free. Useful for short connections.</li>
   <li><strong>Pay for Maple Leaf Lounge access on a future ticket</strong> — Air Canada sells pre-flight MLL access at $25 (Latitude), $50 (Flex) and higher as a bookable add-on. This only works for the International or Transborder MLL during the Domestic closure.</li>
   <li><strong>Shift to Fairmont Vancouver Airport day-use</strong> — Day-use rooms at the on-site Fairmont are quiet and private; not a lounge, but comparable price to a walk-in lounge plus private washroom + bed if you need rest.</li>
@@ -3090,7 +3090,7 @@ const yvrDomesticClosureContent = `
 <p>Air Canada's official alternative is either of two Air Canada Cafés at YVR — the larger Café near Gate C50/D50 (06:00–22:00) or the smaller Petit Café between Gates 46 and 47 (05:00–20:00). Both are after security on Level 3 Departures in the Main Terminal. Eligibility is the same as the Maple Leaf Lounge (Business class, Aeroplan 50K+, Star Alliance Gold, Maple Leaf Club, premium Aeroplan credit cards).</p>
 
 <h3>Can I use Priority Pass or Plaza Premium instead?</h3>
-<p>Priority Pass is Amex-only in Canada and does not grant Maple Leaf Lounge access either way. However, Plaza Premium at YVR Pier B (Gate B15) accepts Priority Pass, DragonPass, and walk-in day passes from about $60 CAD — this is the full-size paid alternative in the domestic terminal and stays open throughout the Maple Leaf Lounge renovation. See our <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a> guide for exactly which cards work.</p>
+<p>Priority Pass is Amex-only in Canada and does not grant Maple Leaf Lounge access either way. However, Plaza Premium at YVR Pier B (Gate B15) accepts Priority Pass, DragonPass, and walk-in day passes from $68 CAD — this is the full-size paid alternative in the domestic terminal and stays open throughout the Maple Leaf Lounge renovation. See our <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a> guide for exactly which cards work.</p>
 
 <h3>Is Air Canada offering compensation or vouchers for this closure?</h3>
 <p>Not as of October 8, 2026. There is no announced meal voucher, no Priority Pass swap, no Plaza Premium comp, and no cross-airport credit. This is unlike the Montreal MLL renovation where select Aeroplan Elite tiers were granted Aspire Amex Lounge access as an alternative. Air Canada may expand remediation later; this page updates when that happens.</p>
@@ -3595,7 +3595,7 @@ const yvrCreditCardContent = `
     <tr><th>Lounge</th><th>Zone</th><th>Who gets in</th></tr>
   </thead>
   <tbody>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67-D68)</td><td>Amex Platinum direct; walk-in ~$110 CAD; $30 CAD upgrade from Plaza Premium International</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67-D68)</td><td>Amex Platinum direct; walk-in from $127 CAD; $30 CAD upgrade from Plaza Premium International</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum, Priority Pass, DragonPass, walk-in day pass</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as International (shower surcharge $25 CAD)</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-pier-c-yvr">Plaza Premium Pier C</a></strong></td><td>Domestic (Pier C)</td><td>Same as International</td></tr>
@@ -3649,7 +3649,7 @@ const yvrCreditCardContent = `
 <h2>Three YVR-specific hacks</h2>
 
 <h3>1. The $30 Plaza Premium First upgrade</h3>
-<p>Plaza Premium First at YVR is the newest spa-grade premium lounge in Canada. Priority Pass doesn't cover it, and the walk-in rate is roughly $110 CAD. But from the adjacent Plaza Premium International, you can upgrade to Plaza Premium First for just $30 CAD — including the spa-grade shower suites. This is the single best value upgrade at any Canadian airport. You need lounge entry via Priority Pass / DragonPass / Amex Platinum first, then pay $30 at the Plaza Premium First reception.</p>
+<p>Plaza Premium First at YVR is the newest spa-grade premium lounge in Canada. Priority Pass doesn't cover it, and the walk-in rate starts at $127 CAD. But from the adjacent Plaza Premium International, you can upgrade to Plaza Premium First for just $30 CAD — including the spa-grade shower suites. This is the single best value upgrade at any Canadian airport. You need lounge entry via Priority Pass / DragonPass / Amex Platinum first, then pay $30 at the Plaza Premium First reception.</p>
 
 <h3>2. The Cathay Pacific Lounge morning advantage</h3>
 <p>The Cathay Pacific Lounge at Gate D70 has the best shower in Canada and no credit card unlocks it — only a Cathay/oneworld Business+ ticket or oneworld Emerald/Sapphire status. BUT: with only two daily YVR departures (morning and evening), it's almost never busy. If you're on a morning Cathay flight, arriving 3 hours early virtually guarantees no shower wait and often the lounge to yourself.</p>
@@ -3666,7 +3666,7 @@ const yvrCreditCardContent = `
 <p>No. The Cathay Pacific Lounge requires a same-day Cathay Pacific or oneworld Business/First class ticket, or oneworld Emerald or Sapphire status. No Canadian credit card substitutes, and there is no walk-in rate.</p>
 
 <h3>Does Priority Pass cover Plaza Premium First at YVR?</h3>
-<p>No. Plaza Premium First at YVR Gate D67-D68 is the ONLY Plaza Premium lounge at YVR that does not accept Priority Pass. Access routes: Amex Platinum (direct benefit, included), walk-in day pass (~$110 CAD), or the $30 CAD upgrade from the adjacent Plaza Premium International Lounge.</p>
+<p>No. Plaza Premium First at YVR Gate D67-D68 is the ONLY Plaza Premium lounge at YVR that does not accept Priority Pass. Access routes: Amex Platinum (direct benefit, included), walk-in day pass (from $127 CAD), or the $30 CAD upgrade from the adjacent Plaza Premium International Lounge.</p>
 
 <h3>Which card is best if I only travel through YVR 3-5 times a year?</h3>
 <p>The Scotiabank Passport Visa Infinite ($150 annual fee) with 6 Visa Airport Companion (DragonPass) visits per year covers most Plaza Premium and the SkyTeam Lounge at YVR. At $150, it clears break-even in 2-3 visits. If you want Plaza Premium First or more than 6 visits, step up to Amex Platinum.</p>
@@ -3891,7 +3891,7 @@ const yvrShowerContent = `
   </thead>
   <tbody>
     <tr><td><strong><a href="/airports/YVR/lounges/cathay-pacific-lounge-yvr">Cathay Pacific Lounge</a></strong></td><td>International (Gate D70)</td><td>Cathay Business / First ticket or oneworld Business+</td><td>Best shower in Canada — limestone suites, Aesop products</td></tr>
-    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67–D68)</td><td>Amex Platinum (direct), day pass (~$110 CAD), or $30 upgrade from Plaza Premium International</td><td>Spa-grade private suites, included with entry</td></tr>
+    <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-first-yvr">Plaza Premium First</a></strong></td><td>International (Gates D67–D68)</td><td>Amex Platinum (direct), day pass (from $127 CAD), or $30 upgrade from Plaza Premium International</td><td>Spa-grade private suites, included with entry</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-international-yvr">Plaza Premium International (24h)</a></strong></td><td>International</td><td>Amex Platinum (direct), Priority Pass, DragonPass, or walk-in day pass</td><td>24 hours a day — only one in Canada</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/plaza-premium-domestic-yvr">Plaza Premium Pier B</a></strong></td><td>Domestic (Pier B)</td><td>Same as Plaza Premium International (though a $25 CAD shower surcharge applies here)</td><td>Shower surcharge — the only Plaza Premium that charges extra</td></tr>
     <tr><td><strong><a href="/airports/YVR/lounges/skyteam-lounge-yvr">SkyTeam Lounge</a></strong></td><td>International</td><td>SkyTeam Elite Plus, Priority Pass, DragonPass, or SkyTeam Business/First</td><td>Two oversized shower suites, no surcharge for PP</td></tr>
@@ -3909,7 +3909,7 @@ const yvrShowerContent = `
 <p><strong>Who gets in:</strong> Same-day Cathay Pacific or oneworld Business/First class ticket; oneworld Emerald or Sapphire status.</p>
 
 <h3>If you have Amex Platinum: Plaza Premium First (Gates D67–D68)</h3>
-<p>The newest premium independent lounge in Canada, opened December 2024. Spa-grade private shower suites are included as part of the entry — no surcharge, no second-class treatment. Enter with Amex Platinum's direct benefit, or pay the roughly $110 CAD day pass, or (clever hack) buy a $30 upgrade from the adjacent standard Plaza Premium International.</p>
+<p>The newest premium independent lounge in Canada, opened December 2024. Spa-grade private shower suites are included as part of the entry — no surcharge, no second-class treatment. Enter with Amex Platinum's direct benefit, or pay for the day pass (from $127 CAD), or (clever hack) buy a $30 upgrade from the adjacent standard Plaza Premium International.</p>
 
 <h3>If you have Priority Pass: SkyTeam Lounge at YVR</h3>
 <p>Two oversized shower suites with no shower surcharge for Priority Pass members — rare in the YVR Plaza Premium stable (Pier B charges $25 CAD extra). The SkyTeam Lounge is the best free Priority Pass shower option at YVR by a meaningful margin.</p>
@@ -3953,7 +3953,7 @@ const yvrShowerContent = `
 <p>Yes, if you can get in. It is the best airport shower in Canada by a clear margin — reviewed as the "editorial favourite" in every independent comparison. Access is limited (two suites, no reservations) so morning arrivals are the easiest way in.</p>
 
 <h3>Does Plaza Premium First at YVR take Priority Pass?</h3>
-<p>No. Plaza Premium First is the only Plaza Premium lounge at YVR that does NOT accept Priority Pass. Entry is either Amex Platinum (direct), a $110 CAD day pass, or a $30 CAD upgrade from the adjacent Plaza Premium International.</p>
+<p>No. Plaza Premium First is the only Plaza Premium lounge at YVR that does NOT accept Priority Pass. Entry is either Amex Platinum (direct), a day pass from $127 CAD, or a $30 CAD upgrade from the adjacent Plaza Premium International.</p>
 
 <h2>Change log</h2>
 <ul>
@@ -4189,7 +4189,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What is the best Amex lounge in Canada if there is no Centurion?',
-        answer: 'The Plaza Premium T3 Landmark at Toronto Pearson (Gate C32) is consistently the strongest-reviewed independent lounge in Canada, and the Amex Platinum gets you direct entry. The Plaza Premium First at Vancouver (YVR) is a premium-tier Plaza Premium lounge — $110 direct entry, $30 upgrade from the standard Plaza Premium International next door, Priority Pass NOT accepted. The AF-KLM Lounge at Montreal (outside its 3:30-6:30 p.m. restricted window) is also strong.',
+        answer: 'The Plaza Premium T3 Landmark at Toronto Pearson (Gate C32) is consistently the strongest-reviewed independent lounge in Canada, and the Amex Platinum gets you direct entry. The Plaza Premium First at Vancouver (YVR) is a premium-tier Plaza Premium lounge — from $127 direct entry, $30 upgrade from the standard Plaza Premium International next door, Priority Pass NOT accepted. The AF-KLM Lounge at Montreal (outside its 3:30-6:30 p.m. restricted window) is also strong.',
       },
       {
         question: 'Can I buy a one-day pass to a Centurion Lounge?',
@@ -4314,11 +4314,11 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Is the National Bank World Elite Mastercard worth it just for the YUL lounge?',
-        answer: 'For Montreal-based travellers, yes. The card costs $150 (often $0 the first year) and includes unlimited National Bank Lounge access with one guest and two accompanying children under 12 — plus a DragonPass membership with 4 visits a year as a secondary benefit. For a family of four flying twice a year, the lounge value alone covers the fee at the walk-in rate ($63.24 per adult, $40.24 per child). Not applicable if you rarely fly through YUL.',
+        answer: 'For Montreal-based travellers, yes. The card costs $150 and includes unlimited National Bank Lounge access with one guest and two accompanying children under 12 — plus a DragonPass membership as a secondary benefit, with visits at US$32 each. For a family of four flying twice a year, the lounge value alone covers the fee at the walk-in rate ($63.24 per adult, $40.24 per child). Not applicable if you rarely fly through YUL.',
       },
       {
         question: 'Can I get into a YUL lounge without a credit card?',
-        answer: 'Yes, at the Aspire International, Aspire American Express, and Desjardins Odyssey lounges. Walk-in day passes run roughly C$55 to C$75 for a 3-hour stay. The National Bank Lounge in its temporary state admits non-cardholder Mastercard holders at $63.24 per adult / $40.24 per child with a 25% National Bank discount. The Air France–KLM lounge and Air Canada Maple Leaf Lounges do not sell walk-in passes.',
+        answer: 'Yes, at the Aspire International, Aspire American Express, and Desjardins Odyssey lounges. Walk-in day passes start at C$60 at the Aspire Amex Lounge booked online, and Desjardins lists C$42 plus tax. The National Bank Lounge in its temporary state admits non-cardholder Mastercard holders at $63.24 per adult / $40.24 per child with a 25% National Bank discount. The Air France–KLM lounge and Air Canada Maple Leaf Lounges do not sell walk-in passes.',
       },
       {
         question: 'What changes at YUL in 2027 for Amex Platinum holders?',
@@ -4579,7 +4579,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Can I sleep at a Canadian airport lounge?',
-        answer: 'You can rest with your eyes closed at most Canadian premium lounges without being disturbed. Five lounges have dedicated rest facilities beyond standard seating: Cathay Pacific YVR (Solus Chair pods), Plaza Premium First YVR (private spa suites, $30 upgrade or $110 direct), Plaza Premium International YVR (24-hour operation + day-bed corners), Plaza Premium YWG (nap section opposite Gate 6), and Air Canada Signature Suite YYZ Terminal 1 (private booth seating, invitation-only for Signature Class international passengers).',
+        answer: 'You can rest with your eyes closed at most Canadian premium lounges without being disturbed. Five lounges have dedicated rest facilities beyond standard seating: Cathay Pacific YVR (Solus Chair pods), Plaza Premium First YVR (private spa suites, $30 upgrade or from $127 direct), Plaza Premium International YVR (24-hour operation + day-bed corners), Plaza Premium YWG (nap section opposite Gate 6), and Air Canada Signature Suite YYZ Terminal 1 (private booth seating, invitation-only for Signature Class international passengers).',
       },
       {
         question: 'Which credit card gets me into a Canadian rest lounge?',
@@ -4642,7 +4642,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'Is the Plaza Premium shower at YVR free for Priority Pass members?',
-        answer: 'Partially. Priority Pass covers lounge entry at standard Plaza Premium locations at YVR at no charge. However, the shower is an additional $25 CAD on top of that free entry at Plaza Premium Pier B. Plaza Premium First (PPF) at Gate D67–D68 is the premium-tier lounge where showers are included — but PPF requires a separate entry fee from approximately $110 CAD, which Priority Pass does not cover.',
+        answer: 'Partially. Priority Pass covers lounge entry at standard Plaza Premium locations at YVR at no charge. However, the shower is an additional $25 CAD on top of that free entry at Plaza Premium Pier B. Plaza Premium First (PPF) at Gate D67–D68 is the premium-tier lounge where showers are included — but PPF requires a separate entry fee from $127 CAD, which Priority Pass does not cover.',
       },
       {
         question: 'Can I shower at an airport lounge if I am only flying domestically in Canada?',
@@ -4757,7 +4757,7 @@ export const blogPosts: BlogPost[] = [
       affiliateKey: 'finlywealth-lounge-access-cards',
     },
     content: `
-<p data-speakable="intro"><strong>Yes — you can buy a walk-in day pass at five lounges at Montréal-Trudeau (YUL). The cheapest published rate is the Desjardins Odyssey Lounge at $42 CAD. The Aspire Amex Lounge (domestic) publishes a $70 CAD walk-in. The National Bank Lounge is about $60 CAD. Air Canada Maple Leaf Lounges do not sell day passes at any price. This guide lists every YUL lounge that sells walk-in access right now (verified November 2026), what each costs, where it is in the terminal, and the one credit card that makes most of these payments unnecessary.</strong></p>
+<p data-speakable="intro"><strong>Yes — you can buy a walk-in day pass at five lounges at Montréal-Trudeau (YUL). The cheapest published rate is the Desjardins Odyssey Lounge at $42 CAD plus tax. The Aspire Amex Lounge (domestic) starts at $60 CAD booked online. The National Bank Lounge is $63.24 CAD per adult. Air Canada Maple Leaf Lounges do not sell day passes at any price. This guide lists every YUL lounge that sells walk-in access right now (prices checked December 26, 2026), what each costs, where it is in the terminal, and the one credit card that makes most of these payments unnecessary.</strong></p>
 
 <h2 id="yul-day-pass-lounges">YUL lounges that sell walk-in day passes</h2>
 
@@ -4766,17 +4766,17 @@ export const blogPosts: BlogPost[] = [
 <h3>1. Aspire International Lounge</h3>
 <p>Near Gate 52, international concourse. Open to any traveller with an international boarding pass. Takes <strong>Priority Pass</strong> and <strong>DragonPass</strong>. The lounge page lists a paid day pass but does not publish a dollar amount — confirm the current walk-in rate with Aspire before you go. Food is a small buffet; drinks included. Best for budget-conscious international travellers before a long-haul flight.</p>
 
-<h3>2. Aspire Amex Lounge (Domestic) — $70 CAD</h3>
-<p>The domestic equivalent, between Gates 1 and 2. Opened August 2025 as a replacement for earlier domestic walk-in options. The published walk-in rate on the lounge page is $70 CAD. Same Priority Pass / DragonPass acceptance. Best for anyone flying Porter, Air Canada rouge, or domestic Air Canada without status.</p>
+<h3>2. Aspire Amex Lounge (Domestic) — from $60 CAD online</h3>
+<p>The domestic equivalent, between Gates 1 and 2. Opened August 2025 as a replacement for earlier domestic walk-in options. Aspire sells it online from $60 CAD, tax included, and does not publish a walk-up price. Same Priority Pass / DragonPass acceptance. Best for anyone flying Porter, Air Canada rouge, or domestic Air Canada without status.</p>
 
-<h3>3. Desjardins Odyssey Lounge (International) — $42 CAD adults / $26 CAD ages 12–17</h3>
+<h3>3. Desjardins Odyssey Lounge (International) — $42 CAD ages 12 and over / $26 CAD ages 3–11, plus tax</h3>
 <p>Near Gate 63 in the international departures concourse. The cheapest sit-down option at YUL, run by Desjardins (the Québec credit union). Hot food, local wine, quiet work zones. Accepts Priority Pass and DragonPass. A Desjardins card is not free entry on its own: Odyssey World Elite includes 8 free visits, Odyssey Visa Infinite Privilege includes 12 free visits, and Odyssey Gold Visa is 50% off.</p>
 
-<h3>4. Desjardins Odyssey Lounge (Transborder) — $42 CAD</h3>
+<h3>4. Desjardins Odyssey Lounge (Transborder) — $42 CAD plus tax</h3>
 <p>Past US pre-clearance, near Gates 76/77. Smaller than the international branch but same food and drink. If you're flying to the US via YUL, this is the only non-Maple-Leaf option in the transborder zone — worth the $42 if you have a longer connection.</p>
 
-<h3>5. National Bank Lounge — ~$60 CAD</h3>
-<p><strong>Note: a temporary lounge opened on 1 August 2026</strong> and the renovated lounge is expected in 2027. Near Gate 53, international. The lounge page lists a walk-in of about $60 CAD. The temporary space is reduced capacity — self-service snacks and non-alcoholic drinks, not the main lounge's hot food and bar. Accepts Priority Pass, DragonPass, and the National Bank World Elite Mastercard (free).</p>
+<h3>5. National Bank Lounge — $63.24 CAD</h3>
+<p><strong>Note: a temporary lounge opened on 1 August 2026</strong> and the renovated lounge is expected in 2027. Near Gate 53, international. Non-cardholders pay $63.24 CAD per adult and $40.24 per child aged 2 to 12, tax included. The temporary space is reduced capacity — self-service snacks and non-alcoholic drinks, not the main lounge's hot food and bar. Accepts Priority Pass, DragonPass, and the National Bank World Elite Mastercard (free).</p>
 
 <h2 id="pre-book-yul">How to pre-book a YUL day pass</h2>
 
@@ -4820,7 +4820,7 @@ export const blogPosts: BlogPost[] = [
       {
         question: 'How much is a day pass at YUL?',
         answer:
-          'Published YUL walk-in rates: Desjardins Odyssey Lounge $42 CAD, National Bank Lounge about $60 CAD, and Aspire Amex Lounge (domestic) $70 CAD. The Aspire International Lounge lists a paid day pass but does not publish a dollar amount on its lounge page. Children and reduced "work day" rates are available at some lounges.',
+          'Published YUL walk-in rates: Desjardins Odyssey Lounge $42 CAD plus tax, National Bank Lounge $63.24 CAD, and Aspire Amex Lounge (domestic) from $60 CAD booked online. The Aspire International Lounge lists a paid day pass but does not publish a dollar amount on its lounge page. Children and reduced "work day" rates are available at some lounges.',
       },
       {
         question: 'Can I buy a day pass to the Maple Leaf Lounge at YUL?',
@@ -4869,7 +4869,7 @@ export const blogPosts: BlogPost[] = [
       affiliateKey: 'finlywealth-lounge-access-cards',
     },
     content: `
-<p data-speakable="intro"><strong>Yes — Toronto Pearson (YYZ) has walk-in day passes at six lounges: four Plaza Premium Lounges (two in Terminal 1, two in Terminal 3), plus the Plaza Premium Lounge in each US Transborder zone, and the Air France / KLM Crown Lounge in Terminal 3. Prices range from $50 to $96 CAD depending on lounge and time of day. Air Canada Maple Leaf Lounges, the Signature Suite, and the Admirals Club do not sell walk-in day passes at any price. This guide covers which lounge is where, what it costs, and the credit cards that make day passes pointless. Verified November 2026.</strong></p>
+<p data-speakable="intro"><strong>Yes — Toronto Pearson (YYZ) has walk-in day passes at six lounges: four Plaza Premium Lounges (two in Terminal 1, two in Terminal 3), plus the Plaza Premium Lounge in each US Transborder zone, and the Air France / KLM Crown Lounge in Terminal 3. Plaza Premium starts at $73 CAD for 2 hours at the lounges we checked, tax included. Air Canada Maple Leaf Lounges, the Signature Suite, and the Admirals Club do not sell walk-in day passes at any price. This guide covers which lounge is where, what it costs, and the credit cards that make day passes pointless. Prices checked December 26, 2026.</strong></p>
 
 <h2 id="yyz-day-pass-by-terminal">YYZ day-pass lounges by terminal</h2>
 
@@ -4877,10 +4877,10 @@ export const blogPosts: BlogPost[] = [
 
 <h3>Terminal 1 — Three paid-access lounges</h3>
 
-<p><strong>Plaza Premium Lounge (Domestic) — $59–$75 CAD</strong><br>
+<p><strong>Plaza Premium Lounge (Domestic) — from $73 CAD</strong><br>
 Level 3 immediately after security. Open 4am to 1am. Hot breakfast, full bar, showers, nap chairs. The busiest Plaza Premium in Canada, which is both a quality signal and a caution — book ahead for peak departure windows (6–9am, 4–7pm).</p>
 
-<p><strong>Plaza Premium Lounge (US Transborder) — $59–$96 CAD</strong><br>
+<p><strong>Plaza Premium Lounge (US Transborder) — price varies by time of day</strong><br>
 Past US pre-clearance, near Gates F53/F55. Smaller than the domestic lounge but newer. Price swings by time of day — mornings before business flights to major US hubs are peak.</p>
 
 <p><strong>Air Canada Maple Leaf Lounge (various) — NO walk-in</strong><br>
@@ -4888,13 +4888,13 @@ Four Maple Leaf Lounges in T1 (Domestic, International, Transborder, Express). N
 
 <h3>Terminal 3 — Three paid-access lounges plus AF/KLM</h3>
 
-<p><strong>Plaza Premium Lounge (Domestic) — $59–$75 CAD</strong><br>
+<p><strong>Plaza Premium Lounge (Domestic) — from $73 CAD</strong><br>
 Level 3, near Gates B22/B24. The best-value sit-down option for WestJet domestic travellers without status.</p>
 
-<p><strong>Plaza Premium Lounge (International) — $59–$75 CAD</strong><br>
+<p><strong>Plaza Premium Lounge (International) — from $73 CAD</strong><br>
 Level 2, near Gate C32. Excellent for Oneworld or SkyTeam travellers with longer connections, or anyone on an international route not covered by their airline's own lounge.</p>
 
-<p><strong>Plaza Premium Lounge (US Transborder) — $59–$96 CAD</strong><br>
+<p><strong>Plaza Premium Lounge (US Transborder) — from $73 CAD</strong><br>
 Past US pre-clearance, Level 2, near Gate A10. Compact but comfortable.</p>
 
 <p><strong>Air France / KLM Crown Lounge — $50 CAD</strong><br>
@@ -4925,7 +4925,7 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
 
 <p>At YYZ the math is especially compelling because Plaza Premium lounges are the widest-available walk-in network and nearly every mid-tier lounge-access card includes them via Priority Pass, DragonPass, LoungeKey, or Mastercard Travel Pass.</p>
 
-<p><strong>Scotiabank Passport Visa Infinite</strong> — $150/yr, 6 Priority Pass visits included. Two YYZ Plaza Premium visits ($59 x 2 = $118) effectively pays the fee; four visits puts you ahead by $100+.</p>
+<p><strong>Scotiabank Passport Visa Infinite</strong> — $150/yr, 6 DragonPass visits included. Two YYZ Plaza Premium visits ($73 x 2 = $146) nearly pays the fee; four visits puts you ahead by more than $100.</p>
 
 <p><strong>Amex Platinum</strong> — $799/yr, unlimited Priority Pass + guests, plus direct Centurion Lounge network access abroad. Only worth it if you travel heavily internationally.</p>
 
@@ -4939,7 +4939,7 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
       {
         question: 'How much is a day pass at YYZ?',
         answer:
-          'YYZ day-pass prices range from $50 CAD (Air France / KLM Crown Lounge in T3) to $96 CAD (US Transborder Plaza Premium during peak times). The standard Plaza Premium walk-in rate is $59–$75 CAD, with US Transborder lounges priced higher during morning business-travel peaks.',
+          'Plaza Premium at YYZ starts at $73 CAD for 2 hours, tax included. The US Transborder lounge in Terminal 1 varies by time of day, so check the current price with Plaza Premium. The Air France / KLM Crown Lounge in T3 has been listed at $50 CAD.',
       },
       {
         question: 'Can I buy a day pass to the Maple Leaf Lounge at YYZ?',
@@ -4988,22 +4988,22 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
       affiliateKey: 'finlywealth-lounge-access-cards',
     },
     content: `
-<p data-speakable="intro"><strong>Yes — Vancouver International (YVR) has walk-in day passes at the Plaza Premium Lounge network, spread across Domestic, International, US Transborder, and the premium "Plaza Premium First" lounge. Prices range roughly $55–$75 CAD per adult. The Air Canada Maple Leaf Lounge network does not sell day passes. The Air Canada Signature Suite is not for sale. One important 2026 closure: the Domestic Maple Leaf Lounge is closed October 2026 through early 2028 for renovation — this guide covers alternatives. Verified November 2026.</strong></p>
+<p data-speakable="intro"><strong>Yes — Vancouver International (YVR) has walk-in day passes at the Plaza Premium Lounge network, spread across Domestic, International, US Transborder, and the premium "Plaza Premium First" lounge. The standard lounges start at $68 CAD per adult for 2 hours, tax included, and Plaza Premium First starts at $127 CAD. The Air Canada Maple Leaf Lounge network does not sell day passes. The Air Canada Signature Suite is not for sale. One important 2026 closure: the Domestic Maple Leaf Lounge is closed October 2026 through early 2028 for renovation — this guide covers alternatives. Prices checked December 26, 2026.</strong></p>
 
 <h2 id="yvr-day-pass-lounges">YVR lounges that sell walk-in day passes</h2>
 
 <p>YVR operates out of one main terminal split into three concourses: Domestic (Pier C), International (Pier D), and US Transborder (Pier E). Plaza Premium runs a walk-in lounge in each zone, plus a premium "Plaza Premium First" lounge in the main international concourse.</p>
 
-<h3>1. Plaza Premium Lounge (Domestic) — ~$59 CAD</h3>
+<h3>1. Plaza Premium Lounge (Domestic) — from $68 CAD</h3>
 <p>Pier C, Gates C29–C30 area. The best option for Air Canada / WestJet domestic departures without Maple Leaf access — especially with the Maple Leaf Lounge Domestic closed through 2028. Hot food, full bar, showers, nap chairs. Accepts Priority Pass, DragonPass, LoungeKey, and most lounge-access credit cards for free.</p>
 
-<h3>2. Plaza Premium Lounge (International) — ~$65 CAD</h3>
+<h3>2. Plaza Premium Lounge (International) — from $68 CAD</h3>
 <p>Pier D in the international concourse, past customs and security. Open to any international departure. Larger than the domestic lounge with a stronger food selection and a quiet work zone. Priority Pass accepted.</p>
 
-<h3>3. Plaza Premium First (International) — ~$75 CAD</h3>
-<p>The premium upgrade on the standard International Plaza Premium. Table service dining, à la carte menu, private suites bookable by the hour, better champagne. Priority Pass sometimes accepted depending on availability; walk-in always possible. Worth the extra $10–$15 for long-haul flights (10+ hours to Asia or Europe) where the sit-down meal matters.</p>
+<h3>3. Plaza Premium First (International) — from $127 CAD</h3>
+<p>The premium upgrade on the standard International Plaza Premium. Table service dining, à la carte menu, private suites bookable by the hour, better champagne. Priority Pass sometimes accepted depending on availability; walk-in always possible. It costs about $59 more, so it suits long-haul flights (10+ hours to Asia or Europe) where the sit-down meal matters.</p>
 
-<h3>4. Plaza Premium Lounge (US Transborder) — ~$65 CAD</h3>
+<h3>4. Plaza Premium Lounge (US Transborder) — from $68 CAD</h3>
 <p>Pier E, past US pre-clearance. Essential for US-bound travellers without Maple Leaf access (Air Canada Maple Leaf Lounge US Departures requires Maple Leaf Club or business class). Similar menu to other Plaza Premium locations.</p>
 
 <h2 id="yvr-closure-2026">Important 2026: Domestic Maple Leaf Lounge closure</h2>
@@ -5043,13 +5043,13 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
 
 <h2 id="yvr-plaza-premium-first">Plaza Premium First — the one YVR paid lounge worth the extra money</h2>
 
-<p>If you're starting a long-haul flight (10+ hours to Asia, Europe, or Australia) and you don't have Maple Leaf or Air Canada Signature Suite access, Plaza Premium First at $75 is the best sit-down meal and rest option at YVR. The à la carte menu beats the buffet at every other YVR lounge, and the private suites (bookable separately) let you actually sleep for an hour before boarding.</p>
+<p>If you're starting a long-haul flight (10+ hours to Asia, Europe, or Australia) and you don't have Maple Leaf or Air Canada Signature Suite access, Plaza Premium First, from $127, is the best sit-down meal and rest option at YVR. The à la carte menu beats the buffet at every other YVR lounge, and the private suites (bookable separately) let you actually sleep for an hour before boarding.</p>
 `,
     faqs: [
       {
         question: 'How much is a day pass at YVR?',
         answer:
-          'YVR day-pass prices range from approximately $59 CAD (Plaza Premium Domestic) to $75 CAD (Plaza Premium First in the International concourse). Standard Plaza Premium walk-in rates are around $59–$65; Plaza Premium First is the premium tier with table-service dining and private suites available for additional hourly fees.',
+          'YVR day-pass prices start at $68 CAD for 2 hours at the four standard Plaza Premium lounges and $127 CAD at Plaza Premium First in the International concourse, tax included. Plaza Premium First is the premium tier with table-service dining and private suites available for additional hourly fees.',
       },
       {
         question: 'Is the YVR Maple Leaf Lounge still closed?',
@@ -5303,7 +5303,7 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
       },
       {
         question: 'Does Priority Pass cover Plaza Premium First at YVR?',
-        answer: 'No. Plaza Premium First at YVR Gate D67-D68 is the only Plaza Premium lounge at YVR that does not accept Priority Pass. Access routes: Amex Platinum (direct, included), walk-in day pass (about $110 CAD), or the $30 CAD upgrade from the adjacent Plaza Premium International Lounge.',
+        answer: 'No. Plaza Premium First at YVR Gate D67-D68 is the only Plaza Premium lounge at YVR that does not accept Priority Pass. Access routes: Amex Platinum (direct, included), walk-in day pass (from $127 CAD), or the $30 CAD upgrade from the adjacent Plaza Premium International Lounge.',
       },
       {
         question: 'Which card is best if I only travel through YVR 3-5 times a year?',
