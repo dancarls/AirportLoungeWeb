@@ -5,6 +5,7 @@ import Header from '@/components/Header'
 import Footer from '@/components/Footer'
 import OutboundClickTracker from '@/components/OutboundClickTracker'
 import TravelpayoutsDrive from '@/components/TravelpayoutsDrive'
+import { PAGE_GUARD_SCRIPT } from '@/lib/page-guard'
 
 const BASE = 'https://www.airportlounges.ca'
 
@@ -163,6 +164,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Header />
         <main className="min-h-screen">{children}</main>
         <Footer />
+        {/* Puts the server's page back if a failed script blanks it. Must stay
+            after <Footer /> so the whole page is in the document by then. */}
+        <script id="page-guard" dangerouslySetInnerHTML={{ __html: PAGE_GUARD_SCRIPT }} />
         <OutboundClickTracker />
         {/* Google Analytics */}
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-FM95J545RS" strategy="afterInteractive" />
