@@ -40,3 +40,19 @@ test('no blog source still states the corrected claims', () => {
     assert.equal(text.includes('any Desjardins Odyssey card gets in free'), false, name)
   }
 })
+
+test('YVR Air Canada Café hours match Air Canada’s December 2026 schedule', () => {
+  const blog = source('blog.ts')
+  const article = sliceBetween(blog, 'const yvrDomesticClosureContent', 'const waitNRestTorontoContent')
+  const post = sliceBetween(blog, "slug: 'yvr-domestic-maple-leaf-lounge-closure-2026'", "slug: 'best-aeroplan-credit-card-airport-lounge-access'")
+  const dayPass = sliceBetween(blog, "slug: 'yvr-airport-lounge-day-pass'", "slug: 'yvr-airport-lounge-showers'")
+  for (const text of [article, post]) {
+    assert.match(text, /05:00–00:00/)
+    assert.match(text, /05:00–22:00/)
+    assert.equal(text.includes('06:00–22:00'), false)
+    assert.equal(text.includes('05:00–20:00'), false)
+    assert.equal(text.includes('Opens earlier than the main Café'), false)
+    assert.match(text, /Walk-in day passes are not sold/)
+  }
+  assert.match(dayPass, /Walk-in day passes are not sold at the door/)
+})
