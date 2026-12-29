@@ -2945,7 +2945,7 @@ const yulLoungeAccessContent = `
 `
 
 const yvrDomesticClosureContent = `
-<p data-speakable="intro"><strong>Air Canada's Domestic Maple Leaf Lounge at Vancouver (YVR) closes October 14, 2026 for a full renovation and reopens in early 2028. Last day for guests is Tuesday, October 13. During the closure, eligible travellers can use one of two Air Canada Cafés at YVR — the main Café near Gate C50/D50 (06:00–22:00) and the smaller Petit Café between Gates 46 and 47 (05:00–20:00). Both are after security, Level 3 Departures, Main Terminal. The YVR International Maple Leaf Lounge, Transborder Maple Leaf Lounge, and the YVR Signature Suite all stay open as usual. As of October 8, 2026, Air Canada has NOT announced extended Priority Pass acceptance, meal vouchers, or an Aspire-style cross-lounge arrangement at YVR — unlike the swap offered during the Montreal MLL renovation. We'll update this page the moment that changes.</strong></p>
+<p data-speakable="intro"><strong>Air Canada's Domestic Maple Leaf Lounge at Vancouver (YVR) closes October 14, 2026 for a full renovation and reopens in early 2028. Last day for guests is Tuesday, October 13. During the closure, eligible travellers can use one of two Air Canada Cafés at YVR — the main Café near Gate C50/D50 (05:00–00:00, 5:00 AM to midnight) and the smaller Petit Café between Gates 46 and 47 (05:00–22:00). Both open at 05:00 and are after security, Level 3 Departures, Main Terminal. The YVR International Maple Leaf Lounge, Transborder Maple Leaf Lounge, and the YVR Signature Suite all stay open as usual. As of October 8, 2026, Air Canada has NOT announced extended Priority Pass acceptance, meal vouchers, or an Aspire-style cross-lounge arrangement at YVR — unlike the swap offered during the Montreal MLL renovation. We'll update this page the moment that changes.</strong></p>
 
 <blockquote>
 <p><strong>Editorial note:</strong> AirportLounges.ca does not have any paid relationship with Air Canada or any YVR lounge operator. This page is editorial; it is updated as new facts arrive and all claims are sourced below. If you have on-the-ground information from a recent YVR visit — the Café at Gate C50 was overflowing, a desk agent offered a Plaza Premium voucher, hours have changed — <a href="/about#corrections">tell us</a> and we'll verify and update.</p>
@@ -2994,7 +2994,7 @@ const yvrDomesticClosureContent = `
 
 <ul>
   <li><strong>Location:</strong> Near Gate C50/D50, Level 3 Departures, Main Terminal, after security.</li>
-  <li><strong>Hours:</strong> 06:00–22:00 daily.</li>
+  <li><strong>Hours:</strong> 05:00–00:00 daily (5:00 AM – midnight).</li>
   <li><strong>Capacity:</strong> Larger of the two; counter-style and bar seating; expect a wait around domestic banks (06:00–08:00 and 17:00–19:00).</li>
   <li><strong>Food:</strong> Nitro cold brew, Montreal bagels, grab-and-go sandwiches and bowls, a small bar.</li>
   <li><strong>Wi-Fi &amp; power:</strong> Dedicated Air Canada network; AC + USB-C at every seat.</li>
@@ -3007,8 +3007,8 @@ const yvrDomesticClosureContent = `
 
 <ul>
   <li><strong>Location:</strong> Near Gate C46, Level 3 Departures, Main Terminal, after security.</li>
-  <li><strong>Hours:</strong> 05:00–20:00 daily.</li>
-  <li><strong>Capacity:</strong> Small-format; standing bar + a handful of seats. Opens earlier than the main Café — the practical choice for 05:00–06:00 domestic departures.</li>
+  <li><strong>Hours:</strong> 05:00–22:00 daily (5:00 AM – 10:00 PM).</li>
+  <li><strong>Capacity:</strong> Small-format; standing bar + a handful of seats. Opens at 05:00, the same time as the main Café. The main Café stays open later, until midnight.</li>
   <li><strong>Food:</strong> Same compact menu; less selection than the main Café.</li>
   <li><strong>Wi-Fi &amp; power:</strong> Same spec as the main Café.</li>
 </ul>
@@ -3017,7 +3017,7 @@ const yvrDomesticClosureContent = `
 
 <h3>Who the Cafés let in</h3>
 
-<p>Eligibility matches the Maple Leaf Lounge: Business class same-day Air Canada or Star Alliance ticket, Aeroplan Super Elite 100K / 75K / 50K, Star Alliance Gold on an AC-operated flight, Maple Leaf Club Canada or Worldwide, or holders of the premium Aeroplan credit cards (TD Aeroplan Visa Infinite Privilege, CIBC Aeroplan Visa Infinite Privilege, Amex Aeroplan Reserve). Walk-in day passes are not sold. Entry is via eGate — no desk check-in.</p>
+<p>Eligibility matches the Maple Leaf Lounge: Business class same-day Air Canada or Star Alliance ticket, Aeroplan Super Elite 100K / 75K / 50K, Star Alliance Gold on an AC-operated flight, Maple Leaf Club Canada or Worldwide, or holders of the premium Aeroplan credit cards (TD Aeroplan Visa Infinite Privilege, CIBC Aeroplan Visa Infinite Privilege, Amex Aeroplan Reserve). Air Canada Cafés are eligibility-only. Walk-in day passes are not sold at the door. Entry is via eGate — no desk check-in.</p>
 
 <h2>What Air Canada is NOT offering (as of October 8, 2026)</h2>
 
@@ -3087,7 +3087,7 @@ const yvrDomesticClosureContent = `
 <p>The last day of service for guests is Tuesday, October 13, 2026. The lounge closes for renovation on Wednesday, October 14, 2026 and is scheduled to reopen in early 2028. No specific month or day in 2028 has been confirmed by Air Canada as of October 8, 2026.</p>
 
 <h3>What should I do if I usually use the YVR Domestic Maple Leaf Lounge?</h3>
-<p>Air Canada's official alternative is either of two Air Canada Cafés at YVR — the larger Café near Gate C50/D50 (06:00–22:00) or the smaller Petit Café between Gates 46 and 47 (05:00–20:00). Both are after security on Level 3 Departures in the Main Terminal. Eligibility is the same as the Maple Leaf Lounge (Business class, Aeroplan 50K+, Star Alliance Gold, Maple Leaf Club, premium Aeroplan credit cards).</p>
+<p>Air Canada's official alternative is either of two Air Canada Cafés at YVR — the larger Café near Gate C50/D50 (05:00–00:00, 5:00 AM to midnight) or the smaller Petit Café between Gates 46 and 47 (05:00–22:00). Both open at 05:00 and are after security on Level 3 Departures in the Main Terminal. Eligibility is the same as the Maple Leaf Lounge (Business class, Aeroplan 50K+, Star Alliance Gold, Maple Leaf Club, premium Aeroplan credit cards). Walk-in day passes are not sold.</p>
 
 <h3>Can I use Priority Pass or Plaza Premium instead?</h3>
 <p>Priority Pass is Amex-only in Canada and does not grant Maple Leaf Lounge access either way. However, Plaza Premium at YVR Pier B (Gate B15) accepts Priority Pass, DragonPass, and walk-in day passes from $68 CAD — this is the full-size paid alternative in the domestic terminal and stays open throughout the Maple Leaf Lounge renovation. See our <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a> guide for exactly which cards work.</p>
@@ -3107,18 +3107,20 @@ const yvrDomesticClosureContent = `
 <h2>Change log</h2>
 <ul>
   <li><strong>October 8, 2026:</strong> First published. Closure confirmed by Air Canada; dates and alternatives verified via Milesopedia and LoyaltyLobby. No extended access remediation announced at time of writing.</li>
+  <li><strong>December 28, 2026:</strong> Café hours updated to Air Canada's current published schedule: main Café near Gate C50/D50 open 05:00–00:00 daily; Petit Café between Gates 46 and 47 open 05:00–22:00 daily. Both now open at 05:00.</li>
 </ul>
 
 <h2>Sources</h2>
 <ul>
   <li>Air Canada — Vancouver Maple Leaf Lounge closure notice (October 2026).</li>
+  <li><a href="https://www.aircanada.com/ca/en/aco/home/fly/premium-services/accafe.html">Air Canada Café locations and hours</a> (YVR hours verified December 28, 2026).</li>
   <li><a href="https://milesopedia.com/en/news/airports/vancouver-domestic-maple-leaf-lounge-closure/">Milesopedia — YVR Maple Leaf Lounge Closed 14 Months: Where to Go</a>.</li>
   <li><a href="https://loyaltylobby.com/2026/10/06/air-canada-vancouver-domestic-maple-leaf-lounge-closure-october-14-early-2028/">LoyaltyLobby — Air Canada Vancouver Domestic Maple Leaf Lounge Closure October 14 → Early 2028</a>.</li>
   <li>AirportLounges.ca lounge pages — <a href="/airports/YVR/lounges/ac-maple-leaf-lounge-domestic-yvr">AC Maple Leaf Lounge Domestic YVR</a>, <a href="/airports/YVR/lounges/air-canada-cafe-yvr">Air Canada Café YVR</a>, <a href="/airports/YVR/lounges/air-canada-petit-cafe-yvr">Air Canada Petit Café YVR</a>.</li>
   <li>Related guides — <a href="/blog/priority-pass-lounges-canada">Priority Pass lounges in Canada</a>, <a href="/blog/best-aeroplan-credit-card-airport-lounge-access">Best Aeroplan credit card for airport lounge access</a>, <a href="/blog/canadian-airport-lounges-shower-access">Canadian airport lounges with shower access</a>.</li>
 </ul>
 
-<p><em>All facts on this page reflect information current as of October 8, 2026. Access rules, hours, and remediation offers change without notice — always confirm with Air Canada and the lounge operator before travelling. Next scheduled review: December 2027 (confirming the exact reopening date in Q1 2028).</em></p>
+<p><em>Closure facts on this page reflect information current as of October 8, 2026. Air Canada Café hours were rechecked against Air Canada's published schedule on December 28, 2026. Access rules, hours, and remediation offers change without notice — always confirm with Air Canada and the lounge operator before travelling. Next scheduled review: December 2027 (confirming the exact reopening date in Q1 2028).</em></p>
 `
 
 // ─────────────────────────────────────────────────────────────────────────
@@ -4335,11 +4337,11 @@ export const blogPosts: BlogPost[] = [
     excerpt: 'Last day October 13, 2026. Full renovation through early 2028. The two Air Canada Cafés at YVR are the only official alternative — no Priority Pass swap, no vouchers, no Plaza Premium comp announced as of October 8, 2026. We\'ll keep this page updated.',
     coverImage: '/blog/yvr-domestic-closure-hero.png',
     publishedAt: '2026-10-08',
-    lastReviewed: '2026-10-08',
+    lastReviewed: '2026-12-28',
     category: 'Lounge Updates',
     readingTime: '7 min read',
     metaTitle: 'YVR Domestic Maple Leaf Lounge Closes Oct 14, 2026 — Alternatives Guide',
-    metaDescription: 'Air Canada\'s Domestic Maple Leaf Lounge at YVR closes Oct 14, 2026 through early 2028. Full guide to the two Air Canada Café alternatives, who is eligible, what else is open at YVR, and what Air Canada has (and has not) offered as compensation. Verified October 8, 2026.',
+    metaDescription: 'Air Canada\'s Domestic Maple Leaf Lounge at YVR closes Oct 14, 2026 through early 2028. Full guide to the two Air Canada Café alternatives, who is eligible, what else is open at YVR, and what Air Canada has (and has not) offered as compensation. Café hours verified December 28, 2026.',
     content: yvrDomesticClosureContent,
     authorName: 'AirportLounges.ca Editorial Team',
     authorBio: 'Airport operational alerts verified against Air Canada, airport authority announcements, and traveller reports. Updated continuously as remediation details and reopening confirmations arrive.',
@@ -4356,7 +4358,7 @@ export const blogPosts: BlogPost[] = [
       },
       {
         question: 'What are the alternatives Air Canada is offering?',
-        answer: 'Two Air Canada Cafés at YVR, both after security on Level 3 Departures of the Main Terminal: the main Café near Gate C50/D50 (open 06:00–22:00 daily) and the smaller Petit Café between Gates 46 and 47 (open 05:00–20:00 daily). Eligibility matches the Maple Leaf Lounge — Business class, Aeroplan 50K+, Star Alliance Gold, Maple Leaf Club, or a premium Aeroplan credit card.',
+        answer: 'Two Air Canada Cafés at YVR, both after security on Level 3 Departures of the Main Terminal: the main Café near Gate C50/D50 (open 05:00–00:00 daily, 5:00 AM to midnight) and the smaller Petit Café between Gates 46 and 47 (open 05:00–22:00 daily). Both open at 05:00. Eligibility matches the Maple Leaf Lounge — Business class, Aeroplan 50K+, Star Alliance Gold, Maple Leaf Club, or a premium Aeroplan credit card. Walk-in day passes are not sold.',
       },
       {
         question: 'Is Air Canada offering vouchers or extended Priority Pass access during the closure?',
@@ -5033,7 +5035,7 @@ Level 2, near Gate C33 in international departures. Open to any traveller with a
 <li>Air Canada Signature Suite — Super Elite 100K or international business only</li>
 <li>Cathay Pacific Lounge — Oneworld Sapphire/Emerald or Cathay business/first class</li>
 <li>SkyTeam Lounge — SkyTeam Elite Plus or business class</li>
-<li>Air Canada Café / Petit Café — same requirements as Maple Leaf Lounges (no walk-in)</li>
+<li>Air Canada Café / Petit Café — eligibility-only (Business/Premium Rouge, Aeroplan 50K+, Star Alliance Gold, or a qualifying Aeroplan premium credit card). Walk-in day passes are not sold at the door.</li>
 </ul>
 
 <h2 id="yvr-card-math">Is a credit card cheaper than paying for YVR day passes?</h2>

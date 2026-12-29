@@ -13,4 +13,6 @@ test('Montréal lounges with a confirmed day pass price show it as a walk-in pri
 test('an Air Canada guest fee is still not shown as a walk-in price', () => {
   assert.equal(sellsWalkInDayPass('Air Canada Maple Leaf Lounge', filedAsMembership), false)
   assert.equal(sellsWalkInDayPass('Air Canada Maple Leaf Lounge (International)', [{ type: 'membership', name: 'Paid Day Pass (fare add-on)' }]), false)
+  assert.equal(sellsWalkInDayPass('Air Canada Café', filedAsMembership), false)
+  assert.equal(sellsWalkInDayPass('Air Canada Petit Café', filedAsMembership), false)
 })
