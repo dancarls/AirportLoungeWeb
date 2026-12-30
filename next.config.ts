@@ -12,7 +12,21 @@ function iataOtherThan(code: string): string {
   return `(?!${letters})[^/]+`
 }
 
+const securityHeaders = [
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+]
+
 const nextConfig: NextConfig = {
+  async headers() {
+    return [
+      // `/:path*` matches nested routes; `/` is listed separately so the
+      // homepage is covered on every Next 15 path-matcher.
+      { source: '/', headers: securityHeaders },
+      { source: '/:path*', headers: securityHeaders },
+    ]
+  },
   images: {
     remotePatterns: [
       {
