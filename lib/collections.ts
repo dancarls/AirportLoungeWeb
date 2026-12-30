@@ -137,7 +137,7 @@ export const COLLECTIONS: Collection[] = [
       },
       {
         question: 'Do all Canadian airport lounges sell day passes?',
-        answer: 'No. Air Canada Maple Leaf Lounges and the Air Canada Signature Suite do not sell walk-in day passes at any location — access requires an eligible ticket, status, or credit card. Cathay Pacific Lounge YVR is oneworld-only. Desjardins Odyssey lounges at YUL require DragonPass or a Desjardins-issued card.',
+        answer: 'No. Air Canada Maple Leaf Lounges and the Air Canada Signature Suite do not sell walk-in day passes at any location — access requires an eligible ticket, status, or credit card. Cathay Pacific Lounge YVR is oneworld-only. The two Desjardins Odyssey lounges at YUL do take paid entry, at $42 plus tax for ages 12 and over.',
       },
       {
         question: 'Which is cheaper — a day pass or a Priority Pass membership?',
